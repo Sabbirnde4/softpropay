@@ -1,0 +1,290 @@
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { findProductBySlug, products } from "@/data/products";
+import { Button } from "@/components/ui/button";
+import { RatingStars } from "@/components/shared/RatingStars";
+import { formatCurrency, generateOrderReference } from "@/lib/formatCurrency";
+import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
+import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrderMessage";
+import { useCart } from "@/store/cart";
+import { toast } from "sonner";
+import {
+  ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, Share2, CheckCircle2, AlertTriangle,
+  Minus, Plus,
+} from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ProductCard } from "@/components/product/ProductCard";
+
+export const Route = createFileRoute("/products/$slug")({
+  loader: ({ params }): import("@/types").Product => {
+    const product = findProductBySlug(params.slug);
+    if (!product) throw notFound();
+    return product;
+  },
+  head: ({ loaderData }) => ({
+    meta: loaderData
+      ? [
+          { title: `${loaderData.title} — DigitalStore BD` },
+          { name: "description", content: loaderData.shortDescription },
+          { property: "og:title", content: loaderData.title },
+          { property: "og:description", content: loaderData.shortDescription },
+        ]
+      : [{ title: "Product not found" }, { name: "robots", content: "noindex" }],
+  }),
+  component: ProductDetailPage,
+});
+
+function ProductDetailPage() {
+  const product = Route.useLoaderData() as import("@/types").Product;
+  const navigate = useNavigate();
+  const addItem = useCart((s) => s.addItem);
+  const addRV = useCart((s) => s.addRecentlyViewed);
+  const wishlist = useCart((s) => s.wishlist);
+  const toggleWishlist = useCart((s) => s.toggleWishlist);
+
+  const [pkgId, setPkgId] = useState(product.packages[0].id);
+  const [qty, setQty] = useState(1);
+
+  useEffect(() => { addRV(product.id); }, [product.id, addRV]);
+
+  const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
+  const orderRef = useMemo(() => generateOrderReference(), []);
+
+  const cartItem = {
+    id: `${product.id}-${pkg.id}`,
+    productId: product.id,
+    productSlug: product.slug,
+    title: product.title,
+    brand: product.brand,
+    logo: product.logo,
+    packageId: pkg.id,
+    packageName: pkg.name,
+    duration: pkg.duration,
+    quantity: qty,
+    price: pkg.price,
+  };
+
+  const message = buildOrderMessage({
+    items: [cartItem],
+    total: pkg.price * qty,
+    orderReference: orderRef,
+  });
+
+  const related = products.filter((p) => p.id !== product.id && p.categorySlug === product.categorySlug).slice(0, 4);
+
+  return (
+    <div className="pb-28 lg:pb-10">
+      <div className="container-page pt-6">
+        <nav className="mb-4 text-xs text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
+          <Link to="/products" className="hover:text-foreground">Products</Link> /{" "}
+          <span className="text-foreground">{product.title}</span>
+        </nav>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="rounded-2xl border bg-gradient-to-br from-accent to-muted p-10">
+            <div className="grid aspect-square place-items-center text-9xl">{product.logo}</div>
+          </div>
+
+          <div>
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-medium text-muted-foreground">{product.brand}</span>
+              {product.isVerified && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary">
+                  <ShieldCheck className="h-3 w-3" /> Verified
+                </span>
+              )}
+              {product.isInstantDelivery && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 font-medium text-success">
+                  <Zap className="h-3 w-3" /> Instant delivery
+                </span>
+              )}
+            </div>
+            <h1 className="text-2xl font-bold sm:text-3xl">{product.title}</h1>
+            <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
+            <p className="mt-3 text-sm text-muted-foreground">{product.shortDescription}</p>
+
+            <div className="mt-4 flex items-baseline gap-3">
+              <span className="text-3xl font-bold text-primary">{formatCurrency(pkg.price)}</span>
+              {pkg.originalPrice && (
+                <>
+                  <span className="text-sm text-muted-foreground line-through">{formatCurrency(pkg.originalPrice)}</span>
+                  <span className="rounded bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">
+                    -{Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100)}%
+                  </span>
+                </>
+              )}
+            </div>
+
+            <div className="mt-6">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Select package</div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {product.packages.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setPkgId(p.id)}
+                    className={`flex items-center justify-between rounded-xl border p-3 text-left transition ${
+                      pkgId === p.id ? "border-primary bg-primary/5" : "hover:border-primary/50"
+                    }`}
+                  >
+                    <div>
+                      <div className="text-sm font-semibold">{p.name}</div>
+                      <div className="text-xs text-muted-foreground">{p.duration}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
+                      {p.originalPrice && <div className="text-[10px] text-muted-foreground line-through">{formatCurrency(p.originalPrice)}</div>}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+              <InfoCell icon={Monitor} label="Devices" value={product.supportedDevices.join(", ")} />
+              <InfoCell icon={Globe} label="Region" value={product.region} />
+              <InfoCell icon={Clock} label="Delivery" value={product.deliveryTime} />
+              <InfoCell icon={ShieldCheck} label="License" value={product.licenseType} />
+            </div>
+
+            <div className="mt-5">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quantity</div>
+              <div className="inline-flex items-center rounded-md border">
+                <Button variant="ghost" size="icon" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="h-4 w-4" /></Button>
+                <span className="w-10 text-center font-semibold">{qty}</span>
+                <Button variant="ghost" size="icon" onClick={() => setQty((q) => q + 1)}><Plus className="h-4 w-4" /></Button>
+              </div>
+            </div>
+
+            <div className="mt-6 hidden gap-2 lg:flex lg:flex-wrap">
+              <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
+                <Button variant="whatsapp" size="lg" className="gap-2"><WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp</Button>
+              </a>
+              <a href={telegramLink(message)} target="_blank" rel="noreferrer">
+                <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Order on Telegram</Button>
+              </a>
+              <Button variant="outline" size="lg" className="gap-2" onClick={() => { addItem(cartItem); toast.success("Added to cart"); }}>
+                <ShoppingCart className="h-5 w-5" /> Add to cart
+              </Button>
+              <Button variant="ghost" size="icon" aria-label="Wishlist" onClick={() => toggleWishlist(product.id)}>
+                <Heart className={`h-5 w-5 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : ""}`} />
+              </Button>
+              <Button variant="ghost" size="icon" aria-label="Share"><Share2 className="h-5 w-5" /></Button>
+            </div>
+
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <InfoBox title="What you will receive" items={[
+                "Selected subscription or license",
+                "Activation or setup instructions",
+                "WhatsApp or Telegram delivery support",
+                "Payment confirmation",
+                "Replacement support where applicable",
+              ]} />
+              <InfoBox title="Before ordering" items={[
+                "Check the selected duration",
+                "Check supported device",
+                "Check region restrictions",
+                "Confirm your contact number",
+                "Confirm the delivery method",
+                "Read the refund and replacement terms",
+              ]} tone="warning" />
+            </div>
+          </div>
+        </div>
+
+        {/* Details tabs */}
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <section className="rounded-2xl border bg-card p-6">
+              <h2 className="text-lg font-bold">Description</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{product.description}</p>
+              <h3 className="mt-5 text-sm font-semibold">Key features</h3>
+              <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+                {product.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-success" />{f}</li>
+                ))}
+              </ul>
+              <h3 className="mt-5 text-sm font-semibold">Activation process</h3>
+              <ol className="mt-2 list-inside list-decimal space-y-1 text-sm text-muted-foreground">
+                {product.activationSteps.map((s) => <li key={s}>{s}</li>)}
+              </ol>
+              {product.restrictions && (
+                <div className="mt-5 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
+                  <div className="mb-1 flex items-center gap-2 font-semibold"><AlertTriangle className="h-4 w-4 text-warning" /> Restrictions</div>
+                  <ul className="list-inside list-disc space-y-1 text-muted-foreground">
+                    {product.restrictions.map((r) => <li key={r}>{r}</li>)}
+                  </ul>
+                </div>
+              )}
+            </section>
+          </div>
+          <aside className="space-y-4">
+            <div className="rounded-2xl border bg-card p-5">
+              <h3 className="text-sm font-semibold">Refund policy</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{product.refundPolicy}</p>
+            </div>
+            <div className="rounded-2xl border bg-card p-5">
+              <h3 className="text-sm font-semibold">Replacement policy</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{product.replacementPolicy}</p>
+            </div>
+            <div className="rounded-2xl border bg-card p-5">
+              <h3 className="text-sm font-semibold">Requirements</h3>
+              <ul className="mt-1 list-inside list-disc space-y-1 text-sm text-muted-foreground">
+                {product.requirements.map((r) => <li key={r}>{r}</li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        {/* Related */}
+        {related.length > 0 && (
+          <section className="mt-12">
+            <h2 className="mb-4 text-xl font-bold">Related products</h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((p) => <ProductCard key={p.id} product={p} />)}
+            </div>
+          </section>
+        )}
+      </div>
+
+      {/* Sticky mobile bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 shadow-lg backdrop-blur lg:hidden">
+        <div className="container-page flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{pkg.name}</div>
+            <div className="text-lg font-bold text-primary">{formatCurrency(pkg.price * qty)}</div>
+          </div>
+          <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
+            <Button variant="whatsapp" size="lg" className="gap-1.5 px-3"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</Button>
+          </a>
+          <a href={telegramLink(message)} target="_blank" rel="noreferrer">
+            <Button variant="telegram" size="lg" className="gap-1.5 px-3"><TelegramIcon className="h-5 w-5" /> Telegram</Button>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function InfoCell({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
+  return (
+    <div className="rounded-lg border p-3">
+      <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <Icon className="h-3.5 w-3.5" /> {label}
+      </div>
+      <div className="mt-1 text-xs font-medium">{value}</div>
+    </div>
+  );
+}
+
+function InfoBox({ title, items, tone = "default" }: { title: string; items: string[]; tone?: "default" | "warning" }) {
+  return (
+    <div className={`rounded-xl border p-4 ${tone === "warning" ? "border-warning/40 bg-warning/5" : "bg-accent/40"}`}>
+      <div className="mb-2 text-sm font-semibold">{title}</div>
+      <ul className="space-y-1 text-sm text-muted-foreground">
+        {items.map((i) => <li key={i} className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{i}</li>)}
+      </ul>
+    </div>
+  );
+}
