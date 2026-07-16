@@ -60,7 +60,7 @@ function ProductsPage() {
     <div className="space-y-5">
       <div>
         <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Category</label>
-        <Select value={category} onValueChange={(v) => { setCategory(v); navigate({ search: (prev) => ({ ...prev, category: v === "all" ? undefined : v }) }); }}>
+        <Select value={category} onValueChange={(v) => { setCategory(v); navigate({ search: (prev: any) => ({ ...prev, category: v === "all" ? undefined : v }) }); }}>
           <SelectTrigger><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All categories</SelectItem>
