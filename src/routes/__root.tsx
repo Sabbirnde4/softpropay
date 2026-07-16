@@ -11,6 +11,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -77,14 +82,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "DigitalStore BD — Digital Products, Licenses & AI Subscriptions" },
+      {
+        name: "description",
+        content:
+          "Buy authorized digital products, software licenses, AI subscriptions and courses. Order on WhatsApp or Telegram with secure Send Money payment.",
+      },
+      { name: "author", content: "DigitalStore BD" },
+      { property: "og:title", content: "DigitalStore BD — Digital Products, Licenses & AI Subscriptions" },
+      { property: "og:description", content: "Authorized digital products with WhatsApp & Telegram ordering and Send Money payment." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -119,8 +127,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col">
+        <AnnouncementBar />
+        <Navbar />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+        <Toaster position="top-center" richColors />
+      </div>
     </QueryClientProvider>
   );
 }
