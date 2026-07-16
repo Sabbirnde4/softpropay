@@ -35,7 +35,7 @@ export const Route = createFileRoute("/products/$slug")({
 });
 
 function ProductDetailPage() {
-  const product = Route.useLoaderData();
+  const product = Route.useLoaderData() as import("@/types").Product;
   const navigate = useNavigate();
   const addItem = useCart((s) => s.addItem);
   const addRV = useCart((s) => s.addRecentlyViewed);

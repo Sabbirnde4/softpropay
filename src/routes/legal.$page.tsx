@@ -80,7 +80,7 @@ export const Route = createFileRoute("/legal/$page")({
 });
 
 function LegalPage() {
-  const page = Route.useLoaderData();
+  const page = Route.useLoaderData() as { title: string; body: { h?: string; p: string }[] };
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-3xl">
