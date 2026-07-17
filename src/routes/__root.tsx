@@ -126,13 +126,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
-        <AnnouncementBar />
         <Navbar />
         <main className="flex-1">
           <Outlet />
         </main>
         <Footer />
-        <FloatingWhatsApp />
         <Toaster position="top-center" richColors />
       </div>
     </QueryClientProvider>
