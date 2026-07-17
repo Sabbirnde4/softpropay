@@ -9,9 +9,6 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 
 const links = [
   { to: "/products", label: "Products" },
-  { to: "/how-to-order", label: "How to Order" },
-  { to: "/payment-guide", label: "Payment Guide" },
-  { to: "/track-order", label: "Track Order" },
   { to: "/support", label: "Support" },
 ];
 
