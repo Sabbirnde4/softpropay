@@ -1,54 +1,73 @@
 import { Link } from "@tanstack/react-router";
-import { Mail } from "lucide-react";
+import { Sparkles, Mail } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-3">
+    <footer className="mt-16 border-t bg-muted/40">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-4">
         <div>
-          <div className="text-base font-semibold">{siteConfig.businessName}</div>
-          <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-            {siteConfig.description}
-          </p>
+          <Link to="/" className="flex items-center gap-2">
+            <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <span className="text-lg font-bold">{siteConfig.businessName}</span>
+          </Link>
+          <p className="mt-3 text-sm text-muted-foreground">{siteConfig.description}</p>
         </div>
 
         <div>
           <h4 className="mb-3 text-sm font-semibold">Shop</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link to="/products" className="hover:text-foreground">All Products</Link></li>
+            <li><Link to="/products" className="hover:text-foreground">Categories</Link></li>
             <li><Link to="/how-to-order" className="hover:text-foreground">How to Order</Link></li>
-            <li><Link to="/support" className="hover:text-foreground">Support</Link></li>
-            <li><Link to="/legal" className="hover:text-foreground">Legal & Policies</Link></li>
+            <li><Link to="/payment-guide" className="hover:text-foreground">Payment Guide</Link></li>
+            <li><Link to="/track-order" className="hover:text-foreground">Track Order</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="mb-3 text-sm font-semibold">Contact</h4>
+          <h4 className="mb-3 text-sm font-semibold">Support</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>
-              <a href={`mailto:${siteConfig.supportEmail}`} className="inline-flex items-center gap-2 hover:text-foreground">
-                <Mail className="h-3.5 w-3.5" /> {siteConfig.supportEmail}
-              </a>
-            </li>
-            <li>
-              <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-foreground">
-                <WhatsAppIcon className="h-3.5 w-3.5" /> {siteConfig.whatsappDisplayNumber}
-              </a>
-            </li>
-            <li>
-              <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-foreground">
-                <TelegramIcon className="h-3.5 w-3.5" /> {siteConfig.telegramDisplayName}
-              </a>
-            </li>
+            <li><Link to="/support" className="hover:text-foreground">Support</Link></li>
+            <li><Link to="/faq" className="hover:text-foreground">FAQ</Link></li>
+            <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
+            <li><Link to="/about" className="hover:text-foreground">About</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-3 text-sm font-semibold">Legal</h4>
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li><Link to="/legal/terms" className="hover:text-foreground">Terms & Conditions</Link></li>
+            <li><Link to="/legal/privacy" className="hover:text-foreground">Privacy Policy</Link></li>
+            <li><Link to="/legal/refund" className="hover:text-foreground">Refund Policy</Link></li>
+            <li><Link to="/legal/replacement" className="hover:text-foreground">Replacement Policy</Link></li>
+            <li><Link to="/legal/delivery" className="hover:text-foreground">Delivery Policy</Link></li>
+            <li><Link to="/legal/payment" className="hover:text-foreground">Payment Policy</Link></li>
+            <li><Link to="/legal/acceptable-use" className="hover:text-foreground">Acceptable Use</Link></li>
           </ul>
         </div>
       </div>
 
       <div className="border-t">
-        <div className="container-page py-5 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {siteConfig.businessName}. All rights reserved.
+        <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center">
+          <div>© {new Date().getFullYear()} {siteConfig.businessName}. All rights reserved.</div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>{siteConfig.businessHours}</span>
+            <span className="hidden sm:inline">·</span>
+            <a href={`mailto:${siteConfig.supportEmail}`} className="inline-flex items-center gap-1 hover:text-foreground">
+              <Mail className="h-3.5 w-3.5" /> {siteConfig.supportEmail}
+            </a>
+            <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
+              <WhatsAppIcon className="h-3.5 w-3.5 text-whatsapp" /> {siteConfig.whatsappDisplayNumber}
+            </a>
+            <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
+              <TelegramIcon className="h-3.5 w-3.5 text-telegram" /> {siteConfig.telegramDisplayName}
+            </a>
+          </div>
         </div>
       </div>
     </footer>
