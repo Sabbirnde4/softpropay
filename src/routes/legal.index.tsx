@@ -11,7 +11,7 @@ const policies = [
   { slug: "acceptable-use", title: "Acceptable Use" },
 ];
 
-export const Route = createFileRoute("/legal")({
+export const Route = createFileRoute("/legal/")({
   head: () => ({
     meta: [
       { title: "Legal & Policies — DigitalStore BD" },
