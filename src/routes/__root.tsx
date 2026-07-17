@@ -90,9 +90,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "DigitalStore BD" },
       { property: "og:title", content: "DigitalStore BD — Digital Products, Licenses & AI Subscriptions" },
-      { property: "og:description", content: "Authorized digital products with WhatsApp & Telegram ordering and Send Money payment." },
+      { property: "og:description", content: "Buy authorized digital products, software licenses, AI subscriptions and courses. Order on WhatsApp or Telegram with secure Send Money payment." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "DigitalStore BD — Digital Products, Licenses & AI Subscriptions" },
+      { name: "twitter:description", content: "Buy authorized digital products, software licenses, AI subscriptions and courses. Order on WhatsApp or Telegram with secure Send Money payment." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/23da1c81-114c-460e-a02e-0afc389fe3d3/id-preview-8960fdc9--6d88eaea-934a-4299-99f6-b6433dae87a4.lovable.app-1784262993645.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/23da1c81-114c-460e-a02e-0afc389fe3d3/id-preview-8960fdc9--6d88eaea-934a-4299-99f6-b6433dae87a4.lovable.app-1784262993645.png" },
     ],
     links: [
       {
