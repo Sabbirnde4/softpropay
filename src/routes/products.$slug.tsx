@@ -284,19 +284,20 @@ function ProductDetailPage() {
             </div>
 
             <div className="mt-6 hidden gap-2 lg:flex lg:flex-wrap">
-              <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
-                <Button variant="whatsapp" size="lg" className="gap-2"><WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp</Button>
-              </a>
-              <a href={telegramLink(message)} target="_blank" rel="noreferrer">
-                <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Order on Telegram</Button>
-              </a>
+              <Button size="lg" className="gap-2 font-semibold" onClick={handleBuyNow}>
+                <Zap className="h-5 w-5" /> Buy Now
+              </Button>
               <Button variant="outline" size="lg" className="gap-2" onClick={handleAddToCart}>
                 <ShoppingCart className="h-5 w-5" /> Add to cart
               </Button>
-              <Button variant="ghost" size="icon" aria-label="Wishlist" onClick={() => toggleWishlist(product.id)}>
-                <Heart className={`h-5 w-5 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : ""}`} />
-              </Button>
+              <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
+                <Button variant="whatsapp" size="lg" className="gap-2"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</Button>
+              </a>
+              <a href={telegramLink(message)} target="_blank" rel="noreferrer">
+                <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Telegram</Button>
+              </a>
             </div>
+
 
             <div className="mt-5 border-t pt-4">
               <ShareBar
