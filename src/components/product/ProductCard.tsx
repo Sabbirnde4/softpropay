@@ -66,12 +66,14 @@ export function ProductCard({ product }: { product: Product }) {
           {product.title}
         </Link>
         <p className="line-clamp-2 text-xs text-muted-foreground">{product.shortDescription}</p>
-        <RatingStars rating={product.rating} count={product.reviewCount} className="mt-1" />
-        <div className="mt-1 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-primary">{formatCurrency(product.startingPrice)}</span>
-          {product.originalPrice && (
-            <span className="text-xs text-muted-foreground line-through">{formatCurrency(product.originalPrice)}</span>
-          )}
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <RatingStars rating={product.rating} count={product.reviewCount} />
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-lg font-bold text-primary">{formatCurrency(product.startingPrice)}</span>
+            {product.originalPrice && (
+              <span className="text-xs text-muted-foreground line-through">{formatCurrency(product.originalPrice)}</span>
+            )}
+          </div>
         </div>
         {product.isInstantDelivery && (
           <div className="flex items-center gap-1 text-[11px] text-success"><Zap className="h-3 w-3" /> Instant delivery</div>
