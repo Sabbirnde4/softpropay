@@ -3,24 +3,34 @@ import { Gift, X } from "lucide-react";
 import { useCoupon, WELCOME_COUPON } from "@/store/coupon";
 import { toast } from "sonner";
 
+const SEEN_KEY = "dgs-welcome-seen";
+
 export function WelcomeBanner() {
   const { applied, bannerDismissed, used, apply, dismissBanner } = useCoupon();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
+  // Auto-apply WELCOME10 the very first time a visitor loads the site.
+  useEffect(() => {
+    if (!mounted) return;
+    if (typeof window === "undefined") return;
+    if (used || applied) return;
+    const seen = localStorage.getItem(SEEN_KEY);
+    if (seen) return;
+    localStorage.setItem(SEEN_KEY, "1");
+    apply(WELCOME_COUPON);
+    toast.success("Welcome gift unlocked 🎁", {
+      description: "WELCOME10 auto-applied — 10% off your first order (up to ৳300).",
+      duration: 5000,
+    });
+  }, [mounted, used, applied, apply]);
+
   if (!mounted) return null;
   if (used) return null;
   if (bannerDismissed && !applied) return null;
 
   const isApplied = applied?.code === WELCOME_COUPON.code;
-
-  const handleApply = () => {
-    apply(WELCOME_COUPON);
-    toast.success("WELCOME10 applied — 10% off your first order", {
-      description: "Discount will show up at checkout.",
-    });
-  };
 
   return (
     <div className="relative bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 text-white">
@@ -30,7 +40,7 @@ export function WelcomeBanner() {
           {isApplied ? (
             <p className="truncate font-medium">
               <span className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[11px]">WELCOME10</span>{" "}
-              applied — 10% off your first order (up to ৳300).
+              auto-applied — 10% off your first order (up to ৳300).
             </p>
           ) : (
             <p className="truncate font-medium">
@@ -42,7 +52,10 @@ export function WelcomeBanner() {
         <div className="flex shrink-0 items-center gap-1">
           {!isApplied && (
             <button
-              onClick={handleApply}
+              onClick={() => {
+                apply(WELCOME_COUPON);
+                toast.success("WELCOME10 applied — 10% off your first order");
+              }}
               className="rounded-md bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm hover:bg-white"
             >
               Apply
@@ -60,3 +73,4 @@ export function WelcomeBanner() {
     </div>
   );
 }
+
