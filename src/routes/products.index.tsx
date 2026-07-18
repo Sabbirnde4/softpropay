@@ -18,7 +18,7 @@ const searchSchema = z.object({
   sort: z.enum(["popular", "price-asc", "price-desc", "rating", "newest"]).optional(),
 });
 
-export const Route = createFileRoute("/products")({
+export const Route = createFileRoute("/products/")({
   component: ProductsPage,
   validateSearch: (search) => searchSchema.parse(search),
   head: () => ({

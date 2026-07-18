@@ -13,7 +13,6 @@ import { Route as TrackOrderRouteImport } from './routes/track-order'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PaymentGuideRouteImport } from './routes/payment-guide'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
@@ -26,6 +25,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as OrdersRefRouteImport } from './routes/orders.$ref'
 import { Route as LegalPageRouteImport } from './routes/legal.$page'
@@ -57,11 +57,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentGuideRoute = PaymentGuideRouteImport.update({
@@ -123,10 +118,15 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProductsRoute,
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const OrdersRefRoute = OrdersRefRouteImport.update({
   id: '/orders/$ref',
@@ -203,7 +203,6 @@ export interface FileRoutesByFullPath {
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
   '/payment-guide': typeof PaymentGuideRoute
-  '/products': typeof ProductsRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -212,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/legal/$page': typeof LegalPageRoute
   '/orders/$ref': typeof OrdersRefRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/products/': typeof ProductsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
@@ -233,7 +233,6 @@ export interface FileRoutesByTo {
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
   '/payment-guide': typeof PaymentGuideRoute
-  '/products': typeof ProductsRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -241,6 +240,7 @@ export interface FileRoutesByTo {
   '/legal/$page': typeof LegalPageRoute
   '/orders/$ref': typeof OrdersRefRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/products': typeof ProductsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
@@ -264,7 +264,6 @@ export interface FileRoutesById {
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
   '/payment-guide': typeof PaymentGuideRoute
-  '/products': typeof ProductsRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
@@ -273,6 +272,7 @@ export interface FileRoutesById {
   '/legal/$page': typeof LegalPageRoute
   '/orders/$ref': typeof OrdersRefRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/products/': typeof ProductsIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/coupons': typeof AuthenticatedAdminCouponsRoute
   '/_authenticated/admin/customers': typeof AuthenticatedAdminCustomersRoute
@@ -296,7 +296,6 @@ export interface FileRouteTypes {
     | '/order-success'
     | '/payment'
     | '/payment-guide'
-    | '/products'
     | '/reset-password'
     | '/sitemap.xml'
     | '/support'
@@ -305,6 +304,7 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/orders/$ref'
     | '/products/$slug'
+    | '/products/'
     | '/admin/categories'
     | '/admin/coupons'
     | '/admin/customers'
@@ -326,7 +326,6 @@ export interface FileRouteTypes {
     | '/order-success'
     | '/payment'
     | '/payment-guide'
-    | '/products'
     | '/reset-password'
     | '/sitemap.xml'
     | '/support'
@@ -334,6 +333,7 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/orders/$ref'
     | '/products/$slug'
+    | '/products'
     | '/admin/categories'
     | '/admin/coupons'
     | '/admin/customers'
@@ -356,7 +356,6 @@ export interface FileRouteTypes {
     | '/order-success'
     | '/payment'
     | '/payment-guide'
-    | '/products'
     | '/reset-password'
     | '/sitemap.xml'
     | '/support'
@@ -365,6 +364,7 @@ export interface FileRouteTypes {
     | '/legal/$page'
     | '/orders/$ref'
     | '/products/$slug'
+    | '/products/'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/coupons'
     | '/_authenticated/admin/customers'
@@ -388,13 +388,14 @@ export interface RootRouteChildren {
   OrderSuccessRoute: typeof OrderSuccessRoute
   PaymentRoute: typeof PaymentRoute
   PaymentGuideRoute: typeof PaymentGuideRoute
-  ProductsRoute: typeof ProductsRouteWithChildren
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
   TrackOrderRoute: typeof TrackOrderRoute
   LegalPageRoute: typeof LegalPageRoute
   OrdersRefRoute: typeof OrdersRefRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -425,13 +426,6 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payment-guide': {
@@ -518,12 +512,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$slug': {
       id: '/products/$slug'
-      path: '/$slug'
+      path: '/products/$slug'
       fullPath: '/products/$slug'
       preLoaderRoute: typeof ProductsSlugRouteImport
-      parentRoute: typeof ProductsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/orders/$ref': {
       id: '/orders/$ref'
@@ -645,18 +646,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface ProductsRouteChildren {
-  ProductsSlugRoute: typeof ProductsSlugRoute
-}
-
-const ProductsRouteChildren: ProductsRouteChildren = {
-  ProductsSlugRoute: ProductsSlugRoute,
-}
-
-const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
-  ProductsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -670,13 +659,14 @@ const rootRouteChildren: RootRouteChildren = {
   OrderSuccessRoute: OrderSuccessRoute,
   PaymentRoute: PaymentRoute,
   PaymentGuideRoute: PaymentGuideRoute,
-  ProductsRoute: ProductsRouteWithChildren,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
   TrackOrderRoute: TrackOrderRoute,
   LegalPageRoute: LegalPageRoute,
   OrdersRefRoute: OrdersRefRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
