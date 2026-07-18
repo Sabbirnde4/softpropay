@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { z } from "zod";
-import { products } from "@/data/products";
-import { categories } from "@/data/categories";
+import { useQuery } from "@tanstack/react-query";
+import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Filter, Search, SlidersHorizontal, PackageX } from "lucide-react";
+
 
 const searchSchema = z.object({
   category: z.string().optional(),
