@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle, Wallet, PackageCheck, ShoppingBag, CreditCard, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -10,22 +10,11 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 import { formatCurrency } from "@/lib/formatCurrency";
 import * as Icons from "lucide-react";
-import { faqs } from "@/data/faqs";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-
-const steps = [
-  { icon: ShoppingBag, title: "Select a product", desc: "Browse authorized digital products and pick one." },
-  { icon: PackageCheck, title: "Choose a package", desc: "Select the duration or plan that fits you." },
-  { icon: MessageCircle, title: "Order on WhatsApp / Telegram", desc: "Send the pre-filled order message with one tap." },
-  { icon: Wallet, title: "Get Send Money instructions", desc: "Receive our payment number and total." },
-  { icon: CreditCard, title: "Submit payment proof", desc: "Share the Transaction ID and screenshot." },
-  { icon: CheckCircle2, title: "Receive your product", desc: "We verify and deliver via WhatsApp, Telegram or email." },
-];
 
 function HomePage() {
   const { data: products = [], isLoading: productsLoading } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
