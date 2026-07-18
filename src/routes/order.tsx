@@ -157,30 +157,84 @@ function OrderPage() {
       style={{ paddingBottom: "calc(9rem + env(safe-area-inset-bottom))" }}
     >
       <h1 className="mb-1 text-xl font-bold sm:text-2xl md:text-3xl">Fast checkout</h1>
-      <p className="mb-4 text-xs text-muted-foreground sm:mb-6 sm:text-sm">
+      <p className="mb-3 text-xs text-muted-foreground sm:mb-6 sm:text-sm">
         No signup — delivered on your chosen channel within minutes.
       </p>
 
-      {/* Compact mobile order summary — moved above the form so users see what they're buying */}
-      <div className="mb-4 rounded-xl border bg-card p-3 lg:hidden">
-        <div className="flex items-center justify-between gap-2">
+      {/* Compact mobile order summary — collapsible, above the form */}
+      <details className="group mb-3 rounded-xl border bg-card lg:hidden" open>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-3 [&::-webkit-details-marker]:hidden">
           <div className="flex min-w-0 items-center gap-2">
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-accent [&_img]:h-6 [&_img]:w-6">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-accent [&_img]:h-6 [&_img]:w-6">
               <ProductLogo logo={items[0].logo} alt={items[0].title} />
             </div>
             <div className="min-w-0">
-              <div className="truncate text-xs font-semibold">{items[0].title}{items.length > 1 ? ` +${items.length - 1}` : ""}</div>
-              <div className="text-[10px] text-muted-foreground">Order #{orderRef}</div>
+              <div className="truncate text-xs font-semibold">
+                {items[0].title}{items.length > 1 ? ` +${items.length - 1} more` : ""}
+              </div>
+              <div className="text-[10px] text-muted-foreground">Order #{orderRef} · Tap to {`{`}details{`}`}</div>
             </div>
           </div>
-          <div className="text-right">
-            <div className="text-base font-bold text-primary leading-none">{formatCurrency(total)}</div>
-            {discount > 0 && (
-              <div className="mt-0.5 text-[10px] font-medium text-emerald-600">−{formatCurrency(discount)}</div>
-            )}
+          <div className="flex items-center gap-1.5 text-right">
+            <div>
+              <div className="text-base font-bold leading-none text-primary">{formatCurrency(total)}</div>
+              {discount > 0 && (
+                <div className="mt-0.5 text-[10px] font-medium text-emerald-600">You save {formatCurrency(discount)}</div>
+              )}
+            </div>
+            <svg className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/></svg>
           </div>
+        </summary>
+        <div className="space-y-2 border-t px-3 py-3">
+          {items.map((it) => (
+            <div key={it.id} className="flex items-center gap-2 text-xs">
+              <div className="min-w-0 flex-1 truncate">
+                <span className="font-medium">{it.title}</span>
+                <span className="text-muted-foreground"> · {it.packageName} × {it.quantity}</span>
+              </div>
+              <div className="shrink-0 font-semibold">{formatCurrency(it.price * it.quantity)}</div>
+            </div>
+          ))}
+          <div className="mt-2 border-t pt-2 space-y-1 text-xs">
+            <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span>{formatCurrency(subtotal)}</span></div>
+            {discount > 0 && (
+              <div className="flex justify-between text-emerald-600"><span>Discount ({applied?.percentOff}%)</span><span>−{formatCurrency(discount)}</span></div>
+            )}
+            <div className="flex justify-between border-t pt-1.5 text-sm font-semibold"><span>Total</span><span className="text-primary">{formatCurrency(total)}</span></div>
+          </div>
+
+          {/* Coupon — accessible on mobile without scrolling to aside */}
+          {applied ? (
+            <div className="mt-2 flex items-center justify-between rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300">
+              <div className="flex min-w-0 items-center gap-1.5 text-[11px]">
+                <Tag className="h-3 w-3 shrink-0" />
+                <span className="truncate font-medium"><span className="font-mono">{applied.code}</span> applied</span>
+              </div>
+              <button type="button" onClick={() => { remove(); toast.message("Coupon removed"); }} className="rounded p-1 hover:bg-emerald-100 dark:hover:bg-emerald-900/40" aria-label="Remove coupon">
+                <X className="h-3 w-3" />
+              </button>
+            </div>
+          ) : (
+            <div className="mt-2 flex gap-2">
+              <div className="relative flex-1">
+                <Gift className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  value={couponInput}
+                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                  placeholder="Coupon code"
+                  className="h-9 pl-7 text-sm"
+                  autoCapitalize="characters"
+                />
+              </div>
+              <Button type="button" variant="outline" size="sm" className="h-9" onClick={() => {
+                if (couponInput.trim() === WELCOME_COUPON.code) {
+                  apply(WELCOME_COUPON); toast.success("WELCOME10 applied — 10% off!"); setCouponInput("");
+                } else { toast.error("Invalid coupon code"); }
+              }}>Apply</Button>
+            </div>
+          )}
         </div>
-      </div>
+      </details>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
         <form className="rounded-2xl border bg-card p-4 sm:p-6">
