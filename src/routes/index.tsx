@@ -131,7 +131,7 @@ function HomePage() {
                 key={c.id}
                 to="/products"
                 search={{ category: c.slug }}
-                className="group flex flex-col items-center gap-2 rounded-xl border bg-card p-4 text-center transition hover:border-primary/50 hover:bg-accent"
+                className="group flex flex-col items-center gap-2 rounded-xl border bg-card p-3 text-center transition hover:border-primary/50 hover:bg-accent sm:p-4"
               >
                 <div className="grid h-11 w-11 place-items-center rounded-lg bg-accent text-accent-foreground group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon className="h-5 w-5" />
