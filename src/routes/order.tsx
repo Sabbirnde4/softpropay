@@ -177,7 +177,20 @@ function OrderPage() {
               <Label htmlFor="fullName">
                 Full name <span className="text-destructive">*</span>
               </Label>
-              <Input id="fullName" autoComplete="name" {...form.register("fullName")} />
+              <Input
+                id="fullName"
+                type="text"
+                name="fullName"
+                autoComplete="name"
+                autoCapitalize="words"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="next"
+                maxLength={120}
+                placeholder="e.g. Rahim Uddin"
+                aria-invalid={!!form.formState.errors.fullName}
+                {...form.register("fullName")}
+              />
               {form.formState.errors.fullName && (
                 <p className="mt-1 text-xs text-destructive">{form.formState.errors.fullName.message}</p>
               )}
@@ -191,9 +204,16 @@ function OrderPage() {
               <Input
                 id="phone"
                 type="tel"
+                name="phone"
                 autoComplete="tel"
                 inputMode="tel"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="next"
+                maxLength={16}
+                pattern="^(?:\+?88)?01[3-9][0-9]{8}$"
                 placeholder="017XXXXXXXX"
+                aria-invalid={!!form.formState.errors.phone}
                 {...form.register("phone")}
               />
               {form.formState.errors.phone && (
