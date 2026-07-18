@@ -101,6 +101,26 @@ function ProductDetailPage() {
     price: pkg.price,
   };
 
+  const analyticsItem = {
+    id: cartItem.id,
+    name: `${product.title} — ${pkg.name}`,
+    price: pkg.price,
+    quantity: qty,
+    brand: product.brand,
+    category: product.categorySlug,
+  };
+  const handleAddToCart = () => {
+    addItem(cartItem);
+    trackAddToCart(analyticsItem);
+    toast.success("Added to cart");
+  };
+  const handleBuyNow = () => {
+    addItem(cartItem);
+    trackAddToCart(analyticsItem);
+    trackBeginCheckout([analyticsItem]);
+    navigate({ to: "/order" });
+  };
+
   const message = buildOrderMessage({
     items: [cartItem],
     total: pkg.price * qty,
