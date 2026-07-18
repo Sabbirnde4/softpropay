@@ -22,7 +22,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="container-page flex h-16 items-center gap-3 sm:h-[68px]">
-        <Link to="/" className="flex min-w-0 items-center" aria-label={siteConfig.businessName}>
+        <Link to="/" className="flex min-w-0 items-center gap-2" aria-label={siteConfig.businessName}>
           <img
             src={logoAsset.url}
             alt={siteConfig.businessName}
@@ -30,6 +30,7 @@ export function Navbar() {
             width="140"
             height="44"
           />
+          <span className="truncate text-base font-bold tracking-tight sm:text-lg">DigitalProduct BD</span>
         </Link>
 
         <nav className="ml-6 hidden items-center gap-1 md:flex">
