@@ -248,8 +248,8 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <p className="pb-8 text-center text-xs text-muted-foreground">Demo product data shown for illustration. Prices and stock may not reflect live inventory.</p>
-      <span>{products.length} products in catalog</span>
+      <p className="pb-8 text-center text-xs text-muted-foreground">{products.length} products in catalog</p>
+
     </div>
   );
 }
