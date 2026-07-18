@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { ReferralCard } from "@/components/shared/ReferralCard";
 import { useOrderHistory } from "@/store/orderHistory";
+import { trackPurchase } from "@/lib/analytics";
 
 const search = z.object({
   ref: z.string().optional(),
