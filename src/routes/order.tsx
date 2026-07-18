@@ -195,10 +195,21 @@ function OrderPage() {
 
             {/* 3. Delivery / send channel */}
             <div>
-              <Label>
+              <Label htmlFor="channel">
                 Send order via <span className="text-destructive">*</span>
               </Label>
-              <div className="mt-2 grid grid-cols-2 gap-2">
+              {/* Native select on mobile — faster and OS-integrated */}
+              <select
+                id="channel"
+                value={channel}
+                onChange={(e) => form.setValue("channel", e.target.value as "whatsapp" | "telegram", { shouldValidate: true })}
+                className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-3 text-sm sm:hidden"
+              >
+                <option value="whatsapp">WhatsApp</option>
+                <option value="telegram">Telegram</option>
+              </select>
+              {/* Rich toggle on tablet+ */}
+              <div className="mt-2 hidden grid-cols-2 gap-2 sm:grid">
                 <button
                   type="button"
                   onClick={() => form.setValue("channel", "whatsapp", { shouldValidate: true })}
@@ -219,6 +230,7 @@ function OrderPage() {
                 </button>
               </div>
             </div>
+
 
             {/* Optional fields, collapsed */}
             {!showOptional ? (
