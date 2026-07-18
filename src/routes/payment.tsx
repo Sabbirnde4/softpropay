@@ -171,47 +171,64 @@ function PaymentPage() {
           </div>
 
 
-        <form className="rounded-2xl border bg-card p-5">
-          <h2 className="text-lg font-semibold">Submit payment proof</h2>
-          <p className="mt-1 text-xs text-muted-foreground">After Send Money, submit these details. Screenshots must be attached manually after the message opens.</p>
-          <div className="mt-4 grid gap-3">
-            <div>
-              <Label>Payment method</Label>
-              <Input value={active.name} readOnly />
+          <form className="rounded-[2rem] border border-white/60 bg-white p-6 shadow-[0_20px_50px_rgba(226,19,110,0.08)]">
+            <h2 className="text-lg font-bold text-[#111827]" style={{ fontFamily: "Sora, sans-serif" }}>Submit payment proof</h2>
+            <p className="mt-1 text-xs text-neutral-500" style={{ fontFamily: "Manrope, sans-serif" }}>After Send Money, submit these details. Screenshots must be attached manually after the message opens.</p>
+            <div className="mt-4 grid gap-3">
+              <div>
+                <Label>Payment method</Label>
+                <Input value={active.name} readOnly />
+              </div>
+              <div>
+                <Label htmlFor="transactionId">Transaction ID</Label>
+                <Input id="transactionId" {...form.register("transactionId")} placeholder="e.g. 9A7B2CDE" inputMode="text" autoComplete="off" />
+                {form.formState.errors.transactionId && <p className="mt-1 text-xs text-destructive">{form.formState.errors.transactionId.message}</p>}
+              </div>
+              <div>
+                <Label htmlFor="senderNumber">Sender number</Label>
+                <Input id="senderNumber" {...form.register("senderNumber")} placeholder="Your Send Money number" inputMode="tel" autoComplete="tel" />
+                {form.formState.errors.senderNumber && <p className="mt-1 text-xs text-destructive">{form.formState.errors.senderNumber.message}</p>}
+              </div>
+              <div>
+                <Label>Payment screenshot</Label>
+                <label className="mt-1 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-neutral-200 bg-neutral-50 p-6 text-sm text-neutral-500 hover:bg-neutral-100">
+                  <Upload className="h-4 w-4" /> Tap to select screenshot
+                  <input type="file" accept="image/*" className="hidden" />
+                </label>
+                <p className="mt-1 text-[11px] text-neutral-500">Note: Screenshots cannot be auto-attached via web link. Please attach it manually after WhatsApp or Telegram opens.</p>
+              </div>
             </div>
-            <div>
-              <Label htmlFor="transactionId">Transaction ID</Label>
-              <Input id="transactionId" {...form.register("transactionId")} placeholder="e.g. 9A7B2CDE" />
-              {form.formState.errors.transactionId && <p className="mt-1 text-xs text-destructive">{form.formState.errors.transactionId.message}</p>}
-            </div>
-            <div>
-              <Label htmlFor="senderNumber">Sender number</Label>
-              <Input id="senderNumber" {...form.register("senderNumber")} placeholder="Your Send Money number" />
-              {form.formState.errors.senderNumber && <p className="mt-1 text-xs text-destructive">{form.formState.errors.senderNumber.message}</p>}
-            </div>
-            <div>
-              <Label>Payment screenshot</Label>
-              <label className="mt-1 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-6 text-sm text-muted-foreground hover:bg-accent">
-                <Upload className="h-4 w-4" /> Tap to select screenshot
-                <input type="file" accept="image/*" className="hidden" />
-              </label>
-              <p className="mt-1 text-[11px] text-muted-foreground">Note: Screenshots cannot be auto-attached via web link. Please attach it manually after WhatsApp or Telegram opens.</p>
-            </div>
-          </div>
 
-          <div className="mt-5 grid gap-2 sm:grid-cols-2">
-            <Button type="button" variant="whatsapp" size="lg" className="gap-2" onClick={form.handleSubmit((d) => submit(d, "whatsapp"))}>
-              <WhatsAppIcon className="h-5 w-5" /> Send proof via WhatsApp
-            </Button>
-            <Button type="button" variant="telegram" size="lg" className="gap-2" onClick={form.handleSubmit((d) => submit(d, "telegram"))}>
-              <TelegramIcon className="h-5 w-5" /> Send proof via Telegram
-            </Button>
-          </div>
-          <div className="mt-4 text-center text-xs text-muted-foreground">
-            Need help? <Link to="/support" className="text-primary hover:underline">Contact support</Link>
-          </div>
-        </form>
+            <div className="mt-5 grid gap-2 sm:grid-cols-2">
+              <Button type="button" variant="whatsapp" size="lg" className="gap-2" onClick={form.handleSubmit((d) => submit(d, "whatsapp"))}>
+                <WhatsAppIcon className="h-5 w-5" /> Send proof via WhatsApp
+              </Button>
+              <Button type="button" variant="telegram" size="lg" className="gap-2" onClick={form.handleSubmit((d) => submit(d, "telegram"))}>
+                <TelegramIcon className="h-5 w-5" /> Send proof via Telegram
+              </Button>
+            </div>
+            <div className="mt-4 text-center text-xs text-neutral-500">
+              Need help? <Link to="/support" className="text-[#E2136E] hover:underline">Contact support</Link>
+            </div>
+          </form>
+        </div>
       </div>
+    </div>
+  );
+}
+
+function ReceiptRow({ label, value, copyValue }: { label: string; value: string; copyValue: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <div className="min-w-0 space-y-0.5">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400" style={{ fontFamily: "Manrope, sans-serif" }}>
+          {label}
+        </p>
+        <p className="truncate text-base font-bold text-[#111827]" style={{ fontFamily: "Sora, sans-serif" }}>
+          {value}
+        </p>
+      </div>
+      <CopyButton value={copyValue} label="Copy" className="shrink-0 rounded-lg bg-[#0EA5E9]/10 px-3 py-1.5 text-[10px] font-bold text-[#0EA5E9] hover:bg-[#0EA5E9]/20" />
     </div>
   );
 }
