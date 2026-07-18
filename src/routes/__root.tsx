@@ -4,10 +4,12 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -178,21 +180,25 @@ function RootComponent() {
     };
   }, [router]);
 
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdmin = pathname.startsWith("/admin");
+
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
-        <AnnouncementBar />
-        <InAppBrowserBanner />
-        <WelcomeBanner />
-        <Navbar />
+        {!isAdmin && <AnnouncementBar />}
+        {!isAdmin && <InAppBrowserBanner />}
+        {!isAdmin && <WelcomeBanner />}
+        {!isAdmin && <Navbar />}
         <main className="flex-1">
           <Outlet />
         </main>
-        <Footer />
-        <FloatingWhatsApp />
-        <ReviewPrompt />
+        {!isAdmin && <Footer />}
+        {!isAdmin && <FloatingWhatsApp />}
+        {!isAdmin && <ReviewPrompt />}
         <Toaster position="top-center" richColors />
       </div>
     </QueryClientProvider>
   );
 }
+
