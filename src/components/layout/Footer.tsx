@@ -1,19 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles, Mail, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
+import logoAsset from "@/assets/digitalstore-bd-logo.png.asset.json";
 
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-border/60 bg-gradient-to-b from-muted/30 to-muted/60 pb-[env(safe-area-inset-bottom)]">
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-elegant">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="text-lg font-bold tracking-tight">{siteConfig.businessName}</span>
+          <Link to="/" className="inline-flex items-center" aria-label={siteConfig.businessName}>
+            <img src={logoAsset.url} alt={siteConfig.businessName} className="h-12 w-auto" />
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{siteConfig.description}</p>
         </div>
