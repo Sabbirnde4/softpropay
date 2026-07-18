@@ -17,6 +17,7 @@ import {
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/product/ProductCard";
+import { ProductDetailSkeleton } from "@/components/product/ProductDetailSkeleton";
 import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 import { ShareBar } from "@/components/shared/ShareBar";
 
@@ -78,7 +79,7 @@ function ProductDetailPage() {
 
   const orderRef = useMemo(() => generateOrderReference(), []);
 
-  if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
+  if (isLoading) return <ProductDetailSkeleton />;
   if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
 
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
@@ -153,7 +154,7 @@ function ProductDetailPage() {
               <Heart className={`h-4 w-4 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
             </button>
             <div className="grid aspect-[5/4] place-items-center text-7xl sm:aspect-square sm:text-9xl [&_img]:max-h-full [&_img]:max-w-full [&_img]:h-auto [&_img]:w-auto [&_img]:object-contain">
-              <ProductLogo logo={product.logo} alt={product.title} />
+              <ProductLogo logo={product.logo} alt={product.title} priority />
             </div>
 
           </div>

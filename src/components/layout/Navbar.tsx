@@ -29,6 +29,8 @@ export function Navbar() {
             className="h-10 w-auto sm:h-11"
             width="140"
             height="44"
+            fetchPriority="high"
+            decoding="async"
           />
           <span className="truncate text-base font-bold tracking-tight sm:text-lg">DigitalProduct BD</span>
         </Link>
