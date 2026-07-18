@@ -83,22 +83,13 @@ function OrderPage() {
               <Input id="fullName" autoComplete="name" {...form.register("fullName")} />
             </div>
             <div>
-              <label htmlFor="phone" className="mb-1 block text-sm font-medium">Phone</label>
-              <Input id="phone" type="tel" autoComplete="tel" inputMode="numeric" placeholder="017XXXXXXXX" {...form.register("phone")} />
-            </div>
-            <div>
-              <label htmlFor="email" className="mb-1 block text-sm font-medium">Email (optional)</label>
-              <Input id="email" type="email" autoComplete="email" inputMode="email" {...form.register("email")} />
-              {form.formState.errors.fullName && <p className="mt-1 text-xs text-destructive">{form.formState.errors.fullName.message}</p>}
-            </div>
-            <div>
               <Label htmlFor="phone">Mobile number</Label>
-              <Input id="phone" placeholder="017XXXXXXXX" {...form.register("phone")} />
+              <Input id="phone" type="tel" autoComplete="tel" inputMode="numeric" placeholder="017XXXXXXXX" {...form.register("phone")} />
               {form.formState.errors.phone && <p className="mt-1 text-xs text-destructive">{form.formState.errors.phone.message}</p>}
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" {...form.register("email")} />
+              <Input id="email" type="email" autoComplete="email" inputMode="email" {...form.register("email")} />
               {form.formState.errors.email && <p className="mt-1 text-xs text-destructive">{form.formState.errors.email.message}</p>}
             </div>
             <div>
