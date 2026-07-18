@@ -17,7 +17,7 @@ function AboutPage() {
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-2xl font-bold sm:text-3xl">About DigitalStore BD</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">About DigitalStore BD</h1>
         <p className="mt-3 text-muted-foreground">
           DigitalStore BD is a digital product storefront focused on authorized subscriptions, licenses and setup
           services. Our mission is to make premium digital products accessible to customers in Bangladesh and

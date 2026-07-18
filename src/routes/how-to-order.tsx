@@ -20,7 +20,7 @@ function HowToOrderPage() {
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-3xl text-center">
-        <h1 className="text-2xl font-bold sm:text-3xl">How ordering works</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">How ordering works</h1>
         <p className="mt-2 text-sm text-muted-foreground">A simple 6-step process, fully guided over WhatsApp or Telegram.</p>
       </div>
 

@@ -70,7 +70,7 @@ function OrderPage() {
 
   return (
     <div className="container-page py-8">
-      <h1 className="mb-2 text-2xl font-bold sm:text-3xl">Order summary</h1>
+      <h1 className="mb-2 text-xl font-bold sm:text-2xl md:text-3xl">Order summary</h1>
       <p className="mb-6 text-sm text-muted-foreground">Review your order and send it to us on WhatsApp or Telegram.</p>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">

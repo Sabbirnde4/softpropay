@@ -15,7 +15,7 @@ export const Route = createFileRoute("/support")({
 function SupportPage() {
   return (
     <div className="container-page py-8">
-      <h1 className="text-2xl font-bold sm:text-3xl">Support</h1>
+      <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">Support</h1>
       <p className="mt-1 text-sm text-muted-foreground">Reach us on WhatsApp or Telegram — we respond quickly during business hours.</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

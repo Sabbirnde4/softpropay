@@ -106,7 +106,7 @@ function ProductDetailPage() {
                 </span>
               )}
             </div>
-            <h1 className="text-2xl font-bold sm:text-3xl">{product.title}</h1>
+            <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">{product.title}</h1>
             <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
             <p className="mt-3 text-sm text-muted-foreground">{product.shortDescription}</p>
 

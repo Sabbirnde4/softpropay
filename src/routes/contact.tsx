@@ -14,7 +14,7 @@ function ContactPage() {
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-bold sm:text-3xl">Contact us</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">Contact us</h1>
         <p className="mt-1 text-sm text-muted-foreground">The fastest way to reach us is on WhatsApp or Telegram.</p>
 
         <div className="mt-6 grid gap-4">

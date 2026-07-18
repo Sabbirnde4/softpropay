@@ -36,7 +36,7 @@ function SuccessPage() {
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-success/15">
           <CheckCircle2 className="h-8 w-8 text-success" />
         </div>
-        <h1 className="mt-4 text-2xl font-bold sm:text-3xl">Your order request has been prepared</h1>
+        <h1 className="mt-4 text-xl font-bold sm:text-2xl md:text-3xl">Your order request has been prepared</h1>
         <p className="mt-2 text-sm text-muted-foreground">Complete the Send Money payment and submit the transaction details through {channel === "telegram" ? "Telegram" : "WhatsApp"}.</p>
 
         <div className="mt-6 rounded-2xl border bg-card p-5 text-left">

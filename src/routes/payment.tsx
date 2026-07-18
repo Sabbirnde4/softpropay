@@ -62,7 +62,7 @@ function PaymentPage() {
   return (
     <div className="container-page py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold sm:text-3xl">Send Money payment</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">Send Money payment</h1>
         <p className="text-sm text-muted-foreground">Order Reference: <span className="font-mono font-semibold text-foreground">{orderRef}</span> · Amount: <span className="font-semibold text-foreground">{formatCurrency(total)}</span></p>
       </div>
 

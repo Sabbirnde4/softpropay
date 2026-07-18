@@ -101,7 +101,7 @@ function ProductsPage() {
         <nav className="mb-2 text-xs text-muted-foreground">
           <Link to="/" className="hover:text-foreground">Home</Link> / <span>Products</span>
         </nav>
-        <h1 className="text-2xl font-bold sm:text-3xl">All Products</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">All Products</h1>
         <p className="text-sm text-muted-foreground">Authorized digital products, subscriptions and licenses.</p>
       </div>
 

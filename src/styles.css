@@ -192,6 +192,11 @@
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  @media (min-width: 640px) {
+    body { font-size: 16px; }
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
