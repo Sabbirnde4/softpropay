@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { findProductBySlug, products } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { RatingStars } from "@/components/shared/RatingStars";
+import { ProductLogo } from "@/components/product/ProductLogo";
 import { formatCurrency, generateOrderReference } from "@/lib/formatCurrency";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrderMessage";
