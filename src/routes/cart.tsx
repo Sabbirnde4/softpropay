@@ -9,6 +9,7 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { Trash2, ShoppingBag, AlertTriangle, Minus, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { trackBeginCheckout } from "@/lib/analytics";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({ meta: [{ title: "Cart — DigitalStore BD" }, { name: "description", content: "Review your cart before ordering on WhatsApp or Telegram." }] }),
