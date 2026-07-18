@@ -12,8 +12,9 @@ import { useCart } from "@/store/cart";
 import { toast } from "sonner";
 import {
   ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, Share2, CheckCircle2, AlertTriangle,
-  Minus, Plus,
+  Minus, Plus, Flame, Sparkles, HelpCircle,
 } from "lucide-react";
+
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/product/ProductCard";
 
@@ -52,6 +53,22 @@ function ProductDetailPage() {
   if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
 
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
+
+  // Best-value package = biggest discount %; fallback to the last (usually longest) package
+  const bestValueId = useMemo(() => {
+    if (!product || product.packages.length < 2) return null;
+    let bestId = product.packages[product.packages.length - 1].id;
+    let bestPct = -1;
+    for (const p of product.packages) {
+      const pct = p.originalPrice ? (p.originalPrice - p.price) / p.originalPrice : 0;
+      if (pct > bestPct) { bestPct = pct; bestId = p.id; }
+    }
+    return bestId;
+  }, [product]);
+
+  const savings = pkg.originalPrice ? pkg.originalPrice - pkg.price : 0;
+  const savingsPct = pkg.originalPrice ? Math.round((savings / pkg.originalPrice) * 100) : 0;
+
 
 
   const orderRef = useMemo(() => generateOrderReference(), []);
@@ -110,42 +127,81 @@ function ProductDetailPage() {
             <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
             <p className="mt-3 text-sm text-muted-foreground">{product.shortDescription}</p>
 
-            <div className="mt-4 flex items-baseline gap-3">
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-3xl font-bold text-primary">{formatCurrency(pkg.price)}</span>
               {pkg.originalPrice && (
                 <>
                   <span className="text-sm text-muted-foreground line-through">{formatCurrency(pkg.originalPrice)}</span>
                   <span className="rounded bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">
-                    -{Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100)}%
+                    -{savingsPct}%
                   </span>
                 </>
               )}
+            </div>
+            {savings > 0 && (
+              <div className="mt-1 text-xs font-semibold text-success">
+                You save {formatCurrency(savings)} ({savingsPct}% off)
+              </div>
+            )}
+
+            {/* Honest scarcity — driven by product.availability, no fabricated numbers */}
+            {product.availability === "limited" && (
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
+                <Flame className="h-3.5 w-3.5" /> Limited stock — only a few left
+              </div>
+            )}
+            {product.availability === "out_of_stock" && (
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">
+                <AlertTriangle className="h-3.5 w-3.5" /> Out of stock — contact us for restock
+              </div>
+            )}
+
+            {/* Delivery promise — right next to the buy CTAs */}
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-success/30 bg-success/5 px-3 py-2 text-xs font-medium text-success">
+              <Zap className="h-4 w-4 shrink-0" />
+              <span>Delivered within 10 minutes to your WhatsApp or Email</span>
             </div>
 
             <div className="mt-6">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Select package</div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {product.packages.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setPkgId(p.id)}
-                    className={`flex items-center justify-between rounded-xl border p-3 text-left transition ${
-                      pkgId === p.id ? "border-primary bg-primary/5" : "hover:border-primary/50"
-                    }`}
-                  >
-                    <div>
-                      <div className="text-sm font-semibold">{p.name}</div>
-                      <div className="text-xs text-muted-foreground">{p.duration}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
-                      {p.originalPrice && <div className="text-[10px] text-muted-foreground line-through">{formatCurrency(p.originalPrice)}</div>}
-                    </div>
-                  </button>
-                ))}
+                {product.packages.map((p) => {
+                  const isBest = p.id === bestValueId;
+                  const isSelected = pkgId === p.id;
+                  const pct = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setPkgId(p.id)}
+                      className={`relative flex items-center justify-between rounded-xl border p-3 text-left transition ${
+                        isSelected ? "border-primary bg-primary/5" : "hover:border-primary/50"
+                      } ${isBest && !isSelected ? "border-primary/50" : ""}`}
+                    >
+                      {isBest && (
+                        <span className="absolute -top-2 left-3 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground shadow">
+                          <Sparkles className="h-3 w-3" /> Best Value
+                        </span>
+                      )}
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold">{p.name}</div>
+                        <div className="text-xs text-muted-foreground">{p.duration}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
+                        {p.originalPrice && (
+                          <div className="text-[10px] text-muted-foreground">
+                            <span className="line-through">{formatCurrency(p.originalPrice)}</span>
+                            {pct > 0 && <span className="ml-1 font-semibold text-success">-{pct}%</span>}
+                          </div>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
+
 
             <div className="mt-5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
               <InfoCell icon={Monitor} label="Devices" value={product.supportedDevices.join(", ")} />
@@ -224,7 +280,64 @@ function ProductDetailPage() {
                 </div>
               )}
             </section>
+
+            {/* Inline FAQ — answers common hesitations before they hit WhatsApp */}
+            <section className="mt-6 rounded-2xl border bg-card p-6">
+              <div className="mb-3 flex items-center gap-2">
+                <HelpCircle className="h-5 w-5 text-primary" />
+                <h2 className="text-lg font-bold">Frequently asked questions</h2>
+              </div>
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="faq-delivery">
+                  <AccordionTrigger className="text-left text-sm font-semibold">
+                    How fast is delivery?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    Most orders are delivered within 5–10 minutes to your WhatsApp or email after payment
+                    confirmation. During off-hours (2 AM–8 AM BDT) it may take up to 30 minutes.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="faq-original">
+                  <AccordionTrigger className="text-left text-sm font-semibold">
+                    Is this original / genuine?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    Yes. {product.title} is 100% original, sourced through authorized channels. You get full
+                    access to features, updates, and support just like buying directly from the provider.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="faq-stops">
+                  <AccordionTrigger className="text-left text-sm font-semibold">
+                    What if it stops working?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    We provide free replacement within the warranty period covered by our replacement policy.
+                    Just message us on WhatsApp with your order reference and we&apos;ll fix it — usually
+                    within minutes.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="faq-payment">
+                  <AccordionTrigger className="text-left text-sm font-semibold">
+                    Which payment methods do you accept?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    bKash, Nagad, Rocket, and bank transfer. Card payments are available on request. You
+                    only pay after confirming the order on WhatsApp or Telegram.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="faq-account">
+                  <AccordionTrigger className="text-left text-sm font-semibold">
+                    Do I need to create an account?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm text-muted-foreground">
+                    No. Checkout is guest-friendly — just your name and WhatsApp number are enough to place
+                    an order.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </section>
           </div>
+
           <aside className="space-y-4">
             <div className="rounded-2xl border bg-card p-5">
               <h3 className="text-sm font-semibold">Refund policy</h3>
