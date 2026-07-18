@@ -203,7 +203,6 @@ function OrderPage() {
               <Input
                 id="phone"
                 type="tel"
-                name="phone"
                 autoComplete="tel"
                 inputMode="tel"
                 autoCorrect="off"
