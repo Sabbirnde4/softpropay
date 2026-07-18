@@ -76,7 +76,7 @@ function ProductDetailPage() {
     orderReference: orderRef,
   });
 
-  const related = products.filter((p) => p.id !== product.id && p.categorySlug === product.categorySlug).slice(0, 4);
+  const related = allProducts.filter((p) => p.id !== product.id && p.categorySlug === product.categorySlug).slice(0, 4);
 
   return (
     <div className="pb-28 lg:pb-10">
