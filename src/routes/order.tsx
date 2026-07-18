@@ -394,7 +394,7 @@ function OrderPage() {
 
         </form>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <aside className="hidden space-y-4 lg:sticky lg:top-24 lg:block lg:self-start">
           <div className="rounded-2xl border bg-card p-5">
             <div className="mb-3 flex items-center justify-between">
               <div className="text-sm font-semibold">Order #{orderRef}</div>
