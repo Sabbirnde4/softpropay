@@ -79,7 +79,7 @@ function ProductDetailPage() {
 
   const orderRef = useMemo(() => generateOrderReference(), []);
 
-  if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
+  if (isLoading) return <ProductDetailSkeleton />;
   if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
 
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
