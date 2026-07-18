@@ -69,18 +69,6 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="mt-16 border-t border-hero-border pt-8">
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-hero-muted/70">
-              Authorized Service Provider For
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-8 opacity-50 grayscale md:gap-16">
-              {["OpenAI", "Microsoft", "Anthropic", "Adobe", "JetBrains"].map((brand) => (
-                <span key={brand} className="text-lg font-bold md:text-xl">
-                  {brand}
-                </span>
-              ))}
-            </div>
-          </div>
 
           <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featured.slice(0, 3).map((p) => (
