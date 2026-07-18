@@ -31,54 +31,83 @@ function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b bg-gradient-to-b from-accent/40 via-background to-background">
-        <div className="container-page grid gap-10 py-12 md:grid-cols-2 md:items-center md:py-20">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Authorized digital products · Manual Send Money
-            </span>
-            <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-              Premium Digital Products, Delivered with Trusted Support
+      <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
+        <div className="container-page py-16 md:py-24">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-4 py-1.5">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+              </span>
+              <span className="text-xs font-medium uppercase tracking-wide text-hero-muted">
+                Official Authorized Distributor
+              </span>
+            </div>
+
+            <h1 className="mt-6 bg-gradient-to-b from-hero-fg to-hero-muted bg-clip-text text-4xl font-bold leading-[1.1] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl">
+              Premium Digital Tools.
+              <br className="hidden sm:block" /> Delivered Instantly.
             </h1>
-            <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-hero-muted md:text-xl">
               {siteConfig.description}
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link to="/products" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full gap-2 sm:w-auto">
-                  Browse Products <ArrowRight className="h-4 w-4" />
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link to="/products">
+                <Button size="xl" className="gap-2 bg-hero-primary text-hero-primary-foreground hover:bg-hero-primary/90">
+                  Browse All Products <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                <Button variant="whatsapp" size="lg" className="w-full gap-2 sm:w-auto">
+              <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
+                <Button variant="whatsappOutline" size="xl" className="gap-2">
                   <WhatsAppIcon className="h-5 w-5" /> Order via WhatsApp
                 </Button>
               </a>
-              <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                <Button variant="telegram" size="lg" className="w-full gap-2 sm:w-auto">
+              <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
+                <Button variant="telegramOutline" size="xl" className="gap-2">
                   <TelegramIcon className="h-5 w-5" /> Telegram
                 </Button>
               </a>
             </div>
-            <div className="mt-8">
-              <TrustBadges />
-            </div>
           </div>
-          <div className="relative">
-            <div className="grid grid-cols-2 gap-4">
-              {featured.slice(0, 4).map((p, i) => (
-                <div
-                  key={p.id}
-                  className={`rounded-2xl border bg-card p-5 shadow-sm ${i % 2 === 1 ? "mt-8" : ""}`}
-                >
-                  <div className="text-4xl">{p.logo}</div>
-                  <div className="mt-3 text-xs font-medium text-muted-foreground">{p.brand}</div>
-                  <div className="text-sm font-semibold leading-tight">{p.title}</div>
-                  <div className="mt-2 text-primary font-bold">৳{p.startingPrice.toLocaleString()}</div>
-                </div>
+
+          <div className="mt-16 border-t border-hero-border pt-8">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-hero-muted/70">
+              Authorized Service Provider For
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-8 opacity-50 grayscale md:gap-16">
+              {["OpenAI", "Microsoft", "Anthropic", "Adobe", "JetBrains"].map((brand) => (
+                <span key={brand} className="text-lg font-bold md:text-xl">
+                  {brand}
+                </span>
               ))}
             </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featured.slice(0, 3).map((p) => (
+              <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }}>
+                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 transition-all hover:-translate-y-1 hover:border-hero-border-hover hover:bg-hero-card-hover">
+                  <div className="mb-6 flex items-start justify-between">
+                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl">
+                      {p.logo}
+                    </div>
+                    <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-bold text-success">
+                      {p.badge || (p.availability === "in_stock" ? "In Stock" : p.availability === "limited" ? "Limited" : "Out of Stock")}
+                    </span>
+                  </div>
+                  <h3 className="mb-2 text-xl font-bold text-hero-fg">{p.title}</h3>
+                  <p className="mb-6 line-clamp-2 text-sm text-hero-muted">{p.shortDescription}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-bold text-hero-fg">{formatCurrency(p.startingPrice)}</span>
+                    <span className="text-sm font-bold text-hero-muted transition-colors group-hover:text-hero-fg">
+                      View Details →
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
