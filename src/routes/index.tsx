@@ -40,10 +40,7 @@ function HomePage() {
         <div className="container-page py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-4 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-              </span>
+              <span className="inline-flex h-2 w-2 rounded-full bg-success" />
               <span className="text-xs font-medium uppercase tracking-wide text-hero-muted">
                 Official Authorized Distributor
               </span>
