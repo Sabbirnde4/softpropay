@@ -127,42 +127,81 @@ function ProductDetailPage() {
             <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
             <p className="mt-3 text-sm text-muted-foreground">{product.shortDescription}</p>
 
-            <div className="mt-4 flex items-baseline gap-3">
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-3xl font-bold text-primary">{formatCurrency(pkg.price)}</span>
               {pkg.originalPrice && (
                 <>
                   <span className="text-sm text-muted-foreground line-through">{formatCurrency(pkg.originalPrice)}</span>
                   <span className="rounded bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">
-                    -{Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100)}%
+                    -{savingsPct}%
                   </span>
                 </>
               )}
+            </div>
+            {savings > 0 && (
+              <div className="mt-1 text-xs font-semibold text-success">
+                You save {formatCurrency(savings)} ({savingsPct}% off)
+              </div>
+            )}
+
+            {/* Honest scarcity — driven by product.availability, no fabricated numbers */}
+            {product.availability === "limited" && (
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
+                <Flame className="h-3.5 w-3.5" /> Limited stock — only a few left
+              </div>
+            )}
+            {product.availability === "out_of_stock" && (
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">
+                <AlertTriangle className="h-3.5 w-3.5" /> Out of stock — contact us for restock
+              </div>
+            )}
+
+            {/* Delivery promise — right next to the buy CTAs */}
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-success/30 bg-success/5 px-3 py-2 text-xs font-medium text-success">
+              <Zap className="h-4 w-4 shrink-0" />
+              <span>Delivered within 10 minutes to your WhatsApp or Email</span>
             </div>
 
             <div className="mt-6">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Select package</div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {product.packages.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setPkgId(p.id)}
-                    className={`flex items-center justify-between rounded-xl border p-3 text-left transition ${
-                      pkgId === p.id ? "border-primary bg-primary/5" : "hover:border-primary/50"
-                    }`}
-                  >
-                    <div>
-                      <div className="text-sm font-semibold">{p.name}</div>
-                      <div className="text-xs text-muted-foreground">{p.duration}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
-                      {p.originalPrice && <div className="text-[10px] text-muted-foreground line-through">{formatCurrency(p.originalPrice)}</div>}
-                    </div>
-                  </button>
-                ))}
+                {product.packages.map((p) => {
+                  const isBest = p.id === bestValueId;
+                  const isSelected = pkgId === p.id;
+                  const pct = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setPkgId(p.id)}
+                      className={`relative flex items-center justify-between rounded-xl border p-3 text-left transition ${
+                        isSelected ? "border-primary bg-primary/5" : "hover:border-primary/50"
+                      } ${isBest && !isSelected ? "border-primary/50" : ""}`}
+                    >
+                      {isBest && (
+                        <span className="absolute -top-2 left-3 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground shadow">
+                          <Sparkles className="h-3 w-3" /> Best Value
+                        </span>
+                      )}
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold">{p.name}</div>
+                        <div className="text-xs text-muted-foreground">{p.duration}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
+                        {p.originalPrice && (
+                          <div className="text-[10px] text-muted-foreground">
+                            <span className="line-through">{formatCurrency(p.originalPrice)}</span>
+                            {pct > 0 && <span className="ml-1 font-semibold text-success">-{pct}%</span>}
+                          </div>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
+
 
             <div className="mt-5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
               <InfoCell icon={Monitor} label="Devices" value={product.supportedDevices.join(", ")} />
