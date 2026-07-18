@@ -80,6 +80,7 @@ function CategoriesAdmin() {
             ))}
           </tbody>
         </table>
+        </div>
       </Card>
     </div>
   );
