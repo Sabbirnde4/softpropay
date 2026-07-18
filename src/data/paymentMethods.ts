@@ -1,4 +1,7 @@
 import type { PaymentMethod } from "@/types";
+import bkashLogo from "@/assets/bkash.png.asset.json";
+import nagadLogo from "@/assets/nagad.png.asset.json";
+import rocketLogo from "@/assets/rocket.png.asset.json";
 
 export const paymentMethods: PaymentMethod[] = [
   {
@@ -9,6 +12,7 @@ export const paymentMethods: PaymentMethod[] = [
     accountType: "Personal",
     accountHolder: "DigitalStore BD",
     color: "#E2136E",
+    logo: bkashLogo.url,
     isActive: true,
     instructions: [
       "Open your bKash app and choose Send Money (not Cash Out).",
@@ -26,6 +30,7 @@ export const paymentMethods: PaymentMethod[] = [
     accountType: "Personal",
     accountHolder: "DigitalStore BD",
     color: "#EB6C1A",
+    logo: nagadLogo.url,
     isActive: true,
     instructions: [
       "Open Nagad app and select Send Money.",
@@ -43,6 +48,7 @@ export const paymentMethods: PaymentMethod[] = [
     accountType: "Personal",
     accountHolder: "DigitalStore BD",
     color: "#8B2F8E",
+    logo: rocketLogo.url,
     isActive: true,
     instructions: [
       "Open Rocket app or dial the USSD code.",
