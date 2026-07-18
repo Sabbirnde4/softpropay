@@ -35,10 +35,19 @@ function ProductsPage() {
   const navigate = Route.useNavigate();
 
   const [q, setQ] = useState(search.q ?? "");
+  const [debouncedQ, setDebouncedQ] = useState(search.q ?? "");
   const [category, setCategory] = useState(search.category ?? "all");
   const [brand, setBrand] = useState("all");
   const [sort, setSort] = useState(search.sort ?? "popular");
   const [maxPrice, setMaxPrice] = useState<number | "">("");
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedQ(q.trim());
+      navigate({ search: (prev: any) => ({ ...prev, q: q.trim() || undefined }), replace: true });
+    }, 250);
+    return () => clearTimeout(t);
+  }, [q, navigate]);
 
   const { data: products = [], isLoading: productsLoading } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
   const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
@@ -47,7 +56,7 @@ function ProductsPage() {
 
   const filtered = useMemo(() => {
     let list = products.slice();
-    if (q) list = list.filter((p) => (p.title + " " + p.brand + " " + p.shortDescription).toLowerCase().includes(q.toLowerCase()));
+    if (debouncedQ) list = list.filter((p) => (p.title + " " + p.brand + " " + p.shortDescription).toLowerCase().includes(debouncedQ.toLowerCase()));
     if (category !== "all") list = list.filter((p) => p.categorySlug === category);
     if (brand !== "all") list = list.filter((p) => p.brand === brand);
     if (maxPrice !== "") list = list.filter((p) => p.startingPrice <= Number(maxPrice));
