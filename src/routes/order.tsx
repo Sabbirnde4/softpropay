@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCart, cartTotal } from "@/store/cart";
+import { useCoupon, computeDiscount, WELCOME_COUPON } from "@/store/coupon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +13,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
+import { Gift, X, Tag } from "lucide-react";
+import { toast } from "sonner";
 
 const LS_KEY = "dgs-last-customer";
 
@@ -37,6 +40,10 @@ export const Route = createFileRoute("/order")({
 function OrderPage() {
   const items = useCart((s) => s.items);
   const subtotal = cartTotal(items);
+  const { applied, apply, remove, markUsed } = useCoupon();
+  const [couponInput, setCouponInput] = useState("");
+  const discount = computeDiscount(subtotal, applied);
+  const total = Math.max(0, subtotal - discount);
   const orderRef = useMemo(() => generateOrderReference(), []);
   const navigate = useNavigate();
   const [showOptional, setShowOptional] = useState(false);
@@ -81,16 +88,22 @@ function OrderPage() {
 
   const submit = (data: FormData) => {
     const channel = data.channel;
+    const noteWithCoupon = [
+      data.note,
+      applied ? `Coupon: ${applied.code} (−${formatCurrency(discount)})` : null,
+    ]
+      .filter(Boolean)
+      .join(" | ");
     const message = buildOrderMessage({
       items,
-      total: subtotal,
+      total,
       orderReference: orderRef,
       customer: {
         fullName: data.fullName,
         phone: data.phone,
         email: data.email || "",
         preferredContact: channel,
-        note: data.note,
+        note: noteWithCoupon || undefined,
       },
       deliveryMethod: channel,
     });
@@ -112,11 +125,12 @@ function OrderPage() {
       }
       sessionStorage.setItem(
         "dgs-last-order",
-        JSON.stringify({ orderRef, total: subtotal, items, customer: data, channel }),
+        JSON.stringify({ orderRef, total, subtotal, discount, coupon: applied?.code ?? null, items, customer: data, channel }),
       );
       window.open(url, "_blank");
     }
-    navigate({ to: "/payment", search: { ref: orderRef, amount: subtotal } });
+    if (applied) markUsed();
+    navigate({ to: "/payment", search: { ref: orderRef, amount: total } });
   };
 
   const channel = form.watch("channel");
@@ -271,11 +285,78 @@ function OrderPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 border-t pt-3 text-sm">
-              <div className="flex items-baseline justify-between">
-                <span>Total</span>
-                <span className="text-xl font-bold text-primary">{formatCurrency(subtotal)}</span>
+            <div className="mt-4 space-y-2 border-t pt-3 text-sm">
+              {/* Coupon row */}
+              {applied ? (
+                <div className="flex items-center justify-between rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Tag className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate text-xs font-medium">
+                      <span className="font-mono">{applied.code}</span> · {applied.label}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      remove();
+                      toast.message("Coupon removed");
+                    }}
+                    className="rounded p-1 text-emerald-700 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-900/40"
+                    aria-label="Remove coupon"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <Gift className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                      placeholder="Coupon code"
+                      className="h-9 pl-8 text-sm"
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-9"
+                    onClick={() => {
+                      if (couponInput.trim() === WELCOME_COUPON.code) {
+                        apply(WELCOME_COUPON);
+                        toast.success("WELCOME10 applied — 10% off!");
+                        setCouponInput("");
+                      } else {
+                        toast.error("Invalid coupon code");
+                      }
+                    }}
+                  >
+                    Apply
+                  </Button>
+                </div>
+              )}
+
+              <div className="flex items-baseline justify-between text-muted-foreground">
+                <span>Subtotal</span>
+                <span>{formatCurrency(subtotal)}</span>
               </div>
+              {discount > 0 && (
+                <div className="flex items-baseline justify-between text-emerald-600 dark:text-emerald-400">
+                  <span>Discount ({applied?.percentOff}%)</span>
+                  <span>−{formatCurrency(discount)}</span>
+                </div>
+              )}
+              <div className="flex items-baseline justify-between border-t pt-2">
+                <span className="font-medium">Total</span>
+                <span className="text-xl font-bold text-primary">{formatCurrency(total)}</span>
+              </div>
+              {discount > 0 && (
+                <p className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                  You save {formatCurrency(discount)} 🎉
+                </p>
+              )}
             </div>
           </div>
         </aside>
