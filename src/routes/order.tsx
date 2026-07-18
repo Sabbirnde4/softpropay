@@ -88,16 +88,22 @@ function OrderPage() {
 
   const submit = (data: FormData) => {
     const channel = data.channel;
+    const noteWithCoupon = [
+      data.note,
+      applied ? `Coupon: ${applied.code} (−${formatCurrency(discount)})` : null,
+    ]
+      .filter(Boolean)
+      .join(" | ");
     const message = buildOrderMessage({
       items,
-      total: subtotal,
+      total,
       orderReference: orderRef,
       customer: {
         fullName: data.fullName,
         phone: data.phone,
         email: data.email || "",
         preferredContact: channel,
-        note: data.note,
+        note: noteWithCoupon || undefined,
       },
       deliveryMethod: channel,
     });
@@ -119,11 +125,12 @@ function OrderPage() {
       }
       sessionStorage.setItem(
         "dgs-last-order",
-        JSON.stringify({ orderRef, total: subtotal, items, customer: data, channel }),
+        JSON.stringify({ orderRef, total, subtotal, discount, coupon: applied?.code ?? null, items, customer: data, channel }),
       );
       window.open(url, "_blank");
     }
-    navigate({ to: "/payment", search: { ref: orderRef, amount: subtotal } });
+    if (applied) markUsed();
+    navigate({ to: "/payment", search: { ref: orderRef, amount: total } });
   };
 
   const channel = form.watch("channel");
