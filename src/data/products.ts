@@ -1,5 +1,6 @@
 import type { Product } from "@/types";
 import openaiLogo from "@/assets/openai-logo.png.asset.json";
+import claudeLogo from "@/assets/claude-logo.png.asset.json";
 
 // DEMO DATA — for frontend demonstration only.
 export const products: Product[] = [
@@ -63,7 +64,7 @@ export const products: Product[] = [
     shortDescription: "Legitimate Claude Pro activation on your own Anthropic account.",
     description:
       "Assistance service to activate Claude Pro on your personal Anthropic account. We do not sell shared accounts.",
-    logo: "🧠",
+    logo: claudeLogo.url,
     startingPrice: 2400,
     originalPrice: 3000,
     currency: "BDT",
