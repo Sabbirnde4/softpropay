@@ -19,6 +19,7 @@ import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ReviewPrompt } from "@/components/shared/ReviewPrompt";
 import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
+import { loadAnalytics, trackPageView } from "@/lib/analytics";
 
 function NotFoundComponent() {
   return (
