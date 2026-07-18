@@ -290,7 +290,7 @@ function OrderPage() {
             )}
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 hidden sm:block">
             <Button
               type="button"
               variant={channel === "telegram" ? "telegram" : "whatsapp"}
@@ -312,6 +312,7 @@ function OrderPage() {
               No account needed — checkout as guest.
             </p>
           </div>
+
         </form>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
