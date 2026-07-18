@@ -78,7 +78,7 @@ export function Navbar() {
                 </SheetTitle>
               </SheetHeader>
 
-              <nav className="flex flex-col p-2">
+              <nav className="flex flex-col gap-1 p-2">
                 {links.map((l) => {
                   const Icon = l.icon;
                   return (
