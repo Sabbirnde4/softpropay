@@ -57,7 +57,7 @@ function ProductDetailPage() {
     trackViewItem({
       id: product.id,
       name: product.title,
-      price: p?.priceBDT ?? 0,
+      price: p?.price ?? 0,
       brand: product.brand,
       category: product.categorySlug,
     });
