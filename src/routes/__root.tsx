@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { WelcomeBanner } from "@/components/shared/WelcomeBanner";
+import { InAppBrowserBanner } from "@/components/shared/InAppBrowserBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
@@ -20,6 +21,7 @@ import { ReviewPrompt } from "@/components/shared/ReviewPrompt";
 import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
 import { loadAnalytics, trackPageView } from "@/lib/analytics";
+import { captureAttribution } from "@/lib/utm";
 
 function NotFoundComponent() {
   return (
