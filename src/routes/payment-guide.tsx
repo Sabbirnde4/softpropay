@@ -30,7 +30,11 @@ function PaymentGuide() {
           {paymentMethods.map((m) => (
             <div key={m.id} className="rounded-2xl border bg-card p-5">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-md text-white text-sm font-bold" style={{ backgroundColor: m.color }}>{m.name.charAt(0)}</span>
+                {m.logo ? (
+                  <img src={m.logo} alt={m.name} className="h-10 w-10 rounded-md object-contain bg-white p-1 border" />
+                ) : (
+                  <span className="grid h-10 w-10 place-items-center rounded-md text-white text-sm font-bold" style={{ backgroundColor: m.color }}>{m.name.charAt(0)}</span>
+                )}
                 <div>
                   <div className="font-semibold">{m.name}</div>
                   <div className="text-xs text-muted-foreground">{m.accountType} · {m.accountHolder}</div>
