@@ -17,6 +17,7 @@ import {
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/product/ProductCard";
+import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 
 export const Route = createFileRoute("/products/$slug")({
   head: () => ({
