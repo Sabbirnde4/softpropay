@@ -64,11 +64,6 @@ function ProductDetailPage() {
     });
   }, [product]);
 
-  if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
-  if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
-
-  const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
-
   // Best-value package = biggest discount %; fallback to the last (usually longest) package
   const bestValueId = useMemo(() => {
     if (!product || product.packages.length < 2) return null;
@@ -81,12 +76,15 @@ function ProductDetailPage() {
     return bestId;
   }, [product]);
 
+  const orderRef = useMemo(() => generateOrderReference(), []);
+
+  if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
+  if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
+
+  const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
   const savings = pkg.originalPrice ? pkg.originalPrice - pkg.price : 0;
   const savingsPct = pkg.originalPrice ? Math.round((savings / pkg.originalPrice) * 100) : 0;
 
-
-
-  const orderRef = useMemo(() => generateOrderReference(), []);
 
   const cartItem = {
     id: `${product.id}-${pkg.id}`,
