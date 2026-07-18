@@ -99,7 +99,9 @@
   --hero-fg: oklch(0.99 0 0);
   --hero-muted: oklch(0.7 0.02 260);
   --hero-border: oklch(1 0 0 / 10%);
+  --hero-border-hover: oklch(1 0 0 / 20%);
   --hero-card: oklch(1 0 0 / 3%);
+  --hero-card-hover: oklch(1 0 0 / 6%);
   --hero-primary: oklch(0.99 0 0);
   --hero-primary-foreground: oklch(0.08 0.01 260);
 }
