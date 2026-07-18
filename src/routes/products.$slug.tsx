@@ -260,7 +260,7 @@ function ProductDetailPage() {
               <a href={telegramLink(message)} target="_blank" rel="noreferrer">
                 <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Order on Telegram</Button>
               </a>
-              <Button variant="outline" size="lg" className="gap-2" onClick={() => { addItem(cartItem); toast.success("Added to cart"); }}>
+              <Button variant="outline" size="lg" className="gap-2" onClick={handleAddToCart}>
                 <ShoppingCart className="h-5 w-5" /> Add to cart
               </Button>
               <Button variant="ghost" size="icon" aria-label="Wishlist" onClick={() => toggleWishlist(product.id)}>
