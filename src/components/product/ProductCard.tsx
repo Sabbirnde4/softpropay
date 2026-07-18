@@ -53,11 +53,15 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex min-w-0 items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-          <span className="truncate">{product.brand}</span>
+          <span className="min-w-0 flex-1 truncate">{product.brand}</span>
           {product.isVerified && (
-            <span className="inline-flex shrink-0 items-center gap-1 text-primary"><ShieldCheck className="h-3 w-3" /> Verified</span>
+            <span className="inline-flex shrink-0 items-center gap-1 text-primary">
+              <ShieldCheck className="h-3 w-3" />
+              <span className="hidden sm:inline">Verified</span>
+            </span>
           )}
         </div>
+
         <Link to="/products/$slug" params={{ slug: product.slug }} className="line-clamp-2 text-sm font-semibold hover:text-primary sm:text-base">
           {product.title}
         </Link>
