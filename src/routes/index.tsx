@@ -90,7 +90,7 @@ function HomePage() {
           <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featured.slice(0, 3).map((p) => (
               <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }}>
-                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 transition-all hover:-translate-y-1 hover:border-hero-border-hover hover:bg-hero-card-hover">
+                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 hover:border-hero-border-hover hover:bg-hero-card-hover">
                   <div className="mb-6 flex items-start justify-between">
                     <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl [&_img]:h-8 [&_img]:w-8 [&_img]:invert">
                       <ProductLogo logo={p.logo} alt={p.title} />
