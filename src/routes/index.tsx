@@ -91,23 +91,23 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 sm:mt-16 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featured.slice(0, 3).map((p) => (
               <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }}>
-                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 hover:border-hero-border-hover hover:bg-hero-card-hover">
-                  <div className="mb-6 flex items-start justify-between">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl [&_img]:h-8 [&_img]:w-8 [&_img]:invert">
+                <div className="group relative h-full rounded-2xl sm:rounded-3xl border border-hero-border bg-hero-card p-3 sm:p-6 hover:border-hero-border-hover hover:bg-hero-card-hover">
+                  <div className="mb-3 sm:mb-6 flex items-start justify-between gap-2">
+                    <div className="grid h-9 w-9 sm:h-12 sm:w-12 place-items-center rounded-xl sm:rounded-2xl bg-white/10 text-lg sm:text-2xl [&_img]:h-6 [&_img]:w-6 sm:[&_img]:h-8 sm:[&_img]:w-8 [&_img]:invert">
                       <ProductLogo logo={p.logo} alt={p.title} />
                     </div>
-                    <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-bold text-success">
-                      {p.badge || (p.availability === "in_stock" ? "In Stock" : p.availability === "limited" ? "Limited" : "Out of Stock")}
+                    <span className="shrink-0 rounded-full border border-success/20 bg-success/10 px-2 py-0.5 text-[9px] sm:text-xs font-bold text-success">
+                      {p.badge || (p.availability === "in_stock" ? "In Stock" : p.availability === "limited" ? "Limited" : "Out")}
                     </span>
                   </div>
-                  <h3 className="mb-2 text-xl font-bold text-hero-fg">{p.title}</h3>
-                  <p className="mb-6 line-clamp-2 text-sm text-hero-muted">{p.shortDescription}</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-hero-fg">{formatCurrency(p.startingPrice)}</span>
-                    <span className="text-sm font-bold text-hero-muted transition-colors group-hover:text-hero-fg">
+                  <h3 className="mb-1 sm:mb-2 line-clamp-2 text-sm sm:text-xl font-bold text-hero-fg">{p.title}</h3>
+                  <p className="mb-3 sm:mb-6 hidden sm:line-clamp-2 sm:block text-sm text-hero-muted">{p.shortDescription}</p>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-base sm:text-2xl font-bold text-hero-fg">{formatCurrency(p.startingPrice)}</span>
+                    <span className="hidden sm:inline text-sm font-bold text-hero-muted transition-colors group-hover:text-hero-fg">
                       View Details →
                     </span>
                   </div>
@@ -115,6 +115,7 @@ function HomePage() {
               </Link>
             ))}
           </div>
+
         </div>
       </section>
 
