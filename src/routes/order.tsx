@@ -81,6 +81,7 @@ function OrderPage() {
             <div>
               <Label htmlFor="fullName">Full name</Label>
               <Input id="fullName" autoComplete="name" {...form.register("fullName")} />
+              {form.formState.errors.fullName && <p className="mt-1 text-xs text-destructive">{form.formState.errors.fullName.message}</p>}
             </div>
             <div>
               <Label htmlFor="phone">Mobile number</Label>
