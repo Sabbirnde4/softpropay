@@ -172,7 +172,7 @@ function OrderPage() {
               <div className="truncate text-xs font-semibold">
                 {items[0].title}{items.length > 1 ? ` +${items.length - 1} more` : ""}
               </div>
-              <div className="text-[10px] text-muted-foreground">Order #{orderRef} · Tap to {`{`}details{`}`}</div>
+              <div className="text-[10px] text-muted-foreground">Order #{orderRef} · Tap for details</div>
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-right">
