@@ -11,7 +11,7 @@ import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrd
 import { useCart } from "@/store/cart";
 import { toast } from "sonner";
 import {
-  ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, Share2, CheckCircle2, AlertTriangle,
+  ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, CheckCircle2, AlertTriangle,
   Minus, Plus, Flame, Sparkles, HelpCircle,
 } from "lucide-react";
 
