@@ -56,7 +56,7 @@ function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="container-page py-12">
+      <section className="container-page py-12 cv-auto">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Shop by category</h2>
@@ -86,7 +86,8 @@ function HomePage() {
       </section>
 
       {/* Popular */}
-      <section className="container-page py-8">
+      <section className="container-page py-8 cv-auto">
+
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Popular products</h2>
@@ -106,7 +107,7 @@ function HomePage() {
       </section>
 
       {/* Best sellers */}
-      <section className="container-page py-8">
+      <section className="container-page py-8 cv-auto">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Best sellers</h2>
@@ -127,7 +128,7 @@ function HomePage() {
 
 
       {/* CTA */}
-      <section className="container-page pb-16">
+      <section className="container-page pb-16 cv-auto">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-8 text-center text-primary-foreground shadow-elegant sm:p-12">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />

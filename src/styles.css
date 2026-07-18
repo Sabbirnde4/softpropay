@@ -9,6 +9,11 @@
   pointer-events: none !important;
 }
 
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
