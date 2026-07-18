@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Gift, X, Tag, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
+import { getAttribution } from "@/lib/utm";
 
 const LS_KEY = "dgs-last-customer";
 
