@@ -264,3 +264,13 @@
 @utility shadow-card {
   box-shadow: var(--shadow-card);
 }
+
+@keyframes wa-wiggle {
+  0%, 92%, 100% { transform: rotate(0deg) scale(1); }
+  94% { transform: rotate(-12deg) scale(1.05); }
+  96% { transform: rotate(12deg) scale(1.05); }
+  98% { transform: rotate(-8deg) scale(1.05); }
+}
+.wa-attract {
+  animation: wa-wiggle 2.4s ease-in-out infinite;
+}
