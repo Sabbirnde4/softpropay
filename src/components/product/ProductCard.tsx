@@ -78,9 +78,10 @@ export function ProductCard({ product }: { product: Product }) {
         )}
 
         <div className="mt-auto grid gap-2 pt-3">
-          <Link to="/products/$slug" params={{ slug: product.slug }}>
-            <Button className="w-full" size="sm">View details</Button>
-          </Link>
+          <Button asChild className="w-full" size="sm">
+            <Link to="/products/$slug" params={{ slug: product.slug }}>View details</Link>
+          </Button>
+
           <div className="grid grid-cols-2 gap-2">
             <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="min-w-0">
               <Button variant="whatsapp" size="sm" className="w-full gap-1 px-2 text-xs sm:text-sm">
