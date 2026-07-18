@@ -180,7 +180,6 @@ function OrderPage() {
               <Input
                 id="fullName"
                 type="text"
-                name="fullName"
                 autoComplete="name"
                 autoCapitalize="words"
                 autoCorrect="off"
