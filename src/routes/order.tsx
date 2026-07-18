@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCart, cartTotal } from "@/store/cart";
+import { useCoupon, computeDiscount, WELCOME_COUPON } from "@/store/coupon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +13,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
+import { Gift, X, Tag } from "lucide-react";
+import { toast } from "sonner";
 
 const LS_KEY = "dgs-last-customer";
 
@@ -37,6 +40,10 @@ export const Route = createFileRoute("/order")({
 function OrderPage() {
   const items = useCart((s) => s.items);
   const subtotal = cartTotal(items);
+  const { applied, apply, remove, markUsed } = useCoupon();
+  const [couponInput, setCouponInput] = useState("");
+  const discount = computeDiscount(subtotal, applied);
+  const total = Math.max(0, subtotal - discount);
   const orderRef = useMemo(() => generateOrderReference(), []);
   const navigate = useNavigate();
   const [showOptional, setShowOptional] = useState(false);
