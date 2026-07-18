@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { findProductBySlug, products } from "@/data/products";
+import { useQuery } from "@tanstack/react-query";
+import { fetchProductBySlug, fetchProducts } from "@/data/productsApi";
 import { Button } from "@/components/ui/button";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { ProductLogo } from "@/components/product/ProductLogo";
@@ -17,23 +18,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ProductCard } from "@/components/product/ProductCard";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }): import("@/types").Product => {
-    const product = findProductBySlug(params.slug);
-    if (!product) throw notFound();
-    return product;
-  },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} — DigitalStore BD` },
-          { name: "description", content: loaderData.shortDescription },
-          { property: "og:title", content: loaderData.title },
-          { property: "og:description", content: loaderData.shortDescription },
-        ]
-      : [{ title: "Product not found" }, { name: "robots", content: "noindex" }],
+  head: () => ({
+    meta: [{ title: "Product — DigitalStore BD" }],
   }),
   component: ProductDetailPage,
 });
+
 
 function ProductDetailPage() {
   const product = Route.useLoaderData() as import("@/types").Product;
