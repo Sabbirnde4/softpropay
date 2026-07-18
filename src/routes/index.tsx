@@ -27,8 +27,11 @@ const steps = [
 ];
 
 function HomePage() {
-  const featured = featuredProducts();
-  const sellers = bestSellers();
+  const { data: products = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  const featured = products.filter((p) => p.isFeatured);
+  const sellers = products.filter((p) => p.isBestSeller);
+
 
   return (
     <div>
