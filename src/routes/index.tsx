@@ -38,42 +38,45 @@ function HomePage() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
-        <div className="container-page py-10 sm:py-16 md:py-24">
+        <div className="container-page py-8 sm:py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-4 py-1.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-3 py-1 sm:px-4 sm:py-1.5">
               <span className="inline-flex h-2 w-2 rounded-full bg-success" />
-              <span className="text-xs font-medium uppercase tracking-wide text-hero-muted">
+              <span className="text-[10px] sm:text-xs font-medium uppercase tracking-wide text-hero-muted">
                 Official Authorized Distributor
               </span>
             </div>
 
-            <h1 className="mt-6 bg-gradient-to-b from-hero-fg to-hero-muted bg-clip-text text-4xl font-bold leading-[1.1] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="mt-4 sm:mt-6 bg-gradient-to-b from-hero-fg to-hero-muted bg-clip-text text-3xl font-bold leading-[1.15] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl">
               Affordable Subscription
               <br className="hidden sm:block" /> Services You Can Trust
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-hero-muted md:text-xl">
+            <p className="mx-auto mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg leading-relaxed text-hero-muted md:text-xl">
               {siteConfig.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link to="/products">
-                <Button size="xl" className="gap-2 bg-hero-primary text-hero-primary-foreground hover:bg-hero-primary/90">
+            <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+              <Link to="/products" className="sm:w-auto">
+                <Button size="lg" className="w-full gap-2 bg-hero-primary text-hero-primary-foreground hover:bg-hero-primary/90 sm:size-xl">
                   Browse All Products <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
-                <Button variant="whatsappOutline" size="xl" className="gap-2">
-                  <WhatsAppIcon className="h-5 w-5" /> Order via WhatsApp
-                </Button>
-              </a>
-              <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
-                <Button variant="telegramOutline" size="xl" className="gap-2">
-                  <TelegramIcon className="h-5 w-5" /> Telegram
-                </Button>
-              </a>
+              <div className="grid grid-cols-2 gap-2 sm:contents">
+                <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
+                  <Button variant="whatsappOutline" size="lg" className="w-full gap-2">
+                    <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+                  </Button>
+                </a>
+                <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
+                  <Button variant="telegramOutline" size="lg" className="w-full gap-2">
+                    <TelegramIcon className="h-5 w-5" /> Telegram
+                  </Button>
+                </a>
+              </div>
             </div>
           </div>
+
 
           <div className="mt-16 border-t border-hero-border pt-8">
             <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-hero-muted/70">
