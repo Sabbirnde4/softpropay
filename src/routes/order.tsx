@@ -108,6 +108,9 @@ function OrderPage() {
     const message = buildOrderMessage({
       items,
       total,
+      subtotal,
+      discount: discount || undefined,
+      couponCode: applied?.code,
       orderReference: orderRef,
       customer: {
         fullName: data.fullName,
