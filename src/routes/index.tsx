@@ -40,12 +40,6 @@ function HomePage() {
       <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
         <div className="container-page py-10 sm:py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-4 py-1.5">
-              <span className="inline-flex h-2 w-2 rounded-full bg-success" />
-              <span className="text-xs font-medium uppercase tracking-wide text-hero-muted">
-                Official Authorized Distributor
-              </span>
-            </div>
 
             <h1 className="mt-6 bg-gradient-to-b from-hero-fg to-hero-muted bg-clip-text text-4xl font-bold leading-[1.1] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl">
               Affordable Subscription
