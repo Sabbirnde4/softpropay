@@ -16,6 +16,12 @@ export const siteConfig = {
     facebook: "https://facebook.com/",
     instagram: "https://instagram.com/",
   },
+  // Analytics — leave empty strings to disable. Populate to enable tracking.
+  // GA4: "G-XXXXXXXXXX"   |   Meta Pixel: numeric string, e.g. "1234567890"
+  analytics: {
+    ga4MeasurementId: "",
+    metaPixelId: "",
+  },
 } as const;
 
 export type SiteConfig = typeof siteConfig;
