@@ -53,7 +53,9 @@
   --color-hero-fg: var(--hero-fg);
   --color-hero-muted: var(--hero-muted);
   --color-hero-border: var(--hero-border);
+  --color-hero-border-hover: var(--hero-border-hover);
   --color-hero-card: var(--hero-card);
+  --color-hero-card-hover: var(--hero-card-hover);
   --color-hero-primary: var(--hero-primary);
   --color-hero-primary-foreground: var(--hero-primary-foreground);
 }
