@@ -371,7 +371,13 @@ function OrderPage() {
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                       placeholder="Coupon code"
-                      className="h-9 pl-8 text-sm"
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      enterKeyHint="done"
+                      maxLength={20}
+                      className="h-9 pl-8 text-sm font-mono uppercase"
                     />
                   </div>
                   <Button
