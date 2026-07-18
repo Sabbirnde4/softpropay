@@ -158,6 +158,8 @@ function RootComponent() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("ref");
     if (code && /^[A-Z0-9]{4,12}$/i.test(code)) setReferredBy(code);
+    // Capture UTM / referrer / in-app source once per visitor for attribution
+    captureAttribution();
   }, [setReferredBy]);
 
   // Load GA4 + Meta Pixel (once) and fire page_view on every route change.
