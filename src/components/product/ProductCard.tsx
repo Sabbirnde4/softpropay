@@ -35,14 +35,13 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
-        <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-accent/60 via-accent/30 to-muted/40">
-          <div aria-hidden className="absolute inset-0 flex items-center justify-center p-4 sm:p-6">
-            <ProductLogo
-              logo={product.logo}
-              alt={product.title}
-              className="max-h-[70%] max-w-[80%] object-contain drop-shadow-sm"
-            />
-          </div>
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+          <ProductLogo
+            logo={product.logo}
+            alt={product.title}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+
           {product.badge && (
             <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-gradient-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
               {product.badge}
