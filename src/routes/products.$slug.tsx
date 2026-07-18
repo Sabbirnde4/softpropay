@@ -17,6 +17,7 @@ import {
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/product/ProductCard";
+import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 
 export const Route = createFileRoute("/products/$slug")({
   head: () => ({
@@ -48,6 +49,19 @@ function ProductDetailPage() {
   }, [product, pkgId]);
 
   useEffect(() => { if (product) addRV(product.id); }, [product, addRV]);
+
+  // Fire GA4/Pixel view_item once per product view
+  useEffect(() => {
+    if (!product) return;
+    const p = product.packages[0];
+    trackViewItem({
+      id: product.id,
+      name: product.title,
+      price: p?.price ?? 0,
+      brand: product.brand,
+      category: product.categorySlug,
+    });
+  }, [product]);
 
   if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
   if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
@@ -85,6 +99,26 @@ function ProductDetailPage() {
     duration: pkg.duration,
     quantity: qty,
     price: pkg.price,
+  };
+
+  const analyticsItem = {
+    id: cartItem.id,
+    name: `${product.title} — ${pkg.name}`,
+    price: pkg.price,
+    quantity: qty,
+    brand: product.brand,
+    category: product.categorySlug,
+  };
+  const handleAddToCart = () => {
+    addItem(cartItem);
+    trackAddToCart(analyticsItem);
+    toast.success("Added to cart");
+  };
+  const handleBuyNow = () => {
+    addItem(cartItem);
+    trackAddToCart(analyticsItem);
+    trackBeginCheckout([analyticsItem]);
+    navigate({ to: "/order" });
   };
 
   const message = buildOrderMessage({
@@ -226,7 +260,7 @@ function ProductDetailPage() {
               <a href={telegramLink(message)} target="_blank" rel="noreferrer">
                 <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Order on Telegram</Button>
               </a>
-              <Button variant="outline" size="lg" className="gap-2" onClick={() => { addItem(cartItem); toast.success("Added to cart"); }}>
+              <Button variant="outline" size="lg" className="gap-2" onClick={handleAddToCart}>
                 <ShoppingCart className="h-5 w-5" /> Add to cart
               </Button>
               <Button variant="ghost" size="icon" aria-label="Wishlist" onClick={() => toggleWishlist(product.id)}>
@@ -381,7 +415,7 @@ function ProductDetailPage() {
             size="lg"
             variant="outline"
             className="shrink-0 gap-1.5 px-3"
-            onClick={() => { addItem(cartItem); toast.success("Added to cart"); }}
+            onClick={handleAddToCart}
             aria-label="Add to cart"
           >
             <ShoppingCart className="h-5 w-5" />
@@ -389,10 +423,7 @@ function ProductDetailPage() {
           <Button
             size="lg"
             className="shrink-0 gap-1.5 px-4 font-semibold"
-            onClick={() => {
-              addItem(cartItem);
-              navigate({ to: "/order" });
-            }}
+            onClick={handleBuyNow}
           >
             Buy Now
           </Button>
