@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { findProductBySlug, products } from "@/data/products";
+import { useQuery } from "@tanstack/react-query";
+import { fetchProductBySlug, fetchProducts } from "@/data/productsApi";
 import { Button } from "@/components/ui/button";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { ProductLogo } from "@/components/product/ProductLogo";
@@ -17,38 +18,42 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ProductCard } from "@/components/product/ProductCard";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }): import("@/types").Product => {
-    const product = findProductBySlug(params.slug);
-    if (!product) throw notFound();
-    return product;
-  },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} — DigitalStore BD` },
-          { name: "description", content: loaderData.shortDescription },
-          { property: "og:title", content: loaderData.title },
-          { property: "og:description", content: loaderData.shortDescription },
-        ]
-      : [{ title: "Product not found" }, { name: "robots", content: "noindex" }],
+  head: () => ({
+    meta: [{ title: "Product — DigitalStore BD" }],
   }),
   component: ProductDetailPage,
 });
 
+
 function ProductDetailPage() {
-  const product = Route.useLoaderData() as import("@/types").Product;
+  const { slug } = Route.useParams();
   const navigate = useNavigate();
   const addItem = useCart((s) => s.addItem);
   const addRV = useCart((s) => s.addRecentlyViewed);
   const wishlist = useCart((s) => s.wishlist);
   const toggleWishlist = useCart((s) => s.toggleWishlist);
 
-  const [pkgId, setPkgId] = useState(product.packages[0].id);
+  const { data: product, isLoading } = useQuery({
+    queryKey: ["product", slug],
+    queryFn: () => fetchProductBySlug(slug),
+  });
+  const { data: allProducts = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+
+  const [pkgId, setPkgId] = useState<string | undefined>(undefined);
   const [qty, setQty] = useState(1);
 
-  useEffect(() => { addRV(product.id); }, [product.id, addRV]);
+  useEffect(() => {
+    if (product && !pkgId) setPkgId(product.packages[0]?.id);
+  }, [product, pkgId]);
+
+  useEffect(() => { if (product) addRV(product.id); }, [product, addRV]);
+
+  if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
+  if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
 
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
+
+
   const orderRef = useMemo(() => generateOrderReference(), []);
 
   const cartItem = {
@@ -71,7 +76,7 @@ function ProductDetailPage() {
     orderReference: orderRef,
   });
 
-  const related = products.filter((p) => p.id !== product.id && p.categorySlug === product.categorySlug).slice(0, 4);
+  const related = allProducts.filter((p) => p.id !== product.id && p.categorySlug === product.categorySlug).slice(0, 4);
 
   return (
     <div className="pb-28 lg:pb-10">

@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Wallet, PackageCheck, ShoppingBag, CreditCard, CheckCircle2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductLogo } from "@/components/product/ProductLogo";
-import { products, featuredProducts, bestSellers } from "@/data/products";
-import { categories } from "@/data/categories";
+import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 import { formatCurrency } from "@/lib/formatCurrency";
@@ -16,6 +16,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+
 const steps = [
   { icon: ShoppingBag, title: "Select a product", desc: "Browse authorized digital products and pick one." },
   { icon: PackageCheck, title: "Choose a package", desc: "Select the duration or plan that fits you." },
@@ -26,8 +27,11 @@ const steps = [
 ];
 
 function HomePage() {
-  const featured = featuredProducts();
-  const sellers = bestSellers();
+  const { data: products = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  const featured = products.filter((p) => p.isFeatured);
+  const sellers = products.filter((p) => p.isBestSeller);
+
 
   return (
     <div>
@@ -244,8 +248,8 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <p className="pb-8 text-center text-xs text-muted-foreground">Demo product data shown for illustration. Prices and stock may not reflect live inventory.</p>
-      <span>{products.length} products in catalog</span>
+      <p className="pb-8 text-center text-xs text-muted-foreground">{products.length} products in catalog</p>
+
     </div>
   );
 }

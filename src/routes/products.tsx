@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { z } from "zod";
-import { products } from "@/data/products";
-import { categories } from "@/data/categories";
+import { useQuery } from "@tanstack/react-query";
+import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Filter, Search, SlidersHorizontal, PackageX } from "lucide-react";
+
 
 const searchSchema = z.object({
   category: z.string().optional(),
@@ -38,7 +39,10 @@ function ProductsPage() {
   const [sort, setSort] = useState(search.sort ?? "popular");
   const [maxPrice, setMaxPrice] = useState<number | "">("");
 
-  const brands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))), []);
+  const { data: products = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+
+  const brands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))), [products]);
 
   const filtered = useMemo(() => {
     let list = products.slice();
@@ -54,7 +58,8 @@ function ProductsPage() {
       default: list.sort((a, b) => b.reviewCount - a.reviewCount);
     }
     return list;
-  }, [q, category, brand, sort, maxPrice]);
+  }, [products, q, category, brand, sort, maxPrice]);
+
 
   const FiltersPanel = (
     <div className="space-y-5">
