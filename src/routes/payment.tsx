@@ -8,7 +8,7 @@ import { CopyButton } from "@/components/shared/CopyButton";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { buildPaymentProofMessage, whatsappLink, telegramLink } from "@/lib/generateOrderMessage";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
-import { AlertTriangle, ShieldAlert, Upload } from "lucide-react";
+import { Upload } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@tanstack/react-router";
