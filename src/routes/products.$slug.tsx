@@ -26,17 +26,33 @@ export const Route = createFileRoute("/products/$slug")({
 
 
 function ProductDetailPage() {
-  const product = Route.useLoaderData() as import("@/types").Product;
+  const { slug } = Route.useParams();
   const navigate = useNavigate();
   const addItem = useCart((s) => s.addItem);
   const addRV = useCart((s) => s.addRecentlyViewed);
   const wishlist = useCart((s) => s.wishlist);
   const toggleWishlist = useCart((s) => s.toggleWishlist);
 
-  const [pkgId, setPkgId] = useState(product.packages[0].id);
+  const { data: product, isLoading } = useQuery({
+    queryKey: ["product", slug],
+    queryFn: () => fetchProductBySlug(slug),
+  });
+  const { data: allProducts = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+
+  const [pkgId, setPkgId] = useState<string | undefined>(undefined);
   const [qty, setQty] = useState(1);
 
-  useEffect(() => { addRV(product.id); }, [product.id, addRV]);
+  useEffect(() => {
+    if (product && !pkgId) setPkgId(product.packages[0]?.id);
+  }, [product, pkgId]);
+
+  useEffect(() => { if (product) addRV(product.id); }, [product, addRV]);
+
+  if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
+  if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
+
+  const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
+
 
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
   const orderRef = useMemo(() => generateOrderReference(), []);
