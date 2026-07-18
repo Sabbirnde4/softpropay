@@ -432,7 +432,20 @@ function ProductDetailPage() {
         {related.length > 0 && (
           <section className="mt-12">
             <h2 className="mb-4 text-xl font-bold">Related products</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+            {/* Mobile: horizontal snap rail */}
+            <div className="-mx-4 sm:hidden">
+              <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {related.map((p) => (
+                  <div key={p.id} className="w-[72%] shrink-0 snap-start">
+                    <ProductCard product={p} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Tablet+ : grid */}
+            <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {related.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
           </section>
