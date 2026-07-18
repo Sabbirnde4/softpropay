@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrackOrderRouteImport } from './routes/track-order'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PaymentGuideRouteImport } from './routes/payment-guide'
 import { Route as PaymentRouteImport } from './routes/payment'
@@ -50,6 +51,11 @@ const SupportRoute = SupportRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsRoute = ProductsRouteImport.update({
@@ -192,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/payment': typeof PaymentRoute
   '/payment-guide': typeof PaymentGuideRoute
   '/products': typeof ProductsRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/track-order': typeof TrackOrderRoute
@@ -220,6 +227,7 @@ export interface FileRoutesByTo {
   '/payment': typeof PaymentRoute
   '/payment-guide': typeof PaymentGuideRoute
   '/products': typeof ProductsRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/track-order': typeof TrackOrderRoute
@@ -249,6 +257,7 @@ export interface FileRoutesById {
   '/payment': typeof PaymentRoute
   '/payment-guide': typeof PaymentGuideRoute
   '/products': typeof ProductsRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/track-order': typeof TrackOrderRoute
@@ -279,6 +288,7 @@ export interface FileRouteTypes {
     | '/payment'
     | '/payment-guide'
     | '/products'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/support'
     | '/track-order'
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/payment'
     | '/payment-guide'
     | '/products'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/support'
     | '/track-order'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/payment'
     | '/payment-guide'
     | '/products'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/support'
     | '/track-order'
@@ -365,6 +377,7 @@ export interface RootRouteChildren {
   PaymentRoute: typeof PaymentRoute
   PaymentGuideRoute: typeof PaymentGuideRoute
   ProductsRoute: typeof ProductsRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
   TrackOrderRoute: typeof TrackOrderRoute
@@ -392,6 +405,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products': {
@@ -631,6 +651,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentRoute: PaymentRoute,
   PaymentGuideRoute: PaymentGuideRoute,
   ProductsRoute: ProductsRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
   TrackOrderRoute: TrackOrderRoute,
