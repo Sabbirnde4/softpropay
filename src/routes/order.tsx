@@ -237,18 +237,30 @@ function OrderPage() {
       </details>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
-        <form className="rounded-2xl border bg-card p-4 sm:p-6">
-          <h2 className="text-base font-semibold sm:text-lg">Your details</h2>
-          <p className="text-xs text-muted-foreground">Only 3 quick fields. Everything else is optional.</p>
+        <form className="rounded-2xl border bg-card p-3 sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold sm:text-lg">Your details</h2>
+              <p className="text-[11px] text-muted-foreground sm:text-xs">3 quick fields — everything else is optional.</p>
+            </div>
+            <div className="hidden shrink-0 items-center gap-1 rounded-full border bg-emerald-50 px-2 py-1 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 sm:flex">
+              <ShieldCheck className="h-3 w-3" /> Secure
+            </div>
+          </div>
 
-
-          <div className="mt-4 space-y-4">
+          <div className="mt-3 space-y-3 sm:mt-4 sm:space-y-4">
             {/* 1. Name */}
             <div>
-              <Label htmlFor="fullName">
+              <Label htmlFor="fullName" className="text-xs sm:text-sm">
                 Full name <span className="text-destructive">*</span>
               </Label>
-              <Input id="fullName" autoComplete="name" {...form.register("fullName")} />
+              <Input
+                id="fullName"
+                autoComplete="name"
+                placeholder="e.g. Rahim Ahmed"
+                className="mt-1 h-12 text-base sm:h-10 sm:text-sm"
+                {...form.register("fullName")}
+              />
               {form.formState.errors.fullName && (
                 <p className="mt-1 text-xs text-destructive">{form.formState.errors.fullName.message}</p>
               )}
@@ -256,7 +268,7 @@ function OrderPage() {
 
             {/* 2. WhatsApp number */}
             <div>
-              <Label htmlFor="phone">
+              <Label htmlFor="phone" className="text-xs sm:text-sm">
                 WhatsApp number <span className="text-destructive">*</span>
               </Label>
               <Input
@@ -265,6 +277,7 @@ function OrderPage() {
                 autoComplete="tel"
                 inputMode="tel"
                 placeholder="017XXXXXXXX"
+                className="mt-1 h-12 text-base sm:h-10 sm:text-sm"
                 {...form.register("phone")}
               />
               {form.formState.errors.phone && (
@@ -274,19 +287,30 @@ function OrderPage() {
 
             {/* 3. Delivery / send channel */}
             <div>
-              <Label htmlFor="channel">
+              <Label htmlFor="channel" className="text-xs sm:text-sm">
                 Send order via <span className="text-destructive">*</span>
               </Label>
-              {/* Native select on mobile — faster and OS-integrated */}
-              <select
-                id="channel"
-                value={channel}
-                onChange={(e) => form.setValue("channel", e.target.value as "whatsapp" | "telegram", { shouldValidate: true })}
-                className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-3 text-sm sm:hidden"
-              >
-                <option value="whatsapp">WhatsApp</option>
-                <option value="telegram">Telegram</option>
-              </select>
+              {/* Mobile: two large tap targets */}
+              <div className="mt-1.5 grid grid-cols-2 gap-2 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => form.setValue("channel", "whatsapp", { shouldValidate: true })}
+                  className={`flex h-12 items-center justify-center gap-1.5 rounded-md border text-sm font-medium ${
+                    channel === "whatsapp" ? "border-primary bg-primary/5 text-primary" : "bg-background"
+                  }`}
+                >
+                  <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+                </button>
+                <button
+                  type="button"
+                  onClick={() => form.setValue("channel", "telegram", { shouldValidate: true })}
+                  className={`flex h-12 items-center justify-center gap-1.5 rounded-md border text-sm font-medium ${
+                    channel === "telegram" ? "border-primary bg-primary/5 text-primary" : "bg-background"
+                  }`}
+                >
+                  <TelegramIcon className="h-4 w-4" /> Telegram
+                </button>
+              </div>
               {/* Rich toggle on tablet+ */}
               <div className="mt-2 hidden grid-cols-2 gap-2 sm:grid">
                 <button
@@ -321,15 +345,16 @@ function OrderPage() {
                 + Add email or a note (optional)
               </button>
             ) : (
-              <div className="space-y-4 rounded-lg border border-dashed p-4">
+              <div className="space-y-3 rounded-lg border border-dashed p-3 sm:space-y-4 sm:p-4">
                 <div>
-                  <Label htmlFor="email">Email (optional)</Label>
+                  <Label htmlFor="email" className="text-xs sm:text-sm">Email (optional)</Label>
                   <Input
                     id="email"
                     type="email"
                     autoComplete="email"
                     inputMode="email"
                     placeholder="For receipt / backup delivery"
+                    className="mt-1 h-12 text-base sm:h-10 sm:text-sm"
                     {...form.register("email")}
                   />
                   {form.formState.errors.email && (
@@ -337,8 +362,8 @@ function OrderPage() {
                   )}
                 </div>
                 <div>
-                  <Label htmlFor="note">Note (optional)</Label>
-                  <Textarea id="note" rows={3} {...form.register("note")} placeholder="Anything we should know?" />
+                  <Label htmlFor="note" className="text-xs sm:text-sm">Note (optional)</Label>
+                  <Textarea id="note" rows={3} className="mt-1 text-base sm:text-sm" {...form.register("note")} placeholder="Anything we should know?" />
                 </div>
               </div>
             )}
