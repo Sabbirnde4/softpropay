@@ -125,7 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png" },
       { rel: "apple-touch-icon", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png" },
