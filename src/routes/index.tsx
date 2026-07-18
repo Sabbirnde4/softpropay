@@ -33,122 +33,83 @@ function HomePage() {
   const sellers = products.filter((p) => p.isBestSeller);
 
 
-  const bento = featured.slice(0, 3);
-
   return (
     <div>
-      {/* Hero — split editorial + bento featured stack */}
+      {/* Hero */}
       <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-        <div className="container-page relative py-16 md:py-24">
-          <div className="grid items-stretch gap-10 lg:grid-cols-12">
-            {/* Left column — editorial */}
-            <div className="flex flex-col justify-center lg:col-span-7">
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-hero-border bg-hero-card px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                <span className="inline-flex h-2 w-2 rounded-full bg-success" />
+        <div className="container-page py-16 md:py-24">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-4 py-1.5">
+              <span className="inline-flex h-2 w-2 rounded-full bg-success" />
+              <span className="text-xs font-medium uppercase tracking-wide text-hero-muted">
                 Official Authorized Distributor
-              </div>
-
-              <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-hero-fg sm:text-6xl lg:text-7xl">
-                Affordable Subscription <br className="hidden sm:block" />
-                Services <span className="text-primary">You Can Trust.</span>
-              </h1>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-hero-muted md:text-lg">
-                {siteConfig.description}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link to="/products">
-                  <Button size="xl" className="gap-2 rounded-xl uppercase tracking-wide">
-                    Browse Products <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
-                  <Button variant="whatsappOutline" size="xl" className="gap-2 rounded-xl">
-                    <WhatsAppIcon className="h-5 w-5" /> WhatsApp
-                  </Button>
-                </a>
-                <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
-                  <Button variant="telegramOutline" size="xl" className="gap-2 rounded-xl">
-                    <TelegramIcon className="h-5 w-5" /> Telegram
-                  </Button>
-                </a>
-              </div>
+              </span>
             </div>
 
-            {/* Right column — bento featured stack */}
-            <div className="grid min-h-[440px] grid-cols-2 grid-rows-[1fr_1fr_auto] gap-4 lg:col-span-5">
-              {bento[0] && (
-                <Link
-                  to="/products/$slug"
-                  params={{ slug: bento[0].slug }}
-                  className="group relative col-span-1 row-span-1 flex flex-col justify-between overflow-hidden rounded-3xl border border-hero-border bg-hero-card p-6 hover:border-primary/50"
-                >
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/20 blur-3xl" />
-                  <div className="relative">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-primary">Premium</p>
-                    <h3 className="mt-2 text-lg font-bold leading-tight text-hero-fg">{bento[0].title}</h3>
-                  </div>
-                  <div className="relative flex items-end justify-between">
-                    <span className="text-sm font-bold text-hero-fg">{formatCurrency(bento[0].startingPrice)}</span>
-                    <div className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-hero-fg group-hover:bg-primary">
-                      <ArrowRight className="h-4 w-4" />
-                    </div>
-                  </div>
-                </Link>
-              )}
-              {bento[1] && (
-                <Link
-                  to="/products/$slug"
-                  params={{ slug: bento[1].slug }}
-                  className="group relative col-span-1 row-span-1 flex flex-col justify-between overflow-hidden rounded-3xl bg-primary p-6 text-primary-foreground"
-                >
-                  <div className="absolute right-4 top-4 font-heading text-4xl font-black italic text-white/25">01</div>
-                  <p className="relative text-[10px] font-bold uppercase tracking-widest text-white/70">Featured</p>
-                  <div className="relative">
-                    <h3 className="text-lg font-bold leading-tight">{bento[1].title}</h3>
-                    <div className="mt-3 flex items-end justify-between">
-                      <span className="text-sm font-bold">{formatCurrency(bento[1].startingPrice)}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </div>
-                  </div>
-                </Link>
-              )}
-              {bento[2] && (
-                <Link
-                  to="/products/$slug"
-                  params={{ slug: bento[2].slug }}
-                  className="group relative col-span-2 row-span-1 flex items-center justify-between overflow-hidden rounded-3xl border border-hero-border bg-hero-card p-6 hover:border-primary/50"
-                >
-                  <div className="min-w-0 max-w-[60%]">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-hero-muted">Editor's Pick</p>
-                    <h3 className="mt-2 truncate text-xl font-bold text-hero-fg">{bento[2].title}</h3>
-                    <p className="mt-1 line-clamp-1 text-xs text-hero-muted">{bento[2].shortDescription}</p>
-                    <div className="mt-3 inline-flex items-center gap-2 border-b border-primary pb-0.5 text-xs font-bold text-primary">
-                      View details <ArrowRight className="h-3 w-3" />
-                    </div>
-                  </div>
-                  <div className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-secondary [&_img]:h-14 [&_img]:w-14 [&_img]:object-contain">
-                    <ProductLogo logo={bento[2].logo} alt={bento[2].title} />
-                  </div>
-                </Link>
-              )}
+            <h1 className="mt-6 bg-gradient-to-b from-hero-fg to-hero-muted bg-clip-text text-4xl font-bold leading-[1.1] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl">
+              Affordable Subscription
+              <br className="hidden sm:block" /> Services You Can Trust
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-hero-muted md:text-xl">
+              {siteConfig.description}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link to="/products">
+                <Button size="xl" className="gap-2 bg-hero-primary text-hero-primary-foreground hover:bg-hero-primary/90">
+                  Browse All Products <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
+                <Button variant="whatsappOutline" size="xl" className="gap-2">
+                  <WhatsAppIcon className="h-5 w-5" /> Order via WhatsApp
+                </Button>
+              </a>
+              <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
+                <Button variant="telegramOutline" size="xl" className="gap-2">
+                  <TelegramIcon className="h-5 w-5" /> Telegram
+                </Button>
+              </a>
             </div>
           </div>
 
-          {/* Trust bar */}
           <div className="mt-16 border-t border-hero-border pt-8">
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-hero-muted/70">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-hero-muted/70">
               Authorized Service Provider For
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-8 opacity-60 md:gap-16">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-8 opacity-50 grayscale md:gap-16">
               {["OpenAI", "Microsoft", "Anthropic", "Adobe", "JetBrains"].map((brand) => (
-                <span key={brand} className="text-lg font-bold tracking-tight text-hero-fg md:text-xl">
+                <span key={brand} className="text-lg font-bold md:text-xl">
                   {brand}
                 </span>
               ))}
             </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featured.slice(0, 3).map((p) => (
+              <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }}>
+                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 hover:border-hero-border-hover hover:bg-hero-card-hover">
+                  <div className="mb-6 flex items-start justify-between">
+                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl [&_img]:h-8 [&_img]:w-8 [&_img]:invert">
+                      <ProductLogo logo={p.logo} alt={p.title} />
+                    </div>
+                    <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-bold text-success">
+                      {p.badge || (p.availability === "in_stock" ? "In Stock" : p.availability === "limited" ? "Limited" : "Out of Stock")}
+                    </span>
+                  </div>
+                  <h3 className="mb-2 text-xl font-bold text-hero-fg">{p.title}</h3>
+                  <p className="mb-6 line-clamp-2 text-sm text-hero-muted">{p.shortDescription}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-bold text-hero-fg">{formatCurrency(p.startingPrice)}</span>
+                    <span className="text-sm font-bold text-hero-muted transition-colors group-hover:text-hero-fg">
+                      View Details →
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
