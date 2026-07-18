@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
+import { ProductLogo } from "@/components/product/ProductLogo";
 import { whatsappLink, telegramLink, buildOrderMessage } from "@/lib/generateOrderMessage";
 import { generateOrderReference } from "@/lib/formatCurrency";
 
@@ -36,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
         <div className="relative flex aspect-[5/3] items-center justify-center overflow-hidden bg-gradient-to-br from-accent via-accent/60 to-muted text-6xl">
           <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%)" }} />
-          <span aria-hidden className="relative transition-transform duration-500 group-hover:scale-110">{product.logo}</span>
+          <span aria-hidden className="relative transition-transform duration-500 group-hover:scale-110 [&_img]:h-16 [&_img]:w-16"><ProductLogo logo={product.logo} alt={product.title} /></span>
           {product.badge && (
             <span className="absolute left-3 top-3 rounded-full bg-gradient-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
               {product.badge}
