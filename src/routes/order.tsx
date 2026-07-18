@@ -8,6 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatCurrency, generateOrderReference } from "@/lib/formatCurrency";
 import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrderMessage";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
+import { ProductLogo } from "@/components/product/ProductLogo";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";

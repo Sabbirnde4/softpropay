@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCart, cartTotal } from "@/store/cart";
+import { ProductLogo } from "@/components/product/ProductLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatCurrency, generateOrderReference } from "@/lib/formatCurrency";
