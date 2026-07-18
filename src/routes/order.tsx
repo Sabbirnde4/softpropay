@@ -422,6 +422,32 @@ function OrderPage() {
           </div>
         </aside>
       </div>
+
+      {/* Sticky mobile Continue CTA — sits above the bottom tab bar */}
+      <div
+        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+        className="fixed inset-x-0 z-40 border-t bg-background/95 px-3 py-2.5 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] backdrop-blur-md sm:hidden"
+      >
+        <div className="container-page flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Total</div>
+            <div className="text-lg font-bold leading-none text-primary">{formatCurrency(total)}</div>
+          </div>
+          <Button
+            type="button"
+            variant={channel === "telegram" ? "telegram" : "whatsapp"}
+            size="lg"
+            className="h-12 flex-1 gap-1.5 text-sm font-semibold"
+            onClick={form.handleSubmit(submit)}
+          >
+            {channel === "telegram" ? (
+              <><TelegramIcon className="h-4 w-4" /> Continue</>
+            ) : (
+              <><WhatsAppIcon className="h-4 w-4" /> Continue</>
+            )}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
