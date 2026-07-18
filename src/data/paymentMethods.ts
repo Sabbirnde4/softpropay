@@ -39,7 +39,7 @@ export const paymentMethods: PaymentMethod[] = [
     id: "rocket",
     name: "Rocket Send Money",
     type: "rocket",
-    number: "017342224670",
+    number: "01734222467",
     accountType: "Personal",
     accountHolder: "DigitalStore BD",
     color: "#8B2F8E",
