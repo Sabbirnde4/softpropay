@@ -4,11 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGridSkeleton } from "@/components/product/ProductCardSkeleton";
-import { ProductLogo } from "@/components/product/ProductLogo";
+
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
-import { formatCurrency } from "@/lib/formatCurrency";
+
 import * as Icons from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -56,32 +56,6 @@ function HomePage() {
                 </Button>
               </a>
             </div>
-          </div>
-
-
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featured.slice(0, 3).map((p) => (
-              <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }}>
-                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 hover:border-hero-border-hover hover:bg-hero-card-hover">
-                  <div className="mb-6 flex items-start justify-between">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl [&_img]:h-8 [&_img]:w-8 [&_img]:invert">
-                      <ProductLogo logo={p.logo} alt={p.title} />
-                    </div>
-                    <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-bold text-success">
-                      {p.badge || (p.availability === "in_stock" ? "In Stock" : p.availability === "limited" ? "Limited" : "Out of Stock")}
-                    </span>
-                  </div>
-                  <h3 className="mb-2 text-xl font-bold text-hero-fg">{p.title}</h3>
-                  <p className="mb-6 line-clamp-2 text-sm text-hero-muted">{p.shortDescription}</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-hero-fg">{formatCurrency(p.startingPrice)}</span>
-                    <span className="text-sm font-bold text-hero-muted transition-colors group-hover:text-hero-fg">
-                      View Details →
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
