@@ -30,9 +30,11 @@ export function FloatingWhatsApp() {
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
       style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
-      className="fixed right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg sm:right-6"
+      className="fixed right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg sm:right-6 wa-attract"
     >
-      <WhatsAppIcon className="h-6 w-6" />
+      <span aria-hidden className="absolute inset-0 rounded-full bg-whatsapp opacity-60 animate-ping" />
+      <span aria-hidden className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-red-500 ring-2 ring-white animate-pulse" />
+      <WhatsAppIcon className="relative h-6 w-6" />
     </a>
   );
 }
