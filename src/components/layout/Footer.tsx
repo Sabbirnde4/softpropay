@@ -57,9 +57,6 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <span>{siteConfig.businessHours}</span>
             <span className="hidden sm:inline">·</span>
-            <a href={`mailto:${siteConfig.supportEmail}`} className="inline-flex items-center gap-1 hover:text-foreground">
-              <Mail className="h-3.5 w-3.5" /> {siteConfig.supportEmail}
-            </a>
             <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
               <WhatsAppIcon className="h-3.5 w-3.5 text-whatsapp" /> {siteConfig.whatsappDisplayNumber}
             </a>
