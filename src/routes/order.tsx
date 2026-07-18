@@ -52,6 +52,8 @@ function OrderPage() {
 
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
+    mode: "onBlur",
+    reValidateMode: "onBlur",
     defaultValues: { channel: "whatsapp", fullName: "", phone: "", email: "", note: "" },
   });
 
