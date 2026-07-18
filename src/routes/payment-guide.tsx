@@ -12,7 +12,7 @@ function PaymentGuide() {
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-2xl font-bold sm:text-3xl">Send Money Payment Guide</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">Send Money Payment Guide</h1>
         <p className="mt-1 text-sm text-muted-foreground">All payments are completed manually through Send Money and verified before delivery.</p>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">

@@ -31,7 +31,7 @@ function TrackOrderPage() {
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-bold sm:text-3xl">Track your order</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">Track your order</h1>
         <p className="mt-1 text-sm text-muted-foreground">Enter your order reference and phone number.</p>
 
         <form

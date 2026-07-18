@@ -22,7 +22,7 @@ function FAQPage() {
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-2xl font-bold sm:text-3xl">Frequently asked questions</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">Frequently asked questions</h1>
         <p className="mt-1 text-sm text-muted-foreground">Search common questions about ordering, payment and delivery.</p>
         <div className="relative mt-4">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

@@ -37,7 +37,7 @@ function HomePage() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
-        <div className="container-page py-16 md:py-24">
+        <div className="container-page py-10 sm:py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-4 py-1.5">
               <span className="inline-flex h-2 w-2 rounded-full bg-success" />
@@ -118,7 +118,7 @@ function HomePage() {
       <section className="container-page py-12">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Shop by category</h2>
+            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Shop by category</h2>
             <p className="text-sm text-muted-foreground">Find the right digital product fast.</p>
           </div>
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
@@ -148,7 +148,7 @@ function HomePage() {
       <section className="container-page py-8">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Popular products</h2>
+            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Popular products</h2>
             <p className="text-sm text-muted-foreground">Trusted picks from our catalog.</p>
           </div>
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
@@ -164,7 +164,7 @@ function HomePage() {
       <section className="container-page py-8">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Best sellers</h2>
+            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Best sellers</h2>
             <p className="text-sm text-muted-foreground">Customer favorites this month.</p>
           </div>
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
@@ -180,7 +180,7 @@ function HomePage() {
       <section className="border-y bg-muted/40 py-12">
         <div className="container-page">
           <div className="mb-8 text-center">
-            <h2 className="text-2xl font-bold sm:text-3xl">How ordering works</h2>
+            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">How ordering works</h2>
             <p className="mt-2 text-sm text-muted-foreground">Simple, direct and fully guided over WhatsApp or Telegram.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -203,7 +203,7 @@ function HomePage() {
       {/* FAQ */}
       <section className="container-page py-12">
         <div className="mb-6 text-center">
-          <h2 className="text-2xl font-bold sm:text-3xl">Frequently asked questions</h2>
+          <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Frequently asked questions</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             <Link to="/faq" className="text-primary hover:underline">See all answers</Link>
           </p>
@@ -226,7 +226,7 @@ function HomePage() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
           <div className="relative">
-            <h2 className="text-2xl font-bold sm:text-3xl">Need help choosing?</h2>
+            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Need help choosing?</h2>
             <p className="mx-auto mt-2 max-w-xl text-primary-foreground/90">
               Message us on WhatsApp or Telegram — we'll help you pick the right plan and complete your order safely.
             </p>

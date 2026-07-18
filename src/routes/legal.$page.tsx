@@ -87,7 +87,7 @@ function LegalPage() {
         <nav className="text-xs text-muted-foreground">
           <Link to="/" className="hover:text-foreground">Home</Link> / <span>Legal</span>
         </nav>
-        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{page.title}</h1>
+        <h1 className="mt-2 text-xl font-bold sm:text-2xl md:text-3xl">{page.title}</h1>
         <div className="mt-6 space-y-4 rounded-2xl border bg-card p-6">
           {page.body.map((b, i) => (
             <div key={i}>
