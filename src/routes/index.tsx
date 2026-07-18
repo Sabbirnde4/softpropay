@@ -56,7 +56,7 @@ function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="container-page py-12">
+      <section className="container-page py-12 cv-auto">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Shop by category</h2>
