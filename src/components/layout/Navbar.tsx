@@ -19,8 +19,8 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="container-page flex h-14 items-center gap-3 sm:h-16">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+      <div className="container-page flex h-16 items-center gap-3 sm:h-[68px]">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
@@ -30,7 +30,9 @@ export function Navbar() {
           <SheetContent side="left" className="w-[85%] max-w-sm p-0">
             <SheetHeader className="border-b p-4">
               <SheetTitle className="flex items-center gap-2 text-left">
-                <Sparkles className="h-5 w-5 text-primary" />
+                <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-primary-foreground shadow-elegant">
+                  <Sparkles className="h-4 w-4" />
+                </div>
                 {siteConfig.businessName}
               </SheetTitle>
             </SheetHeader>
@@ -40,7 +42,7 @@ export function Navbar() {
                   key={l.to}
                   to={l.to}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-md px-3 py-3 text-sm font-medium hover:bg-accent"
+                  className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-accent"
                 >
                   {l.label}
                 </Link>
@@ -50,7 +52,7 @@ export function Navbar() {
                 href={`https://wa.me/${siteConfig.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-md px-3 py-3 text-sm font-medium hover:bg-accent"
+                className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-medium hover:bg-accent"
               >
                 <WhatsAppIcon className="h-4 w-4 text-whatsapp" /> WhatsApp Support
               </a>
@@ -58,7 +60,7 @@ export function Navbar() {
                 href={`https://t.me/${siteConfig.telegramUsername}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-md px-3 py-3 text-sm font-medium hover:bg-accent"
+                className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-medium hover:bg-accent"
               >
                 <TelegramIcon className="h-4 w-4 text-telegram" /> Telegram Support
               </a>
@@ -66,21 +68,22 @@ export function Navbar() {
           </SheetContent>
         </Sheet>
 
-        <Link to="/" className="flex min-w-0 items-center gap-2">
-          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5">
+          <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-elegant">
             <Sparkles className="h-4 w-4" />
+            <span className="absolute -inset-px rounded-xl ring-1 ring-inset ring-white/20" />
           </div>
-          <span className="truncate text-base font-bold sm:text-lg">{siteConfig.businessName}</span>
+          <span className="truncate text-base font-bold tracking-tight sm:text-lg">{siteConfig.businessName}</span>
         </Link>
 
-        <nav className="ml-4 hidden items-center gap-1 md:flex">
+        <nav className="ml-6 hidden items-center gap-1 md:flex">
           {links.map((l) => {
             const active = pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
             return (
               <Link
                 key={l.to}
                 to={l.to}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 }`}
               >

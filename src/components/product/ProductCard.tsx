@@ -32,17 +32,18 @@ export function ProductCard({ product }: { product: Product }) {
   });
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:shadow-md">
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-elegant">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
-        <div className="relative flex aspect-[5/3] items-center justify-center bg-gradient-to-br from-accent to-muted text-6xl">
-          <span aria-hidden>{product.logo}</span>
+        <div className="relative flex aspect-[5/3] items-center justify-center overflow-hidden bg-gradient-to-br from-accent via-accent/60 to-muted text-6xl">
+          <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%)" }} />
+          <span aria-hidden className="relative transition-transform duration-500 group-hover:scale-110">{product.logo}</span>
           {product.badge && (
-            <span className="absolute left-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
+            <span className="absolute left-3 top-3 rounded-full bg-gradient-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
               {product.badge}
             </span>
           )}
           {product.discountPercentage ? (
-            <span className="absolute right-3 top-3 rounded-full bg-destructive px-2.5 py-1 text-[10px] font-bold text-destructive-foreground">
+            <span className="absolute right-3 top-3 rounded-full bg-destructive px-2.5 py-1 text-[10px] font-bold text-destructive-foreground shadow-soft">
               -{product.discountPercentage}%
             </span>
           ) : null}

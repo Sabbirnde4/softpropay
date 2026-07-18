@@ -5,16 +5,16 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t bg-muted/40">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-4">
+    <footer className="mt-16 border-t border-border/60 bg-gradient-to-b from-muted/30 to-muted/60">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
-          <Link to="/" className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-elegant">
               <Sparkles className="h-4 w-4" />
             </div>
-            <span className="text-lg font-bold">{siteConfig.businessName}</span>
+            <span className="text-lg font-bold tracking-tight">{siteConfig.businessName}</span>
           </Link>
-          <p className="mt-3 text-sm text-muted-foreground">{siteConfig.description}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{siteConfig.description}</p>
         </div>
 
         <div>
