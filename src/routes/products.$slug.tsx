@@ -267,16 +267,24 @@ function ProductDetailPage() {
           <Button
             size="lg"
             variant="outline"
-            className="gap-1.5 px-3"
+            className="shrink-0 gap-1.5 px-3"
             onClick={() => { addItem(cartItem); toast.success("Added to cart"); }}
             aria-label="Add to cart"
           >
             <ShoppingCart className="h-5 w-5" />
           </Button>
-          <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
-            <Button variant="whatsapp" size="lg" className="gap-1.5 px-3"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</Button>
-          </a>
+          <Button
+            size="lg"
+            className="shrink-0 gap-1.5 px-4 font-semibold"
+            onClick={() => {
+              addItem(cartItem);
+              navigate({ to: "/order" });
+            }}
+          >
+            Buy Now
+          </Button>
         </div>
+
       </div>
     </div>
   );
