@@ -415,7 +415,7 @@ function ProductDetailPage() {
             size="lg"
             variant="outline"
             className="shrink-0 gap-1.5 px-3"
-            onClick={() => { addItem(cartItem); toast.success("Added to cart"); }}
+            onClick={handleAddToCart}
             aria-label="Add to cart"
           >
             <ShoppingCart className="h-5 w-5" />
@@ -423,10 +423,7 @@ function ProductDetailPage() {
           <Button
             size="lg"
             className="shrink-0 gap-1.5 px-4 font-semibold"
-            onClick={() => {
-              addItem(cartItem);
-              navigate({ to: "/order" });
-            }}
+            onClick={handleBuyNow}
           >
             Buy Now
           </Button>
