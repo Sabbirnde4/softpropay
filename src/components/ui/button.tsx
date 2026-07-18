@@ -18,6 +18,10 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         whatsapp: "bg-whatsapp text-whatsapp-foreground shadow hover:bg-whatsapp/90",
         telegram: "bg-telegram text-telegram-foreground shadow hover:bg-telegram/90",
+        whatsappOutline:
+          "border border-whatsapp/20 bg-whatsapp/10 text-whatsapp shadow-sm hover:bg-whatsapp/20",
+        telegramOutline:
+          "border border-telegram/20 bg-telegram/10 text-telegram shadow-sm hover:bg-telegram/20",
         success: "bg-success text-success-foreground shadow hover:bg-success/90",
       },
       size: {
