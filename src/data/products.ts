@@ -1,6 +1,6 @@
 import type { Product } from "@/types";
 import openaiLogo from "@/assets/openai-logo.png.asset.json";
-import claudeLogo from "@/assets/claude-logo.png.asset.json";
+import claudeLogo from "@/assets/claude-brand.jpg.asset.json";
 
 // DEMO DATA — for frontend demonstration only.
 export const products: Product[] = [
