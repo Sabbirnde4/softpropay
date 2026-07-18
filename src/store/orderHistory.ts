@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { CartItem } from "@/store/cart";
+import type { CartItem } from "@/types";
 
 export type OrderStatus =
   | "received"
