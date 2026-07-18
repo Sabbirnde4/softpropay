@@ -68,7 +68,7 @@ function ProductsPage() {
       default: list.sort((a, b) => b.reviewCount - a.reviewCount);
     }
     return list;
-  }, [products, q, category, brand, sort, maxPrice]);
+  }, [products, debouncedQ, category, brand, sort, maxPrice]);
 
 
   const FiltersPanel = (
