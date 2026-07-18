@@ -19,6 +19,7 @@ import { InAppBrowserBanner } from "@/components/shared/InAppBrowserBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { ReviewPrompt } from "@/components/shared/ReviewPrompt";
 import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
