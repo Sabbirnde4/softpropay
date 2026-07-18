@@ -89,11 +89,13 @@ function CartPage() {
               <div className="mt-2 flex items-baseline justify-between border-t pt-2"><span className="font-semibold">Total</span><span className="text-xl font-bold text-primary">{formatCurrency(total)}</span></div>
             </div>
             <div className="mt-4 grid gap-2">
-              <Link to="/order"><Button className="w-full" size="lg">Proceed to order summary</Button></Link>
-              <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
+              <Link to="/order" onClick={() => trackBeginCheckout(items.map((i) => ({ id: i.id, name: i.title, price: i.price, quantity: i.quantity, brand: i.brand })))}>
+                <Button className="w-full" size="lg">Proceed to order summary</Button>
+              </Link>
+              <a href={whatsappLink(message)} target="_blank" rel="noreferrer" onClick={() => trackBeginCheckout(items.map((i) => ({ id: i.id, name: i.title, price: i.price, quantity: i.quantity, brand: i.brand })))}>
                 <Button variant="whatsapp" size="lg" className="w-full gap-2"><WhatsAppIcon className="h-5 w-5" /> Order via WhatsApp</Button>
               </a>
-              <a href={telegramLink(message)} target="_blank" rel="noreferrer">
+              <a href={telegramLink(message)} target="_blank" rel="noreferrer" onClick={() => trackBeginCheckout(items.map((i) => ({ id: i.id, name: i.title, price: i.price, quantity: i.quantity, brand: i.brand })))}>
                 <Button variant="telegram" size="lg" className="w-full gap-2"><TelegramIcon className="h-5 w-5" /> Order via Telegram</Button>
               </a>
               <Link to="/products"><Button variant="outline" className="w-full">Continue shopping</Button></Link>
