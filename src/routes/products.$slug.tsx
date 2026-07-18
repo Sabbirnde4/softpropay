@@ -50,6 +50,19 @@ function ProductDetailPage() {
 
   useEffect(() => { if (product) addRV(product.id); }, [product, addRV]);
 
+  // Fire GA4/Pixel view_item once per product view
+  useEffect(() => {
+    if (!product) return;
+    const p = product.packages[0];
+    trackViewItem({
+      id: product.id,
+      name: product.title,
+      price: p?.priceBDT ?? 0,
+      brand: product.brand,
+      category: product.categorySlug,
+    });
+  }, [product]);
+
   if (isLoading) return <div className="container-page py-20 text-center text-muted-foreground">Loading…</div>;
   if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
 
