@@ -152,7 +152,7 @@ function ProductsAdmin() {
                 <div className="flex items-center gap-4">
                   <div className="w-20 h-20 rounded-lg border bg-muted flex items-center justify-center overflow-hidden shrink-0">
                     {form.logo_url ? (
-                      <img src={form.logo_url} alt="" className="w-full h-full object-cover" />
+                      <img src={form.logo_url} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     ) : (
                       <Upload className="w-6 h-6 text-muted-foreground" />
                     )}
@@ -212,7 +212,7 @@ function ProductsAdmin() {
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center overflow-hidden shrink-0">
                         {p.logo_url?.startsWith("http") || p.logo_url?.startsWith("/") ? (
-                          <img src={p.logo_url} alt="" className="w-full h-full object-cover" />
+                          <img src={p.logo_url} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                         ) : (
                           <span className="text-xl">{p.logo_url || "📦"}</span>
                         )}
