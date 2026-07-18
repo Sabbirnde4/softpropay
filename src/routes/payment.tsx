@@ -60,77 +60,116 @@ function PaymentPage() {
   };
 
   return (
-    <div className="container-page py-8">
-      <div className="mb-6">
-        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">Send Money payment</h1>
-        <p className="text-sm text-muted-foreground">Order Reference: <span className="font-mono font-semibold text-foreground">{orderRef}</span> · Amount: <span className="font-semibold text-foreground">{formatCurrency(total)}</span></p>
-      </div>
-
-      <div className="mb-5 grid gap-3 sm:grid-cols-2">
-        <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
-          <p><strong>Do not use Cash Out.</strong> Please use <strong>Send Money</strong> only.</p>
-        </div>
-        <div className="flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
-          <p>Your order will be processed after manual payment verification.</p>
-        </div>
-      </div>
-
-      <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        {paymentMethods.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => { setMethod(m.id); form.setValue("paymentMethod", m.name); }}
-            className={`rounded-2xl border p-4 text-left transition ${method === m.id ? "border-primary bg-primary/5" : "hover:border-primary/50"}`}
-          >
-            <div className="flex items-center gap-2">
-              {m.logo ? (
-                <img src={m.logo} alt={m.name} className="h-8 w-8 rounded-md object-contain bg-white p-0.5 border" />
-              ) : (
-                <span className="grid h-8 w-8 place-items-center rounded-md text-white text-xs font-bold" style={{ backgroundColor: m.color }}>{m.name.charAt(0)}</span>
-              )}
-              <span className="font-semibold">{m.name}</span>
+    <div className="min-h-screen bg-[#FDF2F8] py-6 sm:py-10">
+      <div className="mx-auto w-full max-w-[420px] px-4 lg:max-w-5xl lg:px-6">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Receipt column */}
+          <div className="overflow-hidden rounded-[2rem] border border-white/60 bg-white shadow-[0_20px_50px_rgba(226,19,110,0.08)]">
+            {/* Receipt header */}
+            <div className="px-6 pt-8 pb-6 text-center">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#111827]/60" style={{ fontFamily: "Sora, sans-serif" }}>
+                Payment Summary
+              </p>
+              <h1 className="mb-1 text-4xl font-bold tracking-tight text-[#111827]" style={{ fontFamily: "Sora, sans-serif" }}>
+                {formatCurrency(total)}
+              </h1>
+              <p className="text-sm font-medium tracking-wide text-neutral-500" style={{ fontFamily: "Manrope, sans-serif" }}>
+                Order ID: <span className="font-mono text-[#111827]">{orderRef}</span>
+              </p>
             </div>
-            <div className="mt-2 text-xs text-muted-foreground">{m.accountType} · {m.accountHolder}</div>
-          </button>
-        ))}
-      </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border bg-card p-5">
-          <h2 className="text-lg font-semibold">{active.name} instructions</h2>
-          <div className="mt-4 space-y-3">
-            <div className="flex items-center justify-between rounded-lg border bg-muted/40 p-3">
-              <div>
-                <div className="text-xs text-muted-foreground">Send Money Number</div>
-                <div className="font-mono text-lg font-bold">{active.number}</div>
-              </div>
-              <CopyButton value={active.number} label="Copy" />
+            {/* Warning banner */}
+            <div className="mx-6 flex items-center gap-3 rounded-xl border border-red-100 bg-red-50 p-3">
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+              </span>
+              <p className="text-xs font-semibold text-red-700" style={{ fontFamily: "Manrope, sans-serif" }}>
+                IMPORTANT: Use 'Send Money' only. Do not 'Cash Out'.
+              </p>
             </div>
-            <div className="flex items-center justify-between rounded-lg border bg-muted/40 p-3">
-              <div>
-                <div className="text-xs text-muted-foreground">Amount to send</div>
-                <div className="font-mono text-lg font-bold">{formatCurrency(total)}</div>
+
+            {/* Method selector */}
+            <div className="mt-8 px-6">
+              <p className="mb-4 text-[10px] font-bold uppercase tracking-widest text-neutral-400" style={{ fontFamily: "Sora, sans-serif" }}>
+                Select Payment Method
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                {paymentMethods.map((m) => {
+                  const selected = method === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => { setMethod(m.id); form.setValue("paymentMethod", m.name); }}
+                      className={`flex min-h-[88px] flex-col items-center justify-center rounded-2xl p-3 transition-all ${
+                        selected
+                          ? "border-2 border-[#E2136E] bg-[#FDF2F8]"
+                          : "border border-neutral-100 bg-neutral-50 opacity-70 hover:opacity-100"
+                      }`}
+                      aria-pressed={selected}
+                    >
+                      {m.logo ? (
+                        <img
+                          src={m.logo}
+                          alt={m.name}
+                          className={`mb-2 h-10 w-10 rounded-lg border bg-white object-contain p-0.5 shadow-sm transition ${selected ? "" : "grayscale"}`}
+                        />
+                      ) : (
+                        <div className="mb-2 grid h-10 w-10 place-items-center rounded-lg text-[10px] font-bold text-white shadow-sm" style={{ backgroundColor: m.color }}>
+                          {m.name.split(" ")[0]}
+                        </div>
+                      )}
+                      <span
+                        className={`text-[10px] font-bold ${selected ? "text-[#E2136E]" : "text-neutral-400"}`}
+                        style={{ fontFamily: "Manrope, sans-serif" }}
+                      >
+                        {m.name.split(" ")[0]}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-              <CopyButton value={String(total)} label="Copy" />
             </div>
-            <div className="flex items-center justify-between rounded-lg border bg-muted/40 p-3">
-              <div>
-                <div className="text-xs text-muted-foreground">Order reference</div>
-                <div className="font-mono text-lg font-bold">{orderRef}</div>
+
+            {/* Transaction details card */}
+            <div className="mx-6 mt-6 rounded-2xl border border-dashed border-neutral-200 bg-neutral-50 p-5">
+              <div className="space-y-4">
+                <ReceiptRow label={`${active.name.split(" ")[0]} Number`} value={active.number} copyValue={active.number} />
+                <div className="border-t border-neutral-200/60" />
+                <ReceiptRow label="Exact Amount" value={formatCurrency(total)} copyValue={String(total)} />
+                <div className="border-t border-neutral-200/60" />
+                <ReceiptRow label="Reference" value={orderRef} copyValue={orderRef} />
               </div>
-              <CopyButton value={orderRef} label="Copy" />
+            </div>
+
+            {/* Instructions */}
+            <div className="px-8 py-6">
+              <ol className="list-decimal space-y-3 pl-4 text-xs font-medium leading-relaxed text-neutral-600" style={{ fontFamily: "Manrope, sans-serif" }}>
+                {active.instructions.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Quick send CTA */}
+            <div className="px-6 pb-8">
+              <a
+                href={whatsappLink(buildPaymentProofMessage({ orderReference: orderRef, paymentMethod: active.name, amount: total, transactionId: "(add after payment)", senderNumber: "(add your number)" }))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#111827] py-4 text-sm font-bold text-white shadow-lg shadow-neutral-200 transition-all active:scale-[0.98]"
+                style={{ fontFamily: "Sora, sans-serif" }}
+              >
+                <span>Confirm Payment on WhatsApp</span>
+                <WhatsAppIcon className="h-4 w-4" />
+              </a>
+              <p className="mt-3 text-center text-[11px] text-neutral-500">
+                Or fill the verified proof form to auto-fill your Transaction ID.
+              </p>
             </div>
           </div>
-          <ol className="mt-4 list-inside list-decimal space-y-1 text-sm text-muted-foreground">
-            {active.instructions.map((i) => <li key={i}>{i}</li>)}
-          </ol>
-          <div className="mt-4 rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs">
-            Do not add unnecessary reference text unless instructed. Do not use Cash Out.
-          </div>
-        </div>
+
 
         <form className="rounded-2xl border bg-card p-5">
           <h2 className="text-lg font-semibold">Submit payment proof</h2>
