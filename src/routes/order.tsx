@@ -80,7 +80,15 @@ function OrderPage() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="fullName">Full name</Label>
-              <Input id="fullName" {...form.register("fullName")} />
+              <Input id="fullName" autoComplete="name" {...form.register("fullName")} />
+            </div>
+            <div>
+              <label htmlFor="phone" className="mb-1 block text-sm font-medium">Phone</label>
+              <Input id="phone" type="tel" autoComplete="tel" inputMode="numeric" placeholder="017XXXXXXXX" {...form.register("phone")} />
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-1 block text-sm font-medium">Email (optional)</label>
+              <Input id="email" type="email" autoComplete="email" inputMode="email" {...form.register("email")} />
               {form.formState.errors.fullName && <p className="mt-1 text-xs text-destructive">{form.formState.errors.fullName.message}</p>}
             </div>
             <div>
