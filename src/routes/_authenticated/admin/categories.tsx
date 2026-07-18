@@ -62,7 +62,8 @@ function CategoriesAdmin() {
       </div>
 
       <Card className="p-0 overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] text-sm">
           <thead className="text-left text-muted-foreground border-b bg-muted/50">
             <tr><th className="py-3 px-4">Icon</th><th className="py-3 px-4">Name</th><th className="py-3 px-4">Slug</th><th className="py-3 px-4">Order</th><th className="py-3 px-4">Status</th><th></th></tr>
           </thead>
