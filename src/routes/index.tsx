@@ -128,7 +128,7 @@ function HomePage() {
 
 
       {/* CTA */}
-      <section className="container-page pb-16">
+      <section className="container-page pb-16 cv-auto">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-8 text-center text-primary-foreground shadow-elegant sm:p-12">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
