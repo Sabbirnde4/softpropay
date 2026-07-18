@@ -394,6 +394,14 @@ function OrderPage() {
 
         </form>
 
+        {/* Mobile-only trust strip */}
+        <div className="rounded-2xl border bg-card p-3 lg:hidden">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+            <ShieldCheck className="h-3 w-3 text-emerald-600" /> We accept
+          </div>
+          <PaymentIcons size="sm" />
+        </div>
+
         <aside className="hidden space-y-4 lg:sticky lg:top-24 lg:block lg:self-start">
           <div className="rounded-2xl border bg-card p-5">
             <div className="mb-3 flex items-center justify-between">
