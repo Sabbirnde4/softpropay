@@ -139,67 +139,83 @@ function ProductDetailPage() {
           <span className="text-foreground">{product.title}</span>
         </nav>
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border bg-gradient-to-br from-accent to-muted p-10">
-            <div className="grid aspect-square place-items-center text-9xl [&_img]:h-56 [&_img]:w-56"><ProductLogo logo={product.logo} alt={product.title} /></div>
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-accent to-muted p-6 sm:p-10">
+            {product.isVerified && (
+              <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary shadow-sm backdrop-blur">
+                <ShieldCheck className="h-3 w-3" /> Verified
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => toggleWishlist(product.id)}
+              aria-label="Wishlist"
+              className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-background/90 shadow-sm backdrop-blur transition hover:bg-background"
+            >
+              <Heart className={`h-4 w-4 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
+            </button>
+            <div className="grid aspect-square place-items-center text-7xl sm:text-9xl [&_img]:h-40 [&_img]:w-40 sm:[&_img]:h-56 sm:[&_img]:w-56">
+              <ProductLogo logo={product.logo} alt={product.title} />
+            </div>
           </div>
 
-          <div>
-            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-medium text-muted-foreground">{product.brand}</span>
-              {product.isVerified && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary">
-                  <ShieldCheck className="h-3 w-3" /> Verified
-                </span>
-              )}
+          <div className="min-w-0">
+            <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="font-semibold uppercase tracking-wide text-muted-foreground">{product.brand}</span>
               {product.isInstantDelivery && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 font-medium text-success">
+                <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 font-semibold text-success">
                   <Zap className="h-3 w-3" /> Instant delivery
                 </span>
               )}
             </div>
-            <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">{product.title}</h1>
+            <h1 className="text-xl font-bold leading-tight sm:text-2xl md:text-3xl">{product.title}</h1>
             <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
-            <p className="mt-3 text-sm text-muted-foreground">{product.shortDescription}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.shortDescription}</p>
 
-            <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-3xl font-bold text-primary">{formatCurrency(pkg.price)}</span>
-              {pkg.originalPrice && (
-                <>
-                  <span className="text-sm text-muted-foreground line-through">{formatCurrency(pkg.originalPrice)}</span>
-                  <span className="rounded bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">
-                    -{savingsPct}%
-                  </span>
-                </>
+            {/* Price & trust block — consolidated */}
+            <div className="mt-4 rounded-2xl border bg-gradient-to-br from-primary/5 to-transparent p-4">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-3xl font-bold text-primary sm:text-4xl">{formatCurrency(pkg.price)}</span>
+                {pkg.originalPrice && (
+                  <>
+                    <span className="text-sm text-muted-foreground line-through">{formatCurrency(pkg.originalPrice)}</span>
+                    <span className="rounded-md bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive">
+                      -{savingsPct}%
+                    </span>
+                  </>
+                )}
+              </div>
+              {savings > 0 && (
+                <div className="mt-1 text-xs font-semibold text-success">
+                  You save {formatCurrency(savings)} ({savingsPct}% off)
+                </div>
               )}
-            </div>
-            {savings > 0 && (
-              <div className="mt-1 text-xs font-semibold text-success">
-                You save {formatCurrency(savings)} ({savingsPct}% off)
-              </div>
-            )}
 
-            {/* Honest scarcity — driven by product.availability, no fabricated numbers */}
-            {product.availability === "limited" && (
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
-                <Flame className="h-3.5 w-3.5" /> Limited stock — only a few left
-              </div>
-            )}
-            {product.availability === "out_of_stock" && (
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">
-                <AlertTriangle className="h-3.5 w-3.5" /> Out of stock — contact us for restock
-              </div>
-            )}
+              {product.availability === "limited" && (
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
+                  <Flame className="h-3.5 w-3.5" /> Limited stock — only a few left
+                </div>
+              )}
+              {product.availability === "out_of_stock" && (
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-destructive/40 bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">
+                  <AlertTriangle className="h-3.5 w-3.5" /> Out of stock — contact us for restock
+                </div>
+              )}
 
-            {/* Delivery promise — right next to the buy CTAs */}
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-success/30 bg-success/5 px-3 py-2 text-xs font-medium text-success">
-              <Zap className="h-4 w-4 shrink-0" />
-              <span>Delivered within 10 minutes to your WhatsApp or Email</span>
+              <div className="mt-3 flex items-center gap-2 rounded-lg border border-success/30 bg-success/5 px-3 py-2 text-xs font-medium text-success">
+                <Zap className="h-4 w-4 shrink-0" />
+                <span>Delivered within 10 minutes on WhatsApp or Email</span>
+              </div>
             </div>
 
             <div className="mt-6">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Select package</div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Choose your package</div>
+                {product.packages.length > 1 && (
+                  <div className="text-[10px] font-medium text-muted-foreground">{product.packages.length} options</div>
+                )}
+              </div>
+              <div className="space-y-2.5">
                 {product.packages.map((p) => {
                   const isBest = p.id === bestValueId;
                   const isSelected = pkgId === p.id;
@@ -209,25 +225,37 @@ function ProductDetailPage() {
                       key={p.id}
                       type="button"
                       onClick={() => setPkgId(p.id)}
-                      className={`relative flex items-center justify-between rounded-xl border p-3 text-left transition ${
-                        isSelected ? "border-primary bg-primary/5" : "hover:border-primary/50"
-                      } ${isBest && !isSelected ? "border-primary/50" : ""}`}
+                      aria-pressed={isSelected}
+                      className={`relative flex w-full items-center gap-3 rounded-xl border-2 p-3.5 text-left transition ${
+                        isSelected
+                          ? "border-primary bg-primary/5 shadow-sm"
+                          : "border-border bg-card hover:border-primary/40"
+                      }`}
                     >
-                      {isBest && (
-                        <span className="absolute -top-2 left-3 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground shadow">
-                          <Sparkles className="h-3 w-3" /> Best Value
-                        </span>
-                      )}
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold">{p.name}</div>
-                        <div className="text-xs text-muted-foreground">{p.duration}</div>
+                      <span
+                        className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 transition ${
+                          isSelected ? "border-primary bg-primary" : "border-muted-foreground/40"
+                        }`}
+                      >
+                        {isSelected && <span className="h-2 w-2 rounded-full bg-primary-foreground" />}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-sm font-semibold">{p.name}</span>
+                          {isBest && (
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary-foreground">
+                              <Sparkles className="h-2.5 w-2.5" /> Best value
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-0.5 text-xs text-muted-foreground">{p.duration}</div>
                       </div>
-                      <div className="text-right">
+                      <div className="shrink-0 text-right">
                         <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
                         {p.originalPrice && (
-                          <div className="text-[10px] text-muted-foreground">
-                            <span className="line-through">{formatCurrency(p.originalPrice)}</span>
-                            {pct > 0 && <span className="ml-1 font-semibold text-success">-{pct}%</span>}
+                          <div className="text-[10px] leading-tight">
+                            <span className="text-muted-foreground line-through">{formatCurrency(p.originalPrice)}</span>
+                            {pct > 0 && <span className="ml-1 font-bold text-success">-{pct}%</span>}
                           </div>
                         )}
                       </div>
@@ -238,12 +266,13 @@ function ProductDetailPage() {
             </div>
 
 
-            <div className="mt-5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
               <InfoCell icon={Monitor} label="Devices" value={product.supportedDevices.join(", ")} />
               <InfoCell icon={Globe} label="Region" value={product.region} />
               <InfoCell icon={Clock} label="Delivery" value={product.deliveryTime} />
               <InfoCell icon={ShieldCheck} label="License" value={product.licenseType} />
             </div>
+
 
             <div className="mt-5">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quantity</div>
@@ -255,19 +284,20 @@ function ProductDetailPage() {
             </div>
 
             <div className="mt-6 hidden gap-2 lg:flex lg:flex-wrap">
-              <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
-                <Button variant="whatsapp" size="lg" className="gap-2"><WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp</Button>
-              </a>
-              <a href={telegramLink(message)} target="_blank" rel="noreferrer">
-                <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Order on Telegram</Button>
-              </a>
+              <Button size="lg" className="gap-2 font-semibold" onClick={handleBuyNow}>
+                <Zap className="h-5 w-5" /> Buy Now
+              </Button>
               <Button variant="outline" size="lg" className="gap-2" onClick={handleAddToCart}>
                 <ShoppingCart className="h-5 w-5" /> Add to cart
               </Button>
-              <Button variant="ghost" size="icon" aria-label="Wishlist" onClick={() => toggleWishlist(product.id)}>
-                <Heart className={`h-5 w-5 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : ""}`} />
-              </Button>
+              <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
+                <Button variant="whatsapp" size="lg" className="gap-2"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</Button>
+              </a>
+              <a href={telegramLink(message)} target="_blank" rel="noreferrer">
+                <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Telegram</Button>
+              </a>
             </div>
+
 
             <div className="mt-5 border-t pt-4">
               <ShareBar
@@ -409,20 +439,34 @@ function ProductDetailPage() {
         )}
       </div>
 
-      {/* Sticky mobile bar */}
+      {/* Sticky mobile buy bar */}
       <div
-        style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-3 pt-3 shadow-lg backdrop-blur sm:hidden"
+        style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}
+        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-3 pt-2.5 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] backdrop-blur-md sm:hidden"
       >
         <div className="container-page flex items-center gap-2">
           <div className="min-w-0 flex-1">
-            <div className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">{pkg.name}</div>
-            <div className="text-lg font-bold text-primary">{formatCurrency(pkg.price * qty)}</div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-lg font-bold leading-none text-primary">{formatCurrency(pkg.price * qty)}</span>
+              {pkg.originalPrice && (
+                <span className="text-[11px] leading-none text-muted-foreground line-through">
+                  {formatCurrency(pkg.originalPrice * qty)}
+                </span>
+              )}
+            </div>
+            <div className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+              {pkg.name} · {pkg.duration}
+            </div>
           </div>
+          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" aria-label="Order on WhatsApp">
+            <Button size="lg" variant="whatsapp" className="h-11 shrink-0 px-3">
+              <WhatsAppIcon className="h-5 w-5" />
+            </Button>
+          </a>
           <Button
             size="lg"
             variant="outline"
-            className="shrink-0 gap-1.5 px-3"
+            className="h-11 shrink-0 px-3"
             onClick={handleAddToCart}
             aria-label="Add to cart"
           >
@@ -430,14 +474,14 @@ function ProductDetailPage() {
           </Button>
           <Button
             size="lg"
-            className="shrink-0 gap-1.5 px-4 font-semibold"
+            className="h-11 shrink-0 gap-1.5 px-4 font-semibold"
             onClick={handleBuyNow}
           >
-            Buy Now
+            <Zap className="h-4 w-4" /> Buy
           </Button>
         </div>
-
       </div>
+
     </div>
   );
 }
