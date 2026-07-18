@@ -83,7 +83,7 @@ function ProductDetailPage() {
 
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="rounded-2xl border bg-gradient-to-br from-accent to-muted p-10">
-            <div className="grid aspect-square place-items-center text-9xl">{product.logo}</div>
+            <div className="grid aspect-square place-items-center text-9xl [&_img]:h-56 [&_img]:w-56"><ProductLogo logo={product.logo} alt={product.title} /></div>
           </div>
 
           <div>

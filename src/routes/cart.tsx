@@ -48,7 +48,7 @@ function CartPage() {
         <div className="space-y-3">
           {items.map((it) => (
             <div key={it.id} className="flex gap-3 rounded-2xl border bg-card p-3 sm:p-4">
-              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-lg bg-accent text-3xl sm:h-20 sm:w-20">{it.logo}</div>
+              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-lg bg-accent text-3xl sm:h-20 sm:w-20 [&_img]:h-10 [&_img]:w-10 sm:[&_img]:h-14 sm:[&_img]:w-14"><ProductLogo logo={it.logo} alt={it.title} /></div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
