@@ -67,7 +67,7 @@ export function ProductCard({ product }: { product: Product }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3 pb-2.5 pt-8">
             <div className="flex items-end justify-between gap-2 text-white">
               <div className="min-w-0">
-                <RatingStars rating={product.rating} count={product.reviewCount} className="text-white [&_svg]:text-yellow-400" />
+                <RatingStars rating={product.rating} count={product.reviewCount} className="!text-white [&_span]:!text-white [&_svg]:!text-yellow-400" />
               </div>
               <div className="flex items-baseline gap-1.5 whitespace-nowrap">
                 {product.originalPrice && (
