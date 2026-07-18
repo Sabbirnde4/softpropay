@@ -182,6 +182,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <AnnouncementBar />
+        <InAppBrowserBanner />
         <WelcomeBanner />
         <Navbar />
         <main className="flex-1">
