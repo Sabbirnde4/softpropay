@@ -11,7 +11,7 @@ export function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
           <Link to="/" className="inline-flex items-center gap-2" aria-label={siteConfig.businessName}>
-            <img src={logoAsset.url} alt={siteConfig.businessName} className="h-12 w-auto" />
+            <img src={logoAsset.url} alt={siteConfig.businessName} className="h-12 w-auto" loading="lazy" decoding="async" />
             <span className="text-lg font-bold tracking-tight">DigitalProduct BD</span>
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{siteConfig.description}</p>
