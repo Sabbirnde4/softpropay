@@ -148,6 +148,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const setReferredBy = useReferral((s) => s.setReferredBy);
+  const router = useRouter();
 
   // Capture ?ref=CODE from any incoming URL so referrals can be credited at checkout.
   useEffect(() => {
@@ -156,6 +157,22 @@ function RootComponent() {
     const code = params.get("ref");
     if (code && /^[A-Z0-9]{4,12}$/i.test(code)) setReferredBy(code);
   }, [setReferredBy]);
+
+  // Load GA4 + Meta Pixel (once) and fire page_view on every route change.
+  useEffect(() => {
+    loadAnalytics();
+    // Initial pageview after load
+    const fire = () => trackPageView(window.location.pathname + window.location.search);
+    // Small delay to ensure scripts registered
+    const t = setTimeout(fire, 50);
+    const unsub = router.subscribe("onResolved", () => {
+      trackPageView(window.location.pathname + window.location.search);
+    });
+    return () => {
+      clearTimeout(t);
+      unsub();
+    };
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>
