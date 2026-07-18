@@ -33,11 +33,10 @@ export function ProductCard({ product }: { product: Product }) {
   });
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-elegant">
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
         <div className="relative aspect-[5/3] overflow-hidden bg-gradient-to-br from-accent via-accent/60 to-muted">
-          <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%)" }} />
-          <div aria-hidden className="absolute inset-0 flex items-center justify-center p-6 text-6xl transition-transform duration-500 group-hover:scale-105 [&_img]:h-full [&_img]:w-full [&_img]:object-contain">
+          <div aria-hidden className="absolute inset-0 flex items-center justify-center p-6 text-6xl [&_img]:h-full [&_img]:w-full [&_img]:object-contain">
             <ProductLogo logo={product.logo} alt={product.title} className="max-h-full max-w-full object-contain" />
           </div>
           {product.badge && (

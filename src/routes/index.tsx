@@ -40,10 +40,7 @@ function HomePage() {
         <div className="container-page py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-card px-4 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-              </span>
+              <span className="inline-flex h-2 w-2 rounded-full bg-success" />
               <span className="text-xs font-medium uppercase tracking-wide text-hero-muted">
                 Official Authorized Distributor
               </span>
@@ -93,7 +90,7 @@ function HomePage() {
           <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featured.slice(0, 3).map((p) => (
               <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }}>
-                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 transition-all hover:-translate-y-1 hover:border-hero-border-hover hover:bg-hero-card-hover">
+                <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 hover:border-hero-border-hover hover:bg-hero-card-hover">
                   <div className="mb-6 flex items-start justify-between">
                     <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl [&_img]:h-8 [&_img]:w-8 [&_img]:invert">
                       <ProductLogo logo={p.logo} alt={p.title} />
