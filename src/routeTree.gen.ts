@@ -27,6 +27,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as OrdersRefRouteImport } from './routes/orders.$ref'
 import { Route as LegalPageRouteImport } from './routes/legal.$page'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
@@ -127,6 +128,11 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProductsRoute,
 } as any)
+const OrdersRefRoute = OrdersRefRouteImport.update({
+  id: '/orders/$ref',
+  path: '/orders/$ref',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalPageRoute = LegalPageRouteImport.update({
   id: '/legal/$page',
   path: '/legal/$page',
@@ -204,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/track-order': typeof TrackOrderRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/legal/$page': typeof LegalPageRoute
+  '/orders/$ref': typeof OrdersRefRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
@@ -232,6 +239,7 @@ export interface FileRoutesByTo {
   '/support': typeof SupportRoute
   '/track-order': typeof TrackOrderRoute
   '/legal/$page': typeof LegalPageRoute
+  '/orders/$ref': typeof OrdersRefRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
@@ -263,6 +271,7 @@ export interface FileRoutesById {
   '/track-order': typeof TrackOrderRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/legal/$page': typeof LegalPageRoute
+  '/orders/$ref': typeof OrdersRefRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/coupons': typeof AuthenticatedAdminCouponsRoute
@@ -294,6 +303,7 @@ export interface FileRouteTypes {
     | '/track-order'
     | '/admin'
     | '/legal/$page'
+    | '/orders/$ref'
     | '/products/$slug'
     | '/admin/categories'
     | '/admin/coupons'
@@ -322,6 +332,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/track-order'
     | '/legal/$page'
+    | '/orders/$ref'
     | '/products/$slug'
     | '/admin/categories'
     | '/admin/coupons'
@@ -352,6 +363,7 @@ export interface FileRouteTypes {
     | '/track-order'
     | '/_authenticated/admin'
     | '/legal/$page'
+    | '/orders/$ref'
     | '/products/$slug'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/coupons'
@@ -382,6 +394,7 @@ export interface RootRouteChildren {
   SupportRoute: typeof SupportRoute
   TrackOrderRoute: typeof TrackOrderRoute
   LegalPageRoute: typeof LegalPageRoute
+  OrdersRefRoute: typeof OrdersRefRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -511,6 +524,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/products/$slug'
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof ProductsRoute
+    }
+    '/orders/$ref': {
+      id: '/orders/$ref'
+      path: '/orders/$ref'
+      fullPath: '/orders/$ref'
+      preLoaderRoute: typeof OrdersRefRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/legal/$page': {
       id: '/legal/$page'
@@ -656,6 +676,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupportRoute: SupportRoute,
   TrackOrderRoute: TrackOrderRoute,
   LegalPageRoute: LegalPageRoute,
+  OrdersRefRoute: OrdersRefRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
