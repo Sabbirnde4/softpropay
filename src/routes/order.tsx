@@ -360,6 +360,13 @@ function OrderPage() {
               )}
             </div>
           </div>
+          <div className="rounded-2xl border bg-card p-4">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              We accept
+            </div>
+            <PaymentIcons size="md" />
+          </div>
         </aside>
       </div>
     </div>
