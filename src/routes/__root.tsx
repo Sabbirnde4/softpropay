@@ -198,6 +198,7 @@ function RootComponent() {
         {!isAdmin && <Footer />}
         {!isAdmin && <FloatingWhatsApp />}
         {!isAdmin && <ReviewPrompt />}
+        {!isAdmin && <MobileTabBar />}
         <Toaster position="top-center" richColors />
       </div>
     </QueryClientProvider>
