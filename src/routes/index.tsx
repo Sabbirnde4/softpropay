@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle, Wallet, PackageCheck, Sparkles, ShoppingBag, CreditCard, CheckCircle2 } from "lucide-react";
+import { ArrowRight, MessageCircle, Wallet, PackageCheck, ShoppingBag, CreditCard, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { products, featuredProducts, bestSellers } from "@/data/products";
 import { categories } from "@/data/categories";
-import { TrustBadges } from "@/components/shared/TrustBadges";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
+import { formatCurrency } from "@/lib/formatCurrency";
 import * as Icons from "lucide-react";
 import { faqs } from "@/data/faqs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
