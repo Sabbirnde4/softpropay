@@ -73,12 +73,20 @@ export function loadAnalytics() {
 
 export function trackPageView(path: string) {
   if (typeof window === "undefined") return;
+  const params = new URLSearchParams(window.location.search);
+  const utm = {
+    utm_source: params.get("utm_source") || undefined,
+    utm_medium: params.get("utm_medium") || undefined,
+    utm_campaign: params.get("utm_campaign") || undefined,
+    utm_content: params.get("utm_content") || undefined,
+  };
   const ga = gaId();
   if (ga && window.gtag) {
     window.gtag("event", "page_view", {
       page_path: path,
       page_location: window.location.href,
       page_title: document.title,
+      ...utm,
     });
   }
   if (pixelId() && window.fbq) window.fbq("track", "PageView");

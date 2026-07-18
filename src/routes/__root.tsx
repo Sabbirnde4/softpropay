@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { WelcomeBanner } from "@/components/shared/WelcomeBanner";
+import { InAppBrowserBanner } from "@/components/shared/InAppBrowserBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
@@ -20,6 +21,7 @@ import { ReviewPrompt } from "@/components/shared/ReviewPrompt";
 import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
 import { loadAnalytics, trackPageView } from "@/lib/analytics";
+import { captureAttribution } from "@/lib/utm";
 
 function NotFoundComponent() {
   return (
@@ -156,6 +158,8 @@ function RootComponent() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("ref");
     if (code && /^[A-Z0-9]{4,12}$/i.test(code)) setReferredBy(code);
+    // Capture UTM / referrer / in-app source once per visitor for attribution
+    captureAttribution();
   }, [setReferredBy]);
 
   // Load GA4 + Meta Pixel (once) and fire page_view on every route change.
@@ -178,6 +182,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <AnnouncementBar />
+        <InAppBrowserBanner />
         <WelcomeBanner />
         <Navbar />
         <main className="flex-1">

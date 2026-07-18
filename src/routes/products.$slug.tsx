@@ -11,13 +11,14 @@ import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrd
 import { useCart } from "@/store/cart";
 import { toast } from "sonner";
 import {
-  ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, Share2, CheckCircle2, AlertTriangle,
+  ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, CheckCircle2, AlertTriangle,
   Minus, Plus, Flame, Sparkles, HelpCircle,
 } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/product/ProductCard";
 import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
+import { ShareBar } from "@/components/shared/ShareBar";
 
 export const Route = createFileRoute("/products/$slug")({
   head: () => ({
@@ -266,7 +267,14 @@ function ProductDetailPage() {
               <Button variant="ghost" size="icon" aria-label="Wishlist" onClick={() => toggleWishlist(product.id)}>
                 <Heart className={`h-5 w-5 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : ""}`} />
               </Button>
-              <Button variant="ghost" size="icon" aria-label="Share"><Share2 className="h-5 w-5" /></Button>
+            </div>
+
+            <div className="mt-5 border-t pt-4">
+              <ShareBar
+                url={typeof window !== "undefined" ? window.location.href : `https://digitalstorebd.lovable.app/products/${product.slug}`}
+                title={`${product.title} — DigitalStore BD`}
+                text={`${product.title} at ${formatCurrency(pkg?.price ?? 0)} — delivered on WhatsApp in minutes.`}
+              />
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">

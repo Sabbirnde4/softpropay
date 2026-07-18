@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Gift, X, Tag, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
+import { getAttribution } from "@/lib/utm";
 
 const LS_KEY = "dgs-last-customer";
 
@@ -92,10 +93,15 @@ function OrderPage() {
     const referredBy = (typeof window !== "undefined"
       ? (() => { try { return JSON.parse(localStorage.getItem("dgs-referral") || "{}")?.state?.referredBy || null; } catch { return null; } })()
       : null);
+    const att = getAttribution();
+    const attSummary = att
+      ? `Source: ${att.source}${att.campaign ? ` (${att.campaign})` : ""}${att.medium ? ` / ${att.medium}` : ""}`
+      : null;
     const noteWithCoupon = [
       data.note,
       applied ? `Coupon: ${applied.code} (−${formatCurrency(discount)})` : null,
       referredBy ? `Referred by: ${referredBy}` : null,
+      attSummary,
     ]
       .filter(Boolean)
       .join(" | ");
