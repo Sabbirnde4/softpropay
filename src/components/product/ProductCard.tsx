@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
   });
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card transition-colors hover:border-primary/30 hover:shadow-elegant">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
         <div className="relative aspect-[4/3] overflow-hidden bg-card">
           <ProductLogo
@@ -42,16 +42,41 @@ export function ProductCard({ product }: { product: Product }) {
             className="absolute inset-0 h-full w-full object-contain p-3"
           />
 
-          {product.badge && (
-            <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-gradient-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
-              {product.badge}
-            </span>
-          )}
-          {product.discountPercentage ? (
-            <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-destructive px-2 py-0.5 text-[10px] font-bold text-destructive-foreground shadow-soft">
-              -{product.discountPercentage}%
-            </span>
-          ) : null}
+          {/* Top badges */}
+          <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-10 flex items-start justify-between gap-2">
+            <div className="flex flex-col items-start gap-1">
+              {product.badge && (
+                <span className="rounded-full bg-gradient-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
+                  {product.badge}
+                </span>
+              )}
+              {product.isInstantDelivery && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-success/95 px-2 py-0.5 text-[10px] font-semibold text-success-foreground shadow-soft backdrop-blur">
+                  <Zap className="h-3 w-3" /> Instant
+                </span>
+              )}
+            </div>
+            {product.discountPercentage ? (
+              <span className="rounded-full bg-destructive px-2 py-0.5 text-[10px] font-bold text-destructive-foreground shadow-soft">
+                -{product.discountPercentage}%
+              </span>
+            ) : null}
+          </div>
+
+          {/* Bottom gradient overlay with rating + price */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3 pb-2.5 pt-8">
+            <div className="flex items-end justify-between gap-2 text-white">
+              <div className="min-w-0">
+                <RatingStars rating={product.rating} count={product.reviewCount} className="!text-white [&_span]:!text-white [&_svg]:!text-yellow-400" />
+              </div>
+              <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                {product.originalPrice && (
+                  <span className="text-[11px] text-white/70 line-through">{formatCurrency(product.originalPrice)}</span>
+                )}
+                <span className="text-base font-bold text-white sm:text-lg">{formatCurrency(product.startingPrice)}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </Link>
 
@@ -70,18 +95,6 @@ export function ProductCard({ product }: { product: Product }) {
           {product.title}
         </Link>
         <p className="line-clamp-2 text-xs text-muted-foreground">{product.shortDescription}</p>
-        <div className="mt-1 flex items-center justify-between gap-2">
-          <RatingStars rating={product.rating} count={product.reviewCount} />
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-lg font-bold text-primary">{formatCurrency(product.startingPrice)}</span>
-            {product.originalPrice && (
-              <span className="text-xs text-muted-foreground line-through">{formatCurrency(product.originalPrice)}</span>
-            )}
-          </div>
-        </div>
-        {product.isInstantDelivery && (
-          <div className="flex items-center gap-1 text-[11px] text-success"><Zap className="h-3 w-3" /> Instant delivery</div>
-        )}
 
         <div className="mt-auto grid gap-2 pt-3">
           <Button asChild className="w-full" size="sm">
@@ -102,10 +115,10 @@ export function ProductCard({ product }: { product: Product }) {
               </Button>
             </a>
           </div>
-
         </div>
       </div>
     </div>
+
   );
 }
 
