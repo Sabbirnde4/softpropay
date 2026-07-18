@@ -1,11 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, ShoppingCart, Search, Sparkles, X } from "lucide-react";
+import { Menu, ShoppingCart, Search, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
 import { useCart, cartCount } from "@/store/cart";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
+import logoAsset from "@/assets/digitalstore-bd-logo.png.asset.json";
 
 const links = [
   { to: "/products", label: "Products" },
@@ -30,10 +31,8 @@ export function Navbar() {
           <SheetContent side="left" className="w-[85%] max-w-sm p-0">
             <SheetHeader className="border-b p-4">
               <SheetTitle className="flex items-center gap-2 text-left">
-                <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-primary-foreground shadow-elegant">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                {siteConfig.businessName}
+                <img src={logoAsset.url} alt={siteConfig.businessName} className="h-9 w-auto" />
+                <span className="sr-only">{siteConfig.businessName}</span>
               </SheetTitle>
             </SheetHeader>
             <nav className="flex flex-col p-2">
@@ -68,12 +67,14 @@ export function Navbar() {
           </SheetContent>
         </Sheet>
 
-        <Link to="/" className="flex min-w-0 items-center gap-2.5">
-          <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-elegant">
-            <Sparkles className="h-4 w-4" />
-            <span className="absolute -inset-px rounded-xl ring-1 ring-inset ring-white/20" />
-          </div>
-          <span className="truncate text-base font-bold tracking-tight sm:text-lg">{siteConfig.businessName}</span>
+        <Link to="/" className="flex min-w-0 items-center" aria-label={siteConfig.businessName}>
+          <img
+            src={logoAsset.url}
+            alt={siteConfig.businessName}
+            className="h-10 w-auto sm:h-11"
+            width="140"
+            height="44"
+          />
         </Link>
 
         <nav className="ml-6 hidden items-center gap-1 md:flex">
