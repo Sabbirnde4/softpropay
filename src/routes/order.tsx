@@ -89,9 +89,13 @@ function OrderPage() {
 
   const submit = (data: FormData) => {
     const channel = data.channel;
+    const referredBy = (typeof window !== "undefined"
+      ? (() => { try { return JSON.parse(localStorage.getItem("dgs-referral") || "{}")?.state?.referredBy || null; } catch { return null; } })()
+      : null);
     const noteWithCoupon = [
       data.note,
       applied ? `Coupon: ${applied.code} (−${formatCurrency(discount)})` : null,
+      referredBy ? `Referred by: ${referredBy}` : null,
     ]
       .filter(Boolean)
       .join(" | ");

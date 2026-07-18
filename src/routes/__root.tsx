@@ -16,6 +16,8 @@ import { WelcomeBanner } from "@/components/shared/WelcomeBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
+import { ReviewPrompt } from "@/components/shared/ReviewPrompt";
+import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -144,6 +146,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const setReferredBy = useReferral((s) => s.setReferredBy);
+
+  // Capture ?ref=CODE from any incoming URL so referrals can be credited at checkout.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("ref");
+    if (code && /^[A-Z0-9]{4,12}$/i.test(code)) setReferredBy(code);
+  }, [setReferredBy]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -156,6 +167,7 @@ function RootComponent() {
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <ReviewPrompt />
         <Toaster position="top-center" richColors />
       </div>
     </QueryClientProvider>
