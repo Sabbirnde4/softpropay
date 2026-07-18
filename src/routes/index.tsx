@@ -86,7 +86,8 @@ function HomePage() {
       </section>
 
       {/* Popular */}
-      <section className="container-page py-8">
+      <section className="container-page py-8 cv-auto">
+
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Popular products</h2>
