@@ -13,8 +13,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
-import { Gift, X, Tag } from "lucide-react";
+import { Gift, X, Tag, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
+import { PaymentIcons } from "@/components/shared/PaymentIcons";
 
 const LS_KEY = "dgs-last-customer";
 
