@@ -152,16 +152,41 @@ function OrderPage() {
   const channel = form.watch("channel");
 
   return (
-    <div className="container-page py-8 pb-20 sm:pb-8">
+    <div
+      className="container-page py-5 sm:py-8"
+      style={{ paddingBottom: "calc(9rem + env(safe-area-inset-bottom))" }}
+    >
       <h1 className="mb-1 text-xl font-bold sm:text-2xl md:text-3xl">Fast checkout</h1>
-      <p className="mb-6 text-sm text-muted-foreground">
-        No signup required — we&apos;ll deliver on your chosen channel within minutes.
+      <p className="mb-4 text-xs text-muted-foreground sm:mb-6 sm:text-sm">
+        No signup — delivered on your chosen channel within minutes.
       </p>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        <form className="rounded-2xl border bg-card p-5 sm:p-6">
-          <h2 className="text-lg font-semibold">Your details</h2>
+      {/* Compact mobile order summary — moved above the form so users see what they're buying */}
+      <div className="mb-4 rounded-xl border bg-card p-3 lg:hidden">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-accent [&_img]:h-6 [&_img]:w-6">
+              <ProductLogo logo={items[0].logo} alt={items[0].title} />
+            </div>
+            <div className="min-w-0">
+              <div className="truncate text-xs font-semibold">{items[0].title}{items.length > 1 ? ` +${items.length - 1}` : ""}</div>
+              <div className="text-[10px] text-muted-foreground">Order #{orderRef}</div>
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-base font-bold text-primary leading-none">{formatCurrency(total)}</div>
+            {discount > 0 && (
+              <div className="mt-0.5 text-[10px] font-medium text-emerald-600">−{formatCurrency(discount)}</div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
+        <form className="rounded-2xl border bg-card p-4 sm:p-6">
+          <h2 className="text-base font-semibold sm:text-lg">Your details</h2>
           <p className="text-xs text-muted-foreground">Only 3 quick fields. Everything else is optional.</p>
+
 
           <div className="mt-4 space-y-4">
             {/* 1. Name */}
@@ -265,7 +290,7 @@ function OrderPage() {
             )}
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 hidden sm:block">
             <Button
               type="button"
               variant={channel === "telegram" ? "telegram" : "whatsapp"}
@@ -287,6 +312,7 @@ function OrderPage() {
               No account needed — checkout as guest.
             </p>
           </div>
+
         </form>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -395,6 +421,32 @@ function OrderPage() {
             <PaymentIcons size="md" />
           </div>
         </aside>
+      </div>
+
+      {/* Sticky mobile Continue CTA — sits above the bottom tab bar */}
+      <div
+        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+        className="fixed inset-x-0 z-40 border-t bg-background/95 px-3 py-2.5 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] backdrop-blur-md sm:hidden"
+      >
+        <div className="container-page flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Total</div>
+            <div className="text-lg font-bold leading-none text-primary">{formatCurrency(total)}</div>
+          </div>
+          <Button
+            type="button"
+            variant={channel === "telegram" ? "telegram" : "whatsapp"}
+            size="lg"
+            className="h-12 flex-1 gap-1.5 text-sm font-semibold"
+            onClick={form.handleSubmit(submit)}
+          >
+            {channel === "telegram" ? (
+              <><TelegramIcon className="h-4 w-4" /> Continue</>
+            ) : (
+              <><WhatsAppIcon className="h-4 w-4" /> Continue</>
+            )}
+          </Button>
+        </div>
       </div>
     </div>
   );
