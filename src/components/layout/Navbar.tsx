@@ -1,6 +1,7 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import { Menu, ShoppingCart, Search, X, ShoppingBag, LifeBuoy } from "lucide-react";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
 import { useCart, cartCount } from "@/store/cart";
