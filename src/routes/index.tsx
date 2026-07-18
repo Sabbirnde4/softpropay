@@ -155,9 +155,9 @@ function HomePage() {
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
         </div>
         {productsLoading ? (
-          <ProductGridSkeleton count={8} className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4" />
+          <ProductGridSkeleton count={8} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
         ) : (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {featured.slice(0, 8).map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
@@ -175,9 +175,9 @@ function HomePage() {
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
         </div>
         {productsLoading ? (
-          <ProductGridSkeleton count={4} className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4" />
+          <ProductGridSkeleton count={4} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
         ) : (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {sellers.slice(0, 4).map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
