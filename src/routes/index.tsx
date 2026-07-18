@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Wallet, PackageCheck, ShoppingBag, CreditCard, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
+import { ProductLogo } from "@/components/product/ProductLogo";
 import { products, featuredProducts, bestSellers } from "@/data/products";
 import { categories } from "@/data/categories";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
@@ -90,8 +91,8 @@ function HomePage() {
               <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }}>
                 <div className="group relative rounded-3xl border border-hero-border bg-hero-card p-6 transition-all hover:-translate-y-1 hover:border-hero-border-hover hover:bg-hero-card-hover">
                   <div className="mb-6 flex items-start justify-between">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl">
-                      {p.logo}
+                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-2xl [&_img]:h-8 [&_img]:w-8 [&_img]:invert">
+                      <ProductLogo logo={p.logo} alt={p.title} />
                     </div>
                     <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-bold text-success">
                       {p.badge || (p.availability === "in_stock" ? "In Stock" : p.availability === "limited" ? "Limited" : "Out of Stock")}

@@ -8,6 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatCurrency, generateOrderReference } from "@/lib/formatCurrency";
 import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrderMessage";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
+import { ProductLogo } from "@/components/product/ProductLogo";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -136,7 +137,7 @@ function OrderPage() {
             <div className="space-y-3">
               {items.map((it) => (
                 <div key={it.id} className="flex gap-3">
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-accent text-2xl">{it.logo}</div>
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-accent text-2xl [&_img]:h-8 [&_img]:w-8"><ProductLogo logo={it.logo} alt={it.title} /></div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium">{it.title}</div>
                     <div className="text-xs text-muted-foreground">{it.packageName} × {it.quantity}</div>

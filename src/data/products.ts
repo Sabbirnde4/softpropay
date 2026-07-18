@@ -1,4 +1,5 @@
 import type { Product } from "@/types";
+import openaiLogo from "@/assets/openai-logo.png.asset.json";
 
 // DEMO DATA — for frontend demonstration only.
 export const products: Product[] = [
@@ -12,7 +13,7 @@ export const products: Product[] = [
     shortDescription: "Setup assistance for a legitimate ChatGPT Plus subscription on your own account.",
     description:
       "We help you activate and configure a legitimate ChatGPT Plus subscription on your own OpenAI account. This is a paid assistance and setup service — not a shared or resold account.",
-    logo: "💬",
+    logo: openaiLogo.url,
     startingPrice: 2500,
     originalPrice: 3200,
     currency: "BDT",
