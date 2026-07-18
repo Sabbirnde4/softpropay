@@ -264,7 +264,13 @@ function OrderPage() {
                     type="email"
                     autoComplete="email"
                     inputMode="email"
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    maxLength={254}
                     placeholder="For receipt / backup delivery"
+                    aria-invalid={!!form.formState.errors.email}
                     {...form.register("email")}
                   />
                   {form.formState.errors.email && (
@@ -273,7 +279,15 @@ function OrderPage() {
                 </div>
                 <div>
                   <Label htmlFor="note">Note (optional)</Label>
-                  <Textarea id="note" rows={3} {...form.register("note")} placeholder="Anything we should know?" />
+                  <Textarea
+                    id="note"
+                    rows={3}
+                    autoCapitalize="sentences"
+                    enterKeyHint="done"
+                    maxLength={500}
+                    {...form.register("note")}
+                    placeholder="Anything we should know?"
+                  />
                 </div>
               </div>
             )}
