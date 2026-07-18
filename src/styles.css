@@ -95,6 +95,13 @@
   --sidebar-accent-foreground: oklch(0.28 0.09 265);
   --sidebar-border: oklch(0.92 0.008 258);
   --sidebar-ring: oklch(0.55 0.16 265);
+  --hero-bg: oklch(0.08 0.01 260);
+  --hero-fg: oklch(0.99 0 0);
+  --hero-muted: oklch(0.7 0.02 260);
+  --hero-border: oklch(1 0 0 / 10%);
+  --hero-card: oklch(1 0 0 / 3%);
+  --hero-primary: oklch(0.99 0 0);
+  --hero-primary-foreground: oklch(0.08 0.01 260);
 }
 
 .dark {
