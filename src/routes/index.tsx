@@ -131,7 +131,7 @@ function HomePage() {
                 key={c.id}
                 to="/products"
                 search={{ category: c.slug }}
-                className="group flex flex-col items-center gap-2 rounded-xl border bg-card p-4 text-center transition hover:border-primary/50 hover:bg-accent"
+                className="group flex flex-col items-center gap-2 rounded-xl border bg-card p-3 text-center transition hover:border-primary/50 hover:bg-accent sm:p-4"
               >
                 <div className="grid h-11 w-11 place-items-center rounded-lg bg-accent text-accent-foreground group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon className="h-5 w-5" />
@@ -153,7 +153,7 @@ function HomePage() {
           </div>
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {featured.slice(0, 8).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -169,7 +169,7 @@ function HomePage() {
           </div>
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {sellers.slice(0, 4).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

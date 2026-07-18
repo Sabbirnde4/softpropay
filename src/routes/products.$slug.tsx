@@ -247,7 +247,7 @@ function ProductDetailPage() {
         {related.length > 0 && (
           <section className="mt-12">
             <h2 className="mb-4 text-xl font-bold">Related products</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {related.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
           </section>
@@ -255,17 +255,26 @@ function ProductDetailPage() {
       </div>
 
       {/* Sticky mobile bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 shadow-lg backdrop-blur lg:hidden">
+      <div
+        style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-3 pt-3 shadow-lg backdrop-blur sm:hidden"
+      >
         <div className="container-page flex items-center gap-2">
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{pkg.name}</div>
+            <div className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">{pkg.name}</div>
             <div className="text-lg font-bold text-primary">{formatCurrency(pkg.price * qty)}</div>
           </div>
+          <Button
+            size="lg"
+            variant="outline"
+            className="gap-1.5 px-3"
+            onClick={() => { addItem(cartItem); toast.success("Added to cart"); }}
+            aria-label="Add to cart"
+          >
+            <ShoppingCart className="h-5 w-5" />
+          </Button>
           <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
             <Button variant="whatsapp" size="lg" className="gap-1.5 px-3"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</Button>
-          </a>
-          <a href={telegramLink(message)} target="_blank" rel="noreferrer">
-            <Button variant="telegram" size="lg" className="gap-1.5 px-3"><TelegramIcon className="h-5 w-5" /> Telegram</Button>
           </a>
         </div>
       </div>

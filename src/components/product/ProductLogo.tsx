@@ -9,6 +9,7 @@ export function ProductLogo({ logo, alt = "", className }: Props) {
         alt={alt}
         className={className ?? "h-[1em] w-[1em] object-contain"}
         loading="lazy"
+        decoding="async"
       />
     );
   }

@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
-        <div className="relative aspect-[5/3] overflow-hidden bg-gradient-to-br from-accent via-accent/60 to-muted">
+        <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-accent via-accent/60 to-muted">
           <div aria-hidden className="absolute inset-0 flex items-center justify-center p-6 text-6xl [&_img]:h-full [&_img]:w-full [&_img]:object-contain">
             <ProductLogo logo={product.logo} alt={product.title} className="max-h-full max-w-full object-contain" />
           </div>
