@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles, Mail } from "lucide-react";
+import { Sparkles, Mail, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
+import { PaymentIcons } from "@/components/shared/PaymentIcons";
 
 export function Footer() {
   return (
@@ -49,6 +50,16 @@ export function Footer() {
             <li><Link to="/legal/payment" className="inline-block py-1.5 hover:text-foreground">Payment Policy</Link></li>
             <li><Link to="/legal/acceptable-use" className="inline-block py-1.5 hover:text-foreground">Acceptable Use</Link></li>
           </ul>
+        </div>
+      </div>
+
+      <div className="border-t bg-background/60">
+        <div className="container-page flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+            Secure payments accepted
+          </div>
+          <PaymentIcons />
         </div>
       </div>
 

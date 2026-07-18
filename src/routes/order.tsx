@@ -13,8 +13,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
-import { Gift, X, Tag } from "lucide-react";
+import { Gift, X, Tag, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
+import { PaymentIcons } from "@/components/shared/PaymentIcons";
 
 const LS_KEY = "dgs-last-customer";
 
@@ -358,6 +359,13 @@ function OrderPage() {
                 </p>
               )}
             </div>
+          </div>
+          <div className="rounded-2xl border bg-card p-4">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              We accept
+            </div>
+            <PaymentIcons size="md" />
           </div>
         </aside>
       </div>
