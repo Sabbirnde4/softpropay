@@ -54,7 +54,6 @@ function ProductDetailPage() {
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
 
 
-  const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
   const orderRef = useMemo(() => generateOrderReference(), []);
 
   const cartItem = {
