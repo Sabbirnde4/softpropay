@@ -39,18 +39,6 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
-          <h4 className="mb-3 text-sm font-semibold">Legal</h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/legal/terms" className="inline-block py-1.5 hover:text-foreground">Terms & Conditions</Link></li>
-            <li><Link to="/legal/privacy" className="inline-block py-1.5 hover:text-foreground">Privacy Policy</Link></li>
-            <li><Link to="/legal/refund" className="inline-block py-1.5 hover:text-foreground">Refund Policy</Link></li>
-            <li><Link to="/legal/replacement" className="inline-block py-1.5 hover:text-foreground">Replacement Policy</Link></li>
-            <li><Link to="/legal/delivery" className="inline-block py-1.5 hover:text-foreground">Delivery Policy</Link></li>
-            <li><Link to="/legal/payment" className="inline-block py-1.5 hover:text-foreground">Payment Policy</Link></li>
-            <li><Link to="/legal/acceptable-use" className="inline-block py-1.5 hover:text-foreground">Acceptable Use</Link></li>
-          </ul>
-        </div>
       </div>
 
       <div className="border-t bg-background/60">
