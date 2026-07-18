@@ -5,7 +5,7 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-border/60 bg-gradient-to-b from-muted/30 to-muted/60">
+    <footer className="mt-16 border-t border-border/60 bg-gradient-to-b from-muted/30 to-muted/60 pb-[env(safe-area-inset-bottom)]">
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
           <Link to="/" className="flex items-center gap-2.5">
