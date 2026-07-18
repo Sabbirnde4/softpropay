@@ -39,7 +39,7 @@ function CartPage() {
   }
 
   return (
-    <div className="container-page py-8">
+    <div className="container-page py-8 pb-20 sm:pb-8">
       <h1 className="mb-6 text-xl font-bold sm:text-2xl md:text-3xl">Your cart</h1>
       <div className="mb-4 flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
