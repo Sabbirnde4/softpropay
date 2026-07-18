@@ -20,34 +20,34 @@ export function Footer() {
         <div>
           <h4 className="mb-3 text-sm font-semibold">Shop</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/products" className="hover:text-foreground">All Products</Link></li>
-            <li><Link to="/products" className="hover:text-foreground">Categories</Link></li>
-            <li><Link to="/how-to-order" className="hover:text-foreground">How to Order</Link></li>
-            <li><Link to="/payment-guide" className="hover:text-foreground">Payment Guide</Link></li>
-            <li><Link to="/track-order" className="hover:text-foreground">Track Order</Link></li>
+            <li><Link to="/products" className="inline-block py-1.5 hover:text-foreground">All Products</Link></li>
+            <li><Link to="/products" className="inline-block py-1.5 hover:text-foreground">Categories</Link></li>
+            <li><Link to="/how-to-order" className="inline-block py-1.5 hover:text-foreground">How to Order</Link></li>
+            <li><Link to="/payment-guide" className="inline-block py-1.5 hover:text-foreground">Payment Guide</Link></li>
+            <li><Link to="/track-order" className="inline-block py-1.5 hover:text-foreground">Track Order</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="mb-3 text-sm font-semibold">Support</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/support" className="hover:text-foreground">Support</Link></li>
-            <li><Link to="/faq" className="hover:text-foreground">FAQ</Link></li>
-            <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
-            <li><Link to="/about" className="hover:text-foreground">About</Link></li>
+            <li><Link to="/support" className="inline-block py-1.5 hover:text-foreground">Support</Link></li>
+            <li><Link to="/faq" className="inline-block py-1.5 hover:text-foreground">FAQ</Link></li>
+            <li><Link to="/contact" className="inline-block py-1.5 hover:text-foreground">Contact</Link></li>
+            <li><Link to="/about" className="inline-block py-1.5 hover:text-foreground">About</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="mb-3 text-sm font-semibold">Legal</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/legal/terms" className="hover:text-foreground">Terms & Conditions</Link></li>
-            <li><Link to="/legal/privacy" className="hover:text-foreground">Privacy Policy</Link></li>
-            <li><Link to="/legal/refund" className="hover:text-foreground">Refund Policy</Link></li>
-            <li><Link to="/legal/replacement" className="hover:text-foreground">Replacement Policy</Link></li>
-            <li><Link to="/legal/delivery" className="hover:text-foreground">Delivery Policy</Link></li>
-            <li><Link to="/legal/payment" className="hover:text-foreground">Payment Policy</Link></li>
-            <li><Link to="/legal/acceptable-use" className="hover:text-foreground">Acceptable Use</Link></li>
+            <li><Link to="/legal/terms" className="inline-block py-1.5 hover:text-foreground">Terms & Conditions</Link></li>
+            <li><Link to="/legal/privacy" className="inline-block py-1.5 hover:text-foreground">Privacy Policy</Link></li>
+            <li><Link to="/legal/refund" className="inline-block py-1.5 hover:text-foreground">Refund Policy</Link></li>
+            <li><Link to="/legal/replacement" className="inline-block py-1.5 hover:text-foreground">Replacement Policy</Link></li>
+            <li><Link to="/legal/delivery" className="inline-block py-1.5 hover:text-foreground">Delivery Policy</Link></li>
+            <li><Link to="/legal/payment" className="inline-block py-1.5 hover:text-foreground">Payment Policy</Link></li>
+            <li><Link to="/legal/acceptable-use" className="inline-block py-1.5 hover:text-foreground">Acceptable Use</Link></li>
           </ul>
         </div>
       </div>
