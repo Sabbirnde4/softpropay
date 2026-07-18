@@ -92,36 +92,12 @@ function AuthPage() {
           {mode === "signup" && (
             <div className="space-y-2">
               <Label htmlFor="fullName">Full name</Label>
-              <Input
-                id="fullName"
-                autoComplete="name"
-                autoCapitalize="words"
-                autoCorrect="off"
-                spellCheck={false}
-                enterKeyHint="next"
-                maxLength={120}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                required
-              />
+              <Input id="fullName" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
             </div>
           )}
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
-              enterKeyHint={mode === "forgot" ? "send" : "next"}
-              maxLength={254}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+            <Input id="email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
           {mode !== "forgot" && (
             <div className="space-y-2">
@@ -133,19 +109,7 @@ function AuthPage() {
                   </button>
                 )}
               </div>
-              <Input
-                id="password"
-                type="password"
-                autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                autoCapitalize="off"
-                autoCorrect="off"
-                spellCheck={false}
-                enterKeyHint="go"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                minLength={6}
-                required
-              />
+              <Input id="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
             </div>
           )}
 

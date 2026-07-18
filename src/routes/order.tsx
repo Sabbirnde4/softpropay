@@ -22,15 +22,7 @@ const LS_KEY = "dgs-last-customer";
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Please enter your name").max(120),
-  phone: z
-    .string()
-    .trim()
-    .transform((v) => v.replace(/[\s-]/g, ""))
-    .pipe(
-      z
-        .string()
-        .regex(/^(?:\+?88)?01[3-9]\d{8}$/, "Enter a valid Bangladeshi mobile number"),
-    ),
+  phone: z.string().trim().min(6, "Please enter your WhatsApp number").max(20),
   channel: z.enum(["whatsapp", "telegram"]),
   email: z.string().trim().email("Enter a valid email").max(254).optional().or(z.literal("")),
   note: z.string().max(500).optional(),
@@ -60,8 +52,6 @@ function OrderPage() {
 
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
-    mode: "onBlur",
-    reValidateMode: "onChange",
     defaultValues: { channel: "whatsapp", fullName: "", phone: "", email: "", note: "" },
   });
 
@@ -177,19 +167,7 @@ function OrderPage() {
               <Label htmlFor="fullName">
                 Full name <span className="text-destructive">*</span>
               </Label>
-              <Input
-                id="fullName"
-                type="text"
-                autoComplete="name"
-                autoCapitalize="words"
-                autoCorrect="off"
-                spellCheck={false}
-                enterKeyHint="next"
-                maxLength={120}
-                placeholder="e.g. Rahim Uddin"
-                aria-invalid={!!form.formState.errors.fullName}
-                {...form.register("fullName")}
-              />
+              <Input id="fullName" autoComplete="name" {...form.register("fullName")} />
               {form.formState.errors.fullName && (
                 <p className="mt-1 text-xs text-destructive">{form.formState.errors.fullName.message}</p>
               )}
@@ -205,13 +183,7 @@ function OrderPage() {
                 type="tel"
                 autoComplete="tel"
                 inputMode="tel"
-                autoCorrect="off"
-                spellCheck={false}
-                enterKeyHint="next"
-                maxLength={16}
-                pattern="^(?:\+?88)?01[3-9][0-9]{8}$"
                 placeholder="017XXXXXXXX"
-                aria-invalid={!!form.formState.errors.phone}
                 {...form.register("phone")}
               />
               {form.formState.errors.phone && (
@@ -264,13 +236,7 @@ function OrderPage() {
                     type="email"
                     autoComplete="email"
                     inputMode="email"
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    enterKeyHint="next"
-                    maxLength={254}
                     placeholder="For receipt / backup delivery"
-                    aria-invalid={!!form.formState.errors.email}
                     {...form.register("email")}
                   />
                   {form.formState.errors.email && (
@@ -279,15 +245,7 @@ function OrderPage() {
                 </div>
                 <div>
                   <Label htmlFor="note">Note (optional)</Label>
-                  <Textarea
-                    id="note"
-                    rows={3}
-                    autoCapitalize="sentences"
-                    enterKeyHint="done"
-                    maxLength={500}
-                    {...form.register("note")}
-                    placeholder="Anything we should know?"
-                  />
+                  <Textarea id="note" rows={3} {...form.register("note")} placeholder="Anything we should know?" />
                 </div>
               </div>
             )}
@@ -371,13 +329,7 @@ function OrderPage() {
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                       placeholder="Coupon code"
-                      autoComplete="off"
-                      autoCapitalize="characters"
-                      autoCorrect="off"
-                      spellCheck={false}
-                      enterKeyHint="done"
-                      maxLength={20}
-                      className="h-9 pl-8 text-sm font-mono uppercase"
+                      className="h-9 pl-8 text-sm"
                     />
                   </div>
                   <Button
