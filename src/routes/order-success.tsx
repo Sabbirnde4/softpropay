@@ -32,9 +32,28 @@ function SuccessPage() {
   // Persist / hydrate order snapshot from sessionStorage (set at checkout time)
   useEffect(() => {
     if (!ref) return;
+
+    // Fire GA4/Pixel purchase exactly once per order reference
+    const purchaseKey = `dgs-purchase-tracked:${ref}`;
+    const alreadyTracked = typeof sessionStorage !== "undefined" && sessionStorage.getItem(purchaseKey) === "1";
+
     if (existing) {
-      // Bump to payment_sent once user lands here from /payment
       if (existing.status === "received") setStatus(ref, "payment_sent");
+      if (!alreadyTracked) {
+        trackPurchase({
+          transactionId: ref,
+          value: existing.total,
+          coupon: existing.coupon,
+          items: existing.items.map((i: any) => ({
+            id: i.id ?? i.productId ?? ref,
+            name: i.title ?? i.name ?? "item",
+            price: i.price ?? 0,
+            quantity: i.quantity ?? 1,
+            brand: i.brand,
+          })),
+        });
+        sessionStorage.setItem(purchaseKey, "1");
+      }
       return;
     }
     try {
@@ -57,6 +76,21 @@ function SuccessPage() {
         items: snap.items ?? [],
         status: "payment_sent",
       });
+      if (!alreadyTracked) {
+        trackPurchase({
+          transactionId: ref,
+          value: snap.total ?? amount ?? 0,
+          coupon: snap.coupon ?? null,
+          items: (snap.items ?? []).map((i: any) => ({
+            id: i.id ?? i.productId ?? ref,
+            name: i.title ?? i.name ?? "item",
+            price: i.price ?? 0,
+            quantity: i.quantity ?? 1,
+            brand: i.brand,
+          })),
+        });
+        sessionStorage.setItem(purchaseKey, "1");
+      }
     } catch {
       /* ignore */
     }
