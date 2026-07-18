@@ -143,7 +143,7 @@ function ProductsPage() {
             {productsLoading ? "Loading products…" : `${filtered.length} products`}
           </div>
           {productsLoading ? (
-            <ProductGridSkeleton count={6} className="grid grid-cols-2 gap-4 xl:grid-cols-3" />
+            <ProductGridSkeleton count={6} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" />
           ) : filtered.length === 0 ? (
             <div className="grid place-items-center rounded-2xl border bg-card py-16 text-center">
               <PackageX className="mb-3 h-10 w-10 text-muted-foreground" />
@@ -151,7 +151,7 @@ function ProductsPage() {
               <p className="mt-1 text-sm text-muted-foreground">Try adjusting your search or reset filters.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {filtered.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
