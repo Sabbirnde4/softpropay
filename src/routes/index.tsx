@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Wallet, PackageCheck, ShoppingBag, CreditCard, CheckCircle2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductLogo } from "@/components/product/ProductLogo";
-import { products, featuredProducts, bestSellers } from "@/data/products";
-import { categories } from "@/data/categories";
+import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 import { formatCurrency } from "@/lib/formatCurrency";
@@ -15,6 +15,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
+
 
 const steps = [
   { icon: ShoppingBag, title: "Select a product", desc: "Browse authorized digital products and pick one." },
