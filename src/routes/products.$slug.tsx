@@ -439,10 +439,10 @@ function ProductDetailPage() {
         )}
       </div>
 
-      {/* Sticky mobile buy bar */}
+      {/* Sticky mobile buy bar — sits above the bottom tab bar */}
       <div
-        style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-3 pt-2.5 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] backdrop-blur-md sm:hidden"
+        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
+        className="fixed inset-x-0 z-40 border-t bg-background/95 px-3 py-2.5 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] backdrop-blur-md sm:hidden"
       >
         <div className="container-page flex items-center gap-2">
           <div className="min-w-0 flex-1">
@@ -458,20 +458,17 @@ function ProductDetailPage() {
               {pkg.name} · {pkg.duration}
             </div>
           </div>
-          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" aria-label="Order on WhatsApp">
-            <Button size="lg" variant="whatsapp" className="h-11 shrink-0 px-3">
+          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" aria-label="Order on WhatsApp" className="shrink-0">
+            <Button size="lg" variant="whatsapp" className="h-11 gap-1.5 px-3">
               <WhatsAppIcon className="h-5 w-5" />
+              <span className="text-sm font-semibold">Order</span>
             </Button>
           </a>
-          <Button
-            size="lg"
-            variant="outline"
-            className="h-11 shrink-0 px-3"
-            onClick={handleAddToCart}
-            aria-label="Add to cart"
-          >
-            <ShoppingCart className="h-5 w-5" />
-          </Button>
+          <a href={telegramLink(message)} target="_blank" rel="noreferrer" aria-label="Order on Telegram" className="shrink-0">
+            <Button size="lg" variant="telegram" className="h-11 px-3">
+              <TelegramIcon className="h-5 w-5" />
+            </Button>
+          </a>
           <Button
             size="lg"
             className="h-11 shrink-0 gap-1.5 px-4 font-semibold"
