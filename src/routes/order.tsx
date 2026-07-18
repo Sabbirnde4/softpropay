@@ -22,7 +22,15 @@ const LS_KEY = "dgs-last-customer";
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Please enter your name").max(120),
-  phone: z.string().trim().min(6, "Please enter your WhatsApp number").max(20),
+  phone: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/[\s-]/g, ""))
+    .pipe(
+      z
+        .string()
+        .regex(/^(?:\+?88)?01[3-9]\d{8}$/, "Enter a valid Bangladeshi mobile number"),
+    ),
   channel: z.enum(["whatsapp", "telegram"]),
   email: z.string().trim().email("Enter a valid email").max(254).optional().or(z.literal("")),
   note: z.string().max(500).optional(),
