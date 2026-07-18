@@ -154,7 +154,7 @@ function ProductDetailPage() {
               <Heart className={`h-4 w-4 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
             </button>
             <div className="grid aspect-[5/4] place-items-center text-7xl sm:aspect-square sm:text-9xl [&_img]:max-h-full [&_img]:max-w-full [&_img]:h-auto [&_img]:w-auto [&_img]:object-contain">
-              <ProductLogo logo={product.logo} alt={product.title} />
+              <ProductLogo logo={product.logo} alt={product.title} priority />
             </div>
 
           </div>
