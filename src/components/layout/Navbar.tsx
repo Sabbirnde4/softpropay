@@ -143,7 +143,29 @@ export function Navbar() {
           </Sheet>
         </div>
       </div>
+
+      <div className="container-page pb-3 md:hidden">
+        <form onSubmit={submitSearch} role="search" className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            type="search"
+            inputMode="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search products, brands…"
+            aria-label="Search products"
+            className="h-11 rounded-full border-border/70 bg-muted/40 pl-10 pr-20 text-base"
+          />
+          <button
+            type="submit"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground"
+          >
+            Search
+          </button>
+        </form>
+      </div>
     </header>
+
   );
 }
 
