@@ -62,6 +62,7 @@ export interface PaymentMethod {
   instructions: string[];
   isActive: boolean;
   color: string;
+  logo?: string;
 }
 
 export interface CartItem {
