@@ -53,6 +53,16 @@ export function Footer() {
         </div>
       </div>
 
+      <div className="border-t bg-background/60">
+        <div className="container-page flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+            Secure payments accepted
+          </div>
+          <PaymentIcons />
+        </div>
+      </div>
+
       <div className="border-t">
         <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <div>© {new Date().getFullYear()} {siteConfig.businessName}. All rights reserved.</div>
