@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle, Wallet, PackageCheck, ShoppingBag, CreditCard, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -10,22 +10,11 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 import { formatCurrency } from "@/lib/formatCurrency";
 import * as Icons from "lucide-react";
-import { faqs } from "@/data/faqs";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-
-const steps = [
-  { icon: ShoppingBag, title: "Select a product", desc: "Browse authorized digital products and pick one." },
-  { icon: PackageCheck, title: "Choose a package", desc: "Select the duration or plan that fits you." },
-  { icon: MessageCircle, title: "Order on WhatsApp / Telegram", desc: "Send the pre-filled order message with one tap." },
-  { icon: Wallet, title: "Get Send Money instructions", desc: "Receive our payment number and total." },
-  { icon: CreditCard, title: "Submit payment proof", desc: "Share the Transaction ID and screenshot." },
-  { icon: CheckCircle2, title: "Receive your product", desc: "We verify and deliver via WhatsApp, Telegram or email." },
-];
 
 function HomePage() {
   const { data: products = [], isLoading: productsLoading } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
@@ -167,76 +156,6 @@ function HomePage() {
         )}
       </section>
 
-      {/* How ordering works */}
-      <section className="border-y bg-gradient-to-b from-muted/30 via-background to-muted/30 py-14 sm:py-20">
-        <div className="container-page">
-          <div className="mb-10 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-              How it works
-            </span>
-            <h2 className="mt-4 text-2xl font-bold sm:text-3xl md:text-4xl">Order in 6 simple steps</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-              Simple, direct and fully guided over WhatsApp or Telegram. Delivery within 10 minutes.
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map((s, idx) => (
-              <div
-                key={s.title}
-                className="group relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition hover:border-primary/40 hover:shadow-md"
-              >
-                <div className="pointer-events-none absolute -right-3 -top-5 text-[80px] font-black leading-none text-primary/5 transition group-hover:text-primary/10">
-                  {String(idx + 1).padStart(2, "0")}
-                </div>
-                <div className="relative">
-                  <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-elegant">
-                    <s.icon className="h-6 w-6" />
-                  </div>
-                  <div className="mb-1 text-[11px] font-bold uppercase tracking-widest text-primary">
-                    Step {idx + 1}
-                  </div>
-                  <h3 className="text-base font-bold sm:text-lg">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
-              <Button variant="whatsapp" size="lg" className="w-full gap-2 sm:w-auto">
-                <WhatsAppIcon className="h-5 w-5" /> Start on WhatsApp
-              </Button>
-            </a>
-            <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
-              <Button variant="telegram" size="lg" className="w-full gap-2 sm:w-auto">
-                <TelegramIcon className="h-5 w-5" /> Start on Telegram
-              </Button>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="container-page py-12">
-        <div className="mb-6 text-center">
-          <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Frequently asked questions</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            <Link to="/faq" className="text-primary hover:underline">See all answers</Link>
-          </p>
-        </div>
-        <div className="mx-auto max-w-3xl">
-          <Accordion type="single" collapsible>
-            {faqs.slice(0, 6).map((f) => (
-              <AccordionItem key={f.id} value={f.id}>
-                <AccordionTrigger className="text-left">{f.question}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{f.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
 
       {/* CTA */}
       <section className="container-page pb-16">
