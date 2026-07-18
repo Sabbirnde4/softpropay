@@ -86,7 +86,11 @@ function PaymentPage() {
             className={`rounded-2xl border p-4 text-left transition ${method === m.id ? "border-primary bg-primary/5" : "hover:border-primary/50"}`}
           >
             <div className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-md text-white text-xs font-bold" style={{ backgroundColor: m.color }}>{m.name.charAt(0)}</span>
+              {m.logo ? (
+                <img src={m.logo} alt={m.name} className="h-8 w-8 rounded-md object-contain bg-white p-0.5 border" />
+              ) : (
+                <span className="grid h-8 w-8 place-items-center rounded-md text-white text-xs font-bold" style={{ backgroundColor: m.color }}>{m.name.charAt(0)}</span>
+              )}
               <span className="font-semibold">{m.name}</span>
             </div>
             <div className="mt-2 text-xs text-muted-foreground">{m.accountType} · {m.accountHolder}</div>
