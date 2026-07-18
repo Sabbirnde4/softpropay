@@ -169,7 +169,7 @@ function HomePage() {
           </div>
           <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {sellers.slice(0, 4).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
