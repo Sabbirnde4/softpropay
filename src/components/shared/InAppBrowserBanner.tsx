@@ -56,14 +56,14 @@ export function InAppBrowserBanner() {
           <p className="mt-0.5 text-[11px] leading-snug opacity-90 sm:text-xs">
             You're inside the {label} app. Payment links and copy/paste work best in Chrome or Safari.
           </p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-2 flex flex-wrap gap-2">
             <button
               onClick={copyLink}
-              className="inline-flex items-center gap-1 rounded-md bg-amber-900/10 px-2 py-1 text-[11px] font-semibold hover:bg-amber-900/20 dark:bg-amber-100/10 dark:hover:bg-amber-100/20"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-amber-900/10 px-3 py-2 text-xs font-semibold hover:bg-amber-900/20 dark:bg-amber-100/10 dark:hover:bg-amber-100/20"
             >
-              <Copy className="h-3 w-3" /> Copy link
+              <Copy className="h-3.5 w-3.5" /> Copy link
             </button>
-            <span className="hidden text-[11px] opacity-75 sm:inline">
+            <span className="hidden self-center text-[11px] opacity-75 sm:inline">
               then tap the ⋯ menu → "Open in browser"
             </span>
           </div>
@@ -71,7 +71,7 @@ export function InAppBrowserBanner() {
         <button
           onClick={dismiss}
           aria-label="Dismiss"
-          className="ml-1 shrink-0 rounded p-1 hover:bg-amber-900/10 dark:hover:bg-amber-100/10"
+          className="ml-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-amber-900/10 dark:hover:bg-amber-100/10"
         >
           <X className="h-4 w-4" />
         </button>

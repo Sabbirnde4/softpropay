@@ -52,7 +52,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-2">
           <Link to="/products" aria-label="Search products" className="inline-flex">
             <Button variant="ghost" size="icon">
               <Search className="h-5 w-5" />
@@ -78,7 +78,7 @@ export function Navbar() {
                 </SheetTitle>
               </SheetHeader>
 
-              <nav className="flex flex-col p-2">
+              <nav className="flex flex-col gap-1 p-2">
                 {links.map((l) => {
                   const Icon = l.icon;
                   return (

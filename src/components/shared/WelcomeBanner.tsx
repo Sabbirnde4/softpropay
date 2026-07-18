@@ -49,14 +49,14 @@ export function WelcomeBanner() {
             </p>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-2">
           {!isApplied && (
             <button
               onClick={() => {
                 apply(WELCOME_COUPON);
                 toast.success("WELCOME10 applied — 10% off your first order");
               }}
-              className="rounded-md bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm hover:bg-white"
+              className="inline-flex min-h-11 items-center rounded-md bg-white/95 px-3 py-2 text-xs font-semibold text-emerald-700 shadow-sm hover:bg-white"
             >
               Apply
             </button>
@@ -64,7 +64,7 @@ export function WelcomeBanner() {
           <button
             onClick={dismissBanner}
             aria-label="Dismiss"
-            className="rounded-md p-1 text-white/90 hover:bg-white/10"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-white/90 hover:bg-white/10"
           >
             <X className="h-4 w-4" />
           </button>
