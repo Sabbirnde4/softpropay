@@ -35,7 +35,7 @@ function CustomersAdmin() {
       </div>
       <Card className="p-0 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[640px] text-sm">
             <thead className="text-left text-muted-foreground border-b bg-muted/50">
               <tr>
                 <th className="py-3 px-4">Name</th>

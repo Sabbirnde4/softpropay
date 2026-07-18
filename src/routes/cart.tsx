@@ -48,16 +48,16 @@ function CartPage() {
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="space-y-3">
           {items.map((it) => (
-            <div key={it.id} className="flex gap-3 rounded-2xl border bg-card p-3 sm:p-4">
+            <div key={it.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-2xl border bg-card p-3 sm:p-4">
               <div className="grid h-16 w-16 shrink-0 place-items-center rounded-lg bg-accent text-3xl sm:h-20 sm:w-20 [&_img]:h-10 [&_img]:w-10 sm:[&_img]:h-14 sm:[&_img]:w-14"><ProductLogo logo={it.logo} alt={it.title} /></div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
                   <div className="min-w-0">
                     <div className="text-xs text-muted-foreground">{it.brand}</div>
                     <div className="truncate text-sm font-semibold sm:text-base">{it.title}</div>
-                    <div className="text-xs text-muted-foreground">{it.packageName} · {it.duration}</div>
+                    <div className="truncate text-xs text-muted-foreground">{it.packageName} · {it.duration}</div>
                   </div>
-                  <Button variant="ghost" size="icon" onClick={() => { removeItem(it.id); toast.success("Removed from cart"); }}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                  <Button variant="ghost" size="icon" className="shrink-0" onClick={() => { removeItem(it.id); toast.success("Removed from cart"); }}><Trash2 className="h-4 w-4 text-destructive" /></Button>
                 </div>
                 <div className="mt-2 flex items-center justify-between">
                   <div className="inline-flex items-center rounded-md border">

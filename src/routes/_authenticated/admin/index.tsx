@@ -72,7 +72,7 @@ function Dashboard() {
           <Link to="/admin/orders" className="text-sm text-primary hover:underline">View all →</Link>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[640px] text-sm">
             <thead className="text-left text-muted-foreground border-b">
               <tr>
                 <th className="py-2 pr-4">Reference</th>
