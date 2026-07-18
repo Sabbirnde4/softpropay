@@ -223,21 +223,23 @@ function HomePage() {
         <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-8 text-center text-primary-foreground shadow-elegant sm:p-12">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-          <h2 className="text-2xl font-bold sm:text-3xl">Need help choosing?</h2>
-          <p className="mx-auto mt-2 max-w-xl text-primary-foreground/90">
-            Message us on WhatsApp or Telegram — we'll help you pick the right plan and complete your order safely.
-          </p>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
-              <Button variant="whatsapp" size="lg" className="w-full gap-2 sm:w-auto">
-                <WhatsAppIcon className="h-5 w-5" /> Message on WhatsApp
-              </Button>
-            </a>
-            <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
-              <Button variant="telegram" size="lg" className="w-full gap-2 sm:w-auto">
-                <TelegramIcon className="h-5 w-5" /> Message on Telegram
-              </Button>
-            </a>
+          <div className="relative">
+            <h2 className="text-2xl font-bold sm:text-3xl">Need help choosing?</h2>
+            <p className="mx-auto mt-2 max-w-xl text-primary-foreground/90">
+              Message us on WhatsApp or Telegram — we'll help you pick the right plan and complete your order safely.
+            </p>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
+                <Button variant="whatsapp" size="lg" className="w-full gap-2 sm:w-auto">
+                  <WhatsAppIcon className="h-5 w-5" /> Message on WhatsApp
+                </Button>
+              </a>
+              <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
+                <Button variant="telegram" size="lg" className="w-full gap-2 sm:w-auto">
+                  <TelegramIcon className="h-5 w-5" /> Message on Telegram
+                </Button>
+              </a>
+            </div>
           </div>
         </div>
       </section>
