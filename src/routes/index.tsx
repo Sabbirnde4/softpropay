@@ -8,7 +8,7 @@ import { ProductGridSkeleton } from "@/components/product/ProductCardSkeleton";
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
-import { formatCurrency } from "@/lib/formatCurrency";
+
 import * as Icons from "lucide-react";
 
 export const Route = createFileRoute("/")({
