@@ -82,17 +82,20 @@ export function ProductCard({ product }: { product: Product }) {
             <Button className="w-full" size="sm">View details</Button>
           </Link>
           <div className="grid grid-cols-2 gap-2">
-            <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
-              <Button variant="whatsapp" size="sm" className="w-full gap-1.5">
-                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+            <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="min-w-0">
+              <Button variant="whatsapp" size="sm" className="w-full gap-1 px-2 text-xs sm:text-sm">
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span className="truncate">WhatsApp</span>
               </Button>
             </a>
-            <a href={telegramLink(message)} target="_blank" rel="noreferrer">
-              <Button variant="telegram" size="sm" className="w-full gap-1.5">
-                <TelegramIcon className="h-4 w-4" /> Telegram
+            <a href={telegramLink(message)} target="_blank" rel="noreferrer" className="min-w-0">
+              <Button variant="telegram" size="sm" className="w-full gap-1 px-2 text-xs sm:text-sm">
+                <TelegramIcon className="h-4 w-4 shrink-0" />
+                <span className="truncate">Telegram</span>
               </Button>
             </a>
           </div>
+
         </div>
       </div>
     </div>
