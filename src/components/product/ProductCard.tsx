@@ -33,19 +33,19 @@ export function ProductCard({ product }: { product: Product }) {
   });
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
+    <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card hover:border-primary/60">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
-        <div className="relative aspect-[5/3] overflow-hidden bg-gradient-to-br from-accent via-accent/60 to-muted">
-          <div aria-hidden className="absolute inset-0 flex items-center justify-center p-6 text-6xl [&_img]:h-full [&_img]:w-full [&_img]:object-contain">
+        <div className="relative aspect-[5/3] overflow-hidden bg-secondary/40">
+          <div aria-hidden className="absolute inset-0 flex items-center justify-center p-8 [&_img]:h-full [&_img]:w-full [&_img]:object-contain">
             <ProductLogo logo={product.logo} alt={product.title} className="max-h-full max-w-full object-contain" />
           </div>
           {product.badge && (
-            <span className="absolute left-3 top-3 z-10 rounded-full bg-gradient-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
+            <span className="absolute left-3 top-3 z-10 rounded-md bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
               {product.badge}
             </span>
           )}
           {product.discountPercentage ? (
-            <span className="absolute right-3 top-3 z-10 rounded-full bg-destructive px-2.5 py-1 text-[10px] font-bold text-destructive-foreground shadow-soft">
+            <span className="absolute right-3 top-3 z-10 rounded-md bg-destructive px-2.5 py-1 text-[10px] font-bold text-destructive-foreground">
               -{product.discountPercentage}%
             </span>
           ) : null}
