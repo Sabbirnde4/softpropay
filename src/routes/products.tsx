@@ -4,6 +4,7 @@ import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { ProductCard } from "@/components/product/ProductCard";
+import { ProductGridSkeleton } from "@/components/product/ProductCardSkeleton";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -39,7 +40,7 @@ function ProductsPage() {
   const [sort, setSort] = useState(search.sort ?? "popular");
   const [maxPrice, setMaxPrice] = useState<number | "">("");
 
-  const { data: products = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const { data: products = [], isLoading: productsLoading } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
   const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
 
   const brands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))), [products]);
@@ -138,8 +139,12 @@ function ProductsPage() {
           <div className="sticky top-24 rounded-2xl border bg-card p-4">{FiltersPanel}</div>
         </aside>
         <div>
-          <div className="mb-3 text-sm text-muted-foreground">{filtered.length} products</div>
-          {filtered.length === 0 ? (
+          <div className="mb-3 text-sm text-muted-foreground">
+            {productsLoading ? "Loading products…" : `${filtered.length} products`}
+          </div>
+          {productsLoading ? (
+            <ProductGridSkeleton count={6} className="grid grid-cols-2 gap-4 xl:grid-cols-3" />
+          ) : filtered.length === 0 ? (
             <div className="grid place-items-center rounded-2xl border bg-card py-16 text-center">
               <PackageX className="mb-3 h-10 w-10 text-muted-foreground" />
               <div className="font-semibold">No products match your filters</div>
