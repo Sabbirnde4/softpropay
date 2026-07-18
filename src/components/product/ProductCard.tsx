@@ -69,6 +69,9 @@ export function ProductCard({ product }: { product: Product }) {
             <span className="text-xs text-muted-foreground line-through">{formatCurrency(product.originalPrice)}</span>
           )}
         </div>
+            <span className="text-xs text-muted-foreground line-through">{formatCurrency(product.originalPrice)}</span>
+          )}
+        </div>
         {product.isInstantDelivery && (
           <div className="flex items-center gap-1 text-[11px] text-success"><Zap className="h-3 w-3" /> Instant delivery</div>
         )}
