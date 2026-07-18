@@ -39,7 +39,10 @@ function ProductsPage() {
   const [sort, setSort] = useState(search.sort ?? "popular");
   const [maxPrice, setMaxPrice] = useState<number | "">("");
 
-  const brands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))), []);
+  const { data: products = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+
+  const brands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))), [products]);
 
   const filtered = useMemo(() => {
     let list = products.slice();
@@ -55,7 +58,8 @@ function ProductsPage() {
       default: list.sort((a, b) => b.reviewCount - a.reviewCount);
     }
     return list;
-  }, [q, category, brand, sort, maxPrice]);
+  }, [products, q, category, brand, sort, maxPrice]);
+
 
   const FiltersPanel = (
     <div className="space-y-5">
