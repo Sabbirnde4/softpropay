@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles, Mail } from "lucide-react";
+import { Sparkles, Mail, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
+import { PaymentIcons } from "@/components/shared/PaymentIcons";
 
 export function Footer() {
   return (
