@@ -8,7 +8,8 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-4 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg sm:bottom-6 sm:right-6"
+      style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+      className="fixed right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg sm:right-6"
     >
       <WhatsAppIcon className="h-6 w-6" />
     </a>
