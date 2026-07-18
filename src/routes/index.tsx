@@ -47,8 +47,8 @@ function HomePage() {
             </div>
 
             <h1 className="mt-6 bg-gradient-to-b from-hero-fg to-hero-muted bg-clip-text text-4xl font-bold leading-[1.1] tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl">
-              Premium Digital Tools.
-              <br className="hidden sm:block" /> Delivered Instantly.
+              Affordable Subscription
+              <br className="hidden sm:block" /> Services You Can Trust
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-hero-muted md:text-xl">
