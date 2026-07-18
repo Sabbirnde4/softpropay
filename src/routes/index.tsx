@@ -220,7 +220,9 @@ function HomePage() {
 
       {/* CTA */}
       <section className="container-page pb-16">
-        <div className="rounded-3xl border bg-gradient-to-br from-primary to-secondary p-8 text-center text-primary-foreground sm:p-12">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-8 text-center text-primary-foreground shadow-elegant sm:p-12">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
           <h2 className="text-2xl font-bold sm:text-3xl">Need help choosing?</h2>
           <p className="mx-auto mt-2 max-w-xl text-primary-foreground/90">
             Message us on WhatsApp or Telegram — we'll help you pick the right plan and complete your order safely.
