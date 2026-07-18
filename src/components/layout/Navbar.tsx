@@ -50,7 +50,7 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
-          <Link to="/products" aria-label="Search products" className="hidden sm:inline-flex">
+          <Link to="/products" aria-label="Search products" className="inline-flex">
             <Button variant="ghost" size="icon">
               <Search className="h-5 w-5" />
             </Button>
