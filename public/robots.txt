@@ -1,2 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /order
+Disallow: /payment
+Disallow: /order-success
+Disallow: /orders/
+Disallow: /cart
+
+Sitemap: https://dpbd.lovable.app/sitemap.xml
