@@ -114,6 +114,5 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
       </div>
     </div>
   );
-}
+});
 
-export { generateOrderReference };
