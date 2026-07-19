@@ -6,7 +6,7 @@ import { toast } from "sonner";
 const SEEN_KEY = "dgs-welcome-seen";
 
 export function WelcomeBanner() {
-  const { applied, bannerDismissed, used, apply, dismissBanner } = useCoupon();
+  const { applied, bannerDismissed, used, apply, dismissBanner, remove } = useCoupon();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
