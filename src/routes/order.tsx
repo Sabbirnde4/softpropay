@@ -6,17 +6,16 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { formatCurrency, generateOrderReference } from "@/lib/formatCurrency";
-import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrderMessage";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { ProductLogo } from "@/components/product/ProductLogo";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
-import { Gift, X, Tag, ShieldCheck } from "lucide-react";
+import { Gift, X, Tag, ShieldCheck, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
-import { getAttribution } from "@/lib/utm";
+
 
 const LS_KEY = "dgs-last-customer";
 
@@ -92,38 +91,6 @@ function OrderPage() {
 
   const submit = (data: FormData) => {
     const channel = data.channel;
-    const referredBy = (typeof window !== "undefined"
-      ? (() => { try { return JSON.parse(localStorage.getItem("dgs-referral") || "{}")?.state?.referredBy || null; } catch { return null; } })()
-      : null);
-    const att = getAttribution();
-    const attSummary = att
-      ? `Source: ${att.source}${att.campaign ? ` (${att.campaign})` : ""}${att.medium ? ` / ${att.medium}` : ""}`
-      : null;
-    const noteWithCoupon = [
-      data.note,
-      applied ? `Coupon: ${applied.code} (−${formatCurrency(discount)})` : null,
-      referredBy ? `Referred by: ${referredBy}` : null,
-      attSummary,
-    ]
-      .filter(Boolean)
-      .join(" | ");
-    const message = buildOrderMessage({
-      items,
-      total,
-      subtotal,
-      discount: discount || undefined,
-      couponCode: applied?.code,
-      orderReference: orderRef,
-      customer: {
-        fullName: data.fullName,
-        phone: data.phone,
-        email: data.email || "",
-        preferredContact: channel,
-        note: noteWithCoupon || undefined,
-      },
-      deliveryMethod: channel,
-    });
-    const url = channel === "whatsapp" ? whatsappLink(message) : telegramLink(message);
     if (typeof window !== "undefined") {
       // Persist for next-time prefill
       try {
@@ -143,11 +110,11 @@ function OrderPage() {
         "dgs-last-order",
         JSON.stringify({ orderRef, total, subtotal, discount, coupon: applied?.code ?? null, items, customer: data, channel }),
       );
-      window.open(url, "_blank");
     }
     if (applied) markUsed();
     navigate({ to: "/payment", search: { ref: orderRef, amount: total } });
   };
+
 
   const channel = form.watch("channel");
 
@@ -372,25 +339,17 @@ function OrderPage() {
           <div className="mt-6 hidden sm:block">
             <Button
               type="button"
-              variant={channel === "telegram" ? "telegram" : "whatsapp"}
               size="lg"
               className="w-full gap-2"
               onClick={form.handleSubmit(submit)}
             >
-              {channel === "telegram" ? (
-                <>
-                  <TelegramIcon className="h-5 w-5" /> Continue with Telegram
-                </>
-              ) : (
-                <>
-                  <WhatsAppIcon className="h-5 w-5" /> Continue with WhatsApp
-                </>
-              )}
+              Continue to Send Money payment <ArrowRight className="h-5 w-5" />
             </Button>
             <p className="mt-2 text-center text-[11px] text-muted-foreground">
-              No account needed — checkout as guest.
+              Next: pay via bKash / Nagad / Rocket, then send proof on {channel === "telegram" ? "Telegram" : "WhatsApp"}.
             </p>
           </div>
+
 
         </form>
 
@@ -522,17 +481,13 @@ function OrderPage() {
           </div>
           <Button
             type="button"
-            variant={channel === "telegram" ? "telegram" : "whatsapp"}
             size="lg"
             className="h-12 flex-1 gap-1.5 text-sm font-semibold"
             onClick={form.handleSubmit(submit)}
           >
-            {channel === "telegram" ? (
-              <><TelegramIcon className="h-4 w-4" /> Continue</>
-            ) : (
-              <><WhatsAppIcon className="h-4 w-4" /> Continue</>
-            )}
+            Pay now <ArrowRight className="h-4 w-4" />
           </Button>
+
         </div>
       </div>
     </div>
