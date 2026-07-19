@@ -47,7 +47,7 @@ function ProductDetailPage() {
   const wishlist = useCart((s) => s.wishlist);
   const toggleWishlist = useCart((s) => s.toggleWishlist);
 
-  const { data: product, isLoading } = useQuery({
+  const { data: product, isLoading, isError, refetch } = useQuery({
     queryKey: ["product", slug],
     queryFn: () => fetchProductBySlug(slug),
   });
