@@ -18,11 +18,26 @@ export const Route = createFileRoute("/")({
     <RouteError error={error} reset={reset} boundary="home" />
   ),
   loader: ({ context }) => {
-    // Prime the cache during SSR / route match. Prefetch is non-throwing —
-    // the queries themselves handle errors on the client so a slow Supabase
-    // call never breaks the initial paint.
     context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
     context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  },
+  head: () => {
+    const url = "https://dpbd.lovable.app/";
+    const title = "DigitalProduct BD — Buy ChatGPT, Claude, Windows & Coursera in Bangladesh";
+    const description = "Trusted Bangladesh store for ChatGPT Plus, Claude Pro, Windows 11, Coursera Plus and more. Instant digital delivery. Pay via bKash, Nagad, Rocket.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
   },
 });
 
