@@ -1,4 +1,8 @@
 import { CreditCard } from "lucide-react";
+import bkashAsset from "@/assets/bkash.png.asset.json";
+import nagadAsset from "@/assets/nagad.png.asset.json";
+import rocketAsset from "@/assets/rocket.png.asset.json";
+
 
 /**
  * Compact, self-contained payment method badges for footer/checkout.
