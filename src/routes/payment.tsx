@@ -46,17 +46,28 @@ function PaymentPage() {
   const active = paymentMethods.find((m) => m.id === method) ?? paymentMethods[0];
 
   const submit = (data: ProofData, channel: "whatsapp" | "telegram") => {
-    const msg = buildPaymentProofMessage({
-      orderReference: orderRef,
-      paymentMethod: data.paymentMethod,
-      amount: total,
-      transactionId: data.transactionId,
-      senderNumber: data.senderNumber,
-    });
-    const url = channel === "whatsapp" ? whatsappLink(msg) : telegramLink(msg);
-    if (typeof window !== "undefined") window.open(url, "_blank");
-    clear();
-    navigate({ to: "/order-success", search: { ref: orderRef, amount: total, channel } });
+    try {
+      const msg = buildPaymentProofMessage({
+        orderReference: orderRef,
+        paymentMethod: data.paymentMethod,
+        amount: total,
+        transactionId: data.transactionId,
+        senderNumber: data.senderNumber,
+      });
+      const url = channel === "whatsapp" ? whatsappLink(msg) : telegramLink(msg);
+      if (typeof window !== "undefined") {
+        const opened = window.open(url, "_blank");
+        if (!opened) {
+          // Pop-up blocked — fall back to same-tab navigation so the flow still completes
+          window.location.href = url;
+        }
+      }
+      clear();
+      navigate({ to: "/order-success", search: { ref: orderRef, amount: total, channel } });
+    } catch (err) {
+      console.error("[payment-submit]", err);
+      toast.error("Couldn't open the messenger. Please copy the details manually and try again.");
+    }
   };
 
   return (
