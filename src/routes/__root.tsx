@@ -92,30 +92,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#0F172A" },
-      { title: "DigitalStore BD — Digital Products, Licenses & AI Subscriptions" },
+      { title: "DigitalProduct BD — Buy ChatGPT, Claude, Windows & Coursera in BD" },
       {
         name: "description",
         content:
-          "Buy authorized digital products, software licenses, AI subscriptions and courses. Order on WhatsApp or Telegram with secure Send Money payment.",
+          "Bangladesh's trusted store for ChatGPT Plus, Claude Pro, Windows 11 keys, Coursera Plus and more. Instant delivery. Pay with bKash, Nagad, Rocket.",
       },
-      { name: "author", content: "DigitalStore BD" },
-      { property: "og:title", content: "DigitalStore BD — Digital Products, Licenses & AI Subscriptions" },
-      { property: "og:description", content: "Buy authorized digital products, software licenses, AI subscriptions and courses. Order on WhatsApp or Telegram with secure Send Money payment." },
+      { name: "author", content: "DigitalProduct BD" },
+      { property: "og:site_name", content: "DigitalProduct BD" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "DigitalStore BD — Digital Products, Licenses & AI Subscriptions" },
-      { name: "twitter:description", content: "Buy authorized digital products, software licenses, AI subscriptions and courses. Order on WhatsApp or Telegram with secure Send Money payment." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/23da1c81-114c-460e-a02e-0afc389fe3d3/id-preview-8960fdc9--6d88eaea-934a-4299-99f6-b6433dae87a4.lovable.app-1784262993645.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/23da1c81-114c-460e-a02e-0afc389fe3d3/id-preview-8960fdc9--6d88eaea-934a-4299-99f6-b6433dae87a4.lovable.app-1784262993645.png" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      // Preload the hero-weight woff2 so the H1 (LCP) paints without waiting on the CSS request.
       {
         rel: "preload",
         as: "font",
@@ -129,8 +121,43 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png" },
       { rel: "apple-touch-icon", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png" },
-      // Preload the brand logo used in the navbar so it paints instantly on first render.
       { rel: "preload", as: "image", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png", fetchPriority: "high" } as any,
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "DigitalProduct BD",
+          alternateName: "DigitalStore BD",
+          url: "https://dpbd.lovable.app",
+          logo: "https://dpbd.lovable.app/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png",
+          areaServed: "BD",
+          contactPoint: [{
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            telephone: "+8801734222467",
+            availableLanguage: ["en", "bn"],
+            areaServed: "BD",
+          }],
+          sameAs: ["https://facebook.com/", "https://instagram.com/", "https://t.me/Sabbirnde"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "DigitalProduct BD",
+          url: "https://dpbd.lovable.app",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://dpbd.lovable.app/products?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
