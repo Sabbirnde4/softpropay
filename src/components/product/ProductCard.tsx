@@ -39,7 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
           <ProductLogo
             logo={product.logo}
             alt={product.title}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full scale-[1.35] object-cover"
           />
 
 
