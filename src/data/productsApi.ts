@@ -28,8 +28,12 @@ export function mapProduct(row: DbProduct, categoryMap: Record<string, DbCategor
         originalPrice: row.original_price != null ? Number(row.original_price) : undefined,
       }];
 
-  const startingPrice = Number(row.starting_price ?? packages[0]?.price ?? 0);
-  const originalPrice = row.original_price != null ? Number(row.original_price) : undefined;
+  // Single source of truth: derive from the cheapest package when available,
+  // so cards, detail page, and admin always show the same price.
+  const hasPackages = Array.isArray(row.product_packages) && row.product_packages.length > 0;
+  const cheapest = hasPackages ? packages[0] : undefined;
+  const startingPrice = cheapest ? cheapest.price : Number(row.starting_price ?? 0);
+  const originalPrice = cheapest?.originalPrice ?? (row.original_price != null ? Number(row.original_price) : undefined);
 
   return {
     id: row.id,
