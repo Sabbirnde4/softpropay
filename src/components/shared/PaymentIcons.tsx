@@ -17,32 +17,31 @@ export function PaymentIcons({
 }) {
   const pill =
     size === "md"
-      ? "h-8 px-2.5 text-[11px]"
-      : "h-6 px-2 text-[10px]";
+      ? "h-8 px-2 text-[11px]"
+      : "h-6 px-1.5 text-[10px]";
+  const imgH = size === "md" ? "h-6" : "h-5";
 
   return (
     <div className={`flex flex-wrap items-center gap-1.5 ${className}`}>
       <span
-        className={`inline-flex ${pill} items-center rounded-md font-bold tracking-tight text-white shadow-sm`}
-        style={{ backgroundColor: "#E2136E" }}
+        className={`inline-flex ${pill} items-center rounded-md bg-white ring-1 ring-slate-200 shadow-sm`}
         title="bKash"
       >
-        bKash
+        <img src={bkashAsset.url} alt="bKash" className={`${imgH} w-auto object-contain`} loading="lazy" decoding="async" />
       </span>
       <span
-        className={`inline-flex ${pill} items-center rounded-md font-bold tracking-tight text-white shadow-sm`}
-        style={{ backgroundColor: "#EE1C25" }}
+        className={`inline-flex ${pill} items-center rounded-md bg-white ring-1 ring-slate-200 shadow-sm`}
         title="Nagad"
       >
-        Nagad
+        <img src={nagadAsset.url} alt="Nagad" className={`${imgH} w-auto object-contain`} loading="lazy" decoding="async" />
       </span>
       <span
-        className={`inline-flex ${pill} items-center rounded-md font-bold tracking-tight text-white shadow-sm`}
-        style={{ backgroundColor: "#8E24AA" }}
+        className={`inline-flex ${pill} items-center rounded-md bg-white ring-1 ring-slate-200 shadow-sm`}
         title="Rocket"
       >
-        Rocket
+        <img src={rocketAsset.url} alt="Rocket" className={`${imgH} w-auto object-contain`} loading="lazy" decoding="async" />
       </span>
+
       <span
         className={`inline-flex ${pill} items-center rounded-md font-bold italic tracking-tight text-white shadow-sm`}
         style={{ backgroundColor: "#1A1F71" }}
