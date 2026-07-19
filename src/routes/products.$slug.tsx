@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProductBySlug, fetchProducts } from "@/data/productsApi";
@@ -12,7 +12,7 @@ import { useCart } from "@/store/cart";
 import { toast } from "sonner";
 import {
   ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, CheckCircle2, AlertTriangle,
-  Minus, Plus, Flame, Sparkles, HelpCircle,
+  Minus, Plus, Flame, Sparkles, HelpCircle, PackageX,
 } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -20,12 +20,22 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ProductDetailSkeleton } from "@/components/product/ProductDetailSkeleton";
 import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 import { ShareBar } from "@/components/shared/ShareBar";
+import { RouteError } from "@/components/shared/RouteError";
 
 export const Route = createFileRoute("/products/$slug")({
   head: () => ({
     meta: [{ title: "Product — DigitalStore BD" }],
   }),
   component: ProductDetailPage,
+  errorComponent: ({ error, reset }) => (
+    <RouteError
+      error={error}
+      reset={reset}
+      title="Couldn't load this product"
+      description="The product data failed to load. Please try again or browse other products."
+      boundary="product-detail"
+    />
+  ),
 });
 
 
@@ -37,7 +47,7 @@ function ProductDetailPage() {
   const wishlist = useCart((s) => s.wishlist);
   const toggleWishlist = useCart((s) => s.toggleWishlist);
 
-  const { data: product, isLoading } = useQuery({
+  const { data: product, isLoading, isError, refetch } = useQuery({
     queryKey: ["product", slug],
     queryFn: () => fetchProductBySlug(slug),
   });
@@ -80,7 +90,45 @@ function ProductDetailPage() {
   const orderRef = useMemo(() => generateOrderReference(), []);
 
   if (isLoading) return <ProductDetailSkeleton />;
-  if (!product) return <div className="container-page py-20 text-center"><h1 className="text-xl font-semibold">Product not found</h1><Link to="/products" className="mt-4 inline-block text-primary hover:underline">Back to products</Link></div>;
+  if (isError) {
+    return (
+      <div className="container-page py-16 text-center">
+        <div className="mx-auto max-w-md rounded-2xl border border-destructive/40 bg-destructive/5 p-6">
+          <AlertTriangle className="mx-auto h-8 w-8 text-destructive" />
+          <h1 className="mt-3 text-lg font-semibold">Couldn't load this product</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Please check your connection and try again.</p>
+          <div className="mt-4 flex justify-center gap-2">
+            <Button onClick={() => refetch()}>Try again</Button>
+            <Link to="/products"><Button variant="outline">Browse products</Button></Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (!product) {
+    return (
+      <div className="container-page py-16 text-center">
+        <div className="mx-auto max-w-md rounded-2xl border bg-card p-6">
+          <PackageX className="mx-auto h-8 w-8 text-muted-foreground" />
+          <h1 className="mt-3 text-lg font-semibold">Product not found</h1>
+          <p className="mt-1 text-sm text-muted-foreground">This product may have been removed or is no longer available.</p>
+          <Link to="/products" className="mt-4 inline-block"><Button>Browse products</Button></Link>
+        </div>
+      </div>
+    );
+  }
+  if (product.packages.length === 0) {
+    return (
+      <div className="container-page py-16 text-center">
+        <div className="mx-auto max-w-md rounded-2xl border bg-card p-6">
+          <AlertTriangle className="mx-auto h-8 w-8 text-warning" />
+          <h1 className="mt-3 text-lg font-semibold">No packages available</h1>
+          <p className="mt-1 text-sm text-muted-foreground">This product has no purchasable options yet. Please contact us for details.</p>
+          <Link to="/products" className="mt-4 inline-block"><Button variant="outline">Back to products</Button></Link>
+        </div>
+      </div>
+    );
+  }
 
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
   const savings = pkg.originalPrice ? pkg.originalPrice - pkg.price : 0;

@@ -8,11 +8,16 @@ import { siteConfig } from "@/config/siteConfig";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { ReferralCard } from "@/components/shared/ReferralCard";
 
+import { RouteError } from "@/components/shared/RouteError";
+
 export const Route = createFileRoute("/orders/$ref")({
   head: ({ params }) => ({
     meta: [{ title: `Order ${params.ref} — DigitalStore BD` }],
   }),
   component: OrderStatusPage,
+  errorComponent: ({ error, reset }) => (
+    <RouteError error={error} reset={reset} boundary="order-status" />
+  ),
 });
 
 function fmtTime(ts: number) {

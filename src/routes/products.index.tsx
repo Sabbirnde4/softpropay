@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Filter, Search, SlidersHorizontal, PackageX } from "lucide-react";
+import { RouteError } from "@/components/shared/RouteError";
 
 
 const searchSchema = z.object({
@@ -20,6 +21,9 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/products/")({
   component: ProductsPage,
+  errorComponent: ({ error, reset }) => (
+    <RouteError error={error} reset={reset} boundary="products-list" />
+  ),
   validateSearch: (search) => searchSchema.parse(search),
   loader: ({ context }) => {
     context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });

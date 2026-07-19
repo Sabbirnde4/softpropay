@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGridSkeleton } from "@/components/product/ProductCardSkeleton";
+import { RouteError } from "@/components/shared/RouteError";
 
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
@@ -13,8 +14,13 @@ import * as Icons from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
+  errorComponent: ({ error, reset }) => (
+    <RouteError error={error} reset={reset} boundary="home" />
+  ),
   loader: ({ context }) => {
-    // Prime the cache during SSR / route match so the grid paints without a client waterfall.
+    // Prime the cache during SSR / route match. Prefetch is non-throwing —
+    // the queries themselves handle errors on the client so a slow Supabase
+    // call never breaks the initial paint.
     context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
     context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
   },
@@ -23,7 +29,7 @@ export const Route = createFileRoute("/")({
 
 
 function HomePage() {
-  const { data: products = [], isLoading: productsLoading } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
   const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
   const featured = products.filter((p) => p.isFeatured);
   const sellers = products.filter((p) => p.isBestSeller);
@@ -103,6 +109,11 @@ function HomePage() {
         </div>
         {productsLoading ? (
           <ProductGridSkeleton count={8} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
+        ) : productsError ? (
+          <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-6 text-center">
+            <p className="text-sm font-medium text-destructive">Couldn't load products right now.</p>
+            <Button onClick={() => refetchProducts()} variant="outline" size="sm" className="mt-3">Try again</Button>
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {featured.slice(0, 8).map((p) => (

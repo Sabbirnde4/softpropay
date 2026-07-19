@@ -91,28 +91,37 @@ function OrderPage() {
 
   const submit = (data: FormData) => {
     const channel = data.channel;
-    if (typeof window !== "undefined") {
-      // Persist for next-time prefill
-      try {
-        localStorage.setItem(
-          LS_KEY,
-          JSON.stringify({
-            fullName: data.fullName,
-            phone: data.phone,
-            email: data.email || "",
-            channel,
-          }),
-        );
-      } catch {
-        /* ignore */
+    try {
+      if (typeof window !== "undefined") {
+        // Persist for next-time prefill
+        try {
+          localStorage.setItem(
+            LS_KEY,
+            JSON.stringify({
+              fullName: data.fullName,
+              phone: data.phone,
+              email: data.email || "",
+              channel,
+            }),
+          );
+        } catch {
+          /* localStorage may be blocked (private mode / quota) — non-fatal */
+        }
+        try {
+          sessionStorage.setItem(
+            "dgs-last-order",
+            JSON.stringify({ orderRef, total, subtotal, discount, coupon: applied?.code ?? null, items, customer: data, channel }),
+          );
+        } catch {
+          /* sessionStorage may be blocked — non-fatal, payment page falls back */
+        }
       }
-      sessionStorage.setItem(
-        "dgs-last-order",
-        JSON.stringify({ orderRef, total, subtotal, discount, coupon: applied?.code ?? null, items, customer: data, channel }),
-      );
+      if (applied) markUsed();
+      navigate({ to: "/payment", search: { ref: orderRef, amount: total } });
+    } catch (err) {
+      console.error("[checkout-submit]", err);
+      toast.error("Something went wrong. Please try again.");
     }
-    if (applied) markUsed();
-    navigate({ to: "/payment", search: { ref: orderRef, amount: total } });
   };
 
 
