@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Filter, Search, SlidersHorizontal, PackageX } from "lucide-react";
+import { RouteError } from "@/components/shared/RouteError";
 
 
 const searchSchema = z.object({
