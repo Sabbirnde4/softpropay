@@ -29,13 +29,24 @@ export const Route = createFileRoute("/products/")({
     context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
     context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
   },
-  head: () => ({
-    meta: [
-      { title: "All Digital Products — DigitalStore BD" },
-      { name: "description", content: "Browse licenses, AI subscriptions, courses and productivity tools." },
-    ],
-    links: [{ rel: "canonical", href: "/products" }],
-  }),
+  head: () => {
+    const url = "https://dpbd.lovable.app/products";
+    const title = "All Digital Products — ChatGPT, Claude, Windows, Coursera | DigitalProduct BD";
+    const description = "Browse all digital products: ChatGPT Plus, Claude Pro, Windows 11 keys, Coursera Plus, and more. Instant delivery in Bangladesh with bKash/Nagad/Rocket.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
 });
 
 

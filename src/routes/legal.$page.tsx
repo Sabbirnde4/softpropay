@@ -73,9 +73,24 @@ export const Route = createFileRoute("/legal/$page")({
     if (!page) throw notFound();
     return page;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData ? [{ title: `${loaderData.title} — DigitalStore BD` }] : [{ title: "Not found" }, { name: "robots", content: "noindex" }],
-  }),
+  head: ({ params, loaderData }) => {
+    const url = `https://dpbd.lovable.app/legal/${params.page}`;
+    if (!loaderData) {
+      return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
+    }
+    const title = `${loaderData.title} — DigitalProduct BD`;
+    const description = loaderData.body[0]?.p?.slice(0, 200) ?? `${loaderData.title} for DigitalProduct BD.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: LegalPage,
 });
 

@@ -1,23 +1,99 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
 
-const BASE_URL = "";
+const BASE_URL = "https://dpbd.lovable.app";
 
-const paths = [
-  "/", "/products", "/how-to-order", "/payment-guide", "/track-order",
-  "/support", "/faq", "/about", "/contact",
-  "/legal/terms", "/legal/privacy", "/legal/refund", "/legal/replacement",
-  "/legal/delivery", "/legal/payment", "/legal/acceptable-use",
+type Entry = {
+  path: string;
+  lastmod?: string;
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority?: string;
+};
+
+const STATIC_ENTRIES: Entry[] = [
+  { path: "/", changefreq: "daily", priority: "1.0" },
+  { path: "/products", changefreq: "daily", priority: "0.9" },
+  { path: "/about", changefreq: "monthly", priority: "0.5" },
+  { path: "/contact", changefreq: "monthly", priority: "0.5" },
+  { path: "/faq", changefreq: "monthly", priority: "0.6" },
+  { path: "/support", changefreq: "monthly", priority: "0.5" },
+  { path: "/legal/terms", changefreq: "yearly", priority: "0.3" },
+  { path: "/legal/privacy", changefreq: "yearly", priority: "0.3" },
+  { path: "/legal/refund", changefreq: "yearly", priority: "0.3" },
+  { path: "/legal/replacement", changefreq: "yearly", priority: "0.3" },
+  { path: "/legal/delivery", changefreq: "yearly", priority: "0.3" },
+  { path: "/legal/payment", changefreq: "yearly", priority: "0.3" },
+  { path: "/legal/acceptable-use", changefreq: "yearly", priority: "0.3" },
 ];
+
+async function loadDynamicEntries(): Promise<Entry[]> {
+  const out: Entry[] = [];
+  try {
+    const [{ data: products }, { data: categories }] = await Promise.all([
+      supabase
+        .from("products")
+        .select("slug, updated_at")
+        .eq("active", true),
+      supabase.from("categories").select("slug").eq("active", true),
+    ]);
+    for (const p of products ?? []) {
+      if (!p.slug) continue;
+      out.push({
+        path: `/products/${p.slug}`,
+        lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
+        changefreq: "weekly",
+        priority: "0.8",
+      });
+    }
+    for (const c of categories ?? []) {
+      if (!c.slug) continue;
+      out.push({
+        path: `/products?category=${encodeURIComponent(c.slug)}`,
+        changefreq: "weekly",
+        priority: "0.7",
+      });
+    }
+  } catch (err) {
+    // If Supabase is unreachable at build/serve time, still return a valid
+    // sitemap with the static entries — better than a 500.
+    console.error("[sitemap] failed to load dynamic entries", err);
+  }
+  return out;
+}
+
+function xmlEscape(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const urls = paths.map((p) => `  <url><loc>${BASE_URL}${p}</loc><changefreq>weekly</changefreq></url>`).join("\n");
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+        const entries = [...STATIC_ENTRIES, ...(await loadDynamicEntries())];
+        const urls = entries.map((e) =>
+          [
+            "  <url>",
+            `    <loc>${xmlEscape(BASE_URL + e.path)}</loc>`,
+            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
+            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+            e.priority ? `    <priority>${e.priority}</priority>` : null,
+            "  </url>",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        );
+        const xml = [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ...urls,
+          "</urlset>",
+        ].join("\n");
         return new Response(xml, {
-          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
         });
       },
     },

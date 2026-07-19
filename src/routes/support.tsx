@@ -8,7 +8,21 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { faqs } from "@/data/faqs";
 
 export const Route = createFileRoute("/support")({
-  head: () => ({ meta: [{ title: "Support — DigitalStore BD" }] }),
+  head: () => {
+    const url = "https://dpbd.lovable.app/support";
+    const title = "Support — WhatsApp & Telegram Help | DigitalProduct BD";
+    const description = "Get order, payment and delivery help from DigitalProduct BD via WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies daily.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: SupportPage,
 });
 

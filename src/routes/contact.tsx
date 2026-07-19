@@ -6,7 +6,21 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { Clock, Mail, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [{ title: "Contact — DigitalStore BD" }] }),
+  head: () => {
+    const url = "https://dpbd.lovable.app/contact";
+    const title = "Contact DigitalProduct BD — WhatsApp & Telegram Support";
+    const description = "Contact DigitalProduct BD on WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies for orders, payments and delivery help.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: ContactPage,
 });
 
