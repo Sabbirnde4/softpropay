@@ -459,69 +459,8 @@ function ProductDetailPage() {
         )}
       </div>
 
-      {/* Sticky mobile buy bar — sits above the bottom tab bar */}
-      <div
-        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
-        className="fixed inset-x-0 z-40 border-t bg-background/95 px-3 py-2.5 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] backdrop-blur-md sm:hidden"
-      >
-        <div className="container-page flex items-center gap-1.5">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-1">
-              <span className="text-base font-bold leading-none text-primary">{formatCurrency(pkg.price * qty)}</span>
-              {pkg.originalPrice && (
-                <span className="text-[10px] leading-none text-muted-foreground line-through">
-                  {formatCurrency(pkg.originalPrice * qty)}
-                </span>
-              )}
-            </div>
-            <div className="mt-1 truncate text-[9px] font-medium uppercase tracking-wide text-muted-foreground">
-              {pkg.name}
-            </div>
-          </div>
-          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" aria-label="Order on WhatsApp" className="shrink-0">
-            <Button size="sm" variant="whatsapp" className="h-11 gap-1 px-2.5">
-              <WhatsAppIcon className="h-4 w-4" />
-              <span className="text-xs font-semibold">Order</span>
-            </Button>
-          </a>
-          <a href={telegramLink(message)} target="_blank" rel="noreferrer" aria-label="Order on Telegram" className="shrink-0">
-            <Button size="sm" variant="telegram" className="h-11 w-11 p-0">
-              <TelegramIcon className="h-4 w-4" />
-            </Button>
-          </a>
-          <Button
-            size="sm"
-            className="h-11 shrink-0 gap-1 px-2.5 text-xs font-semibold"
-            onClick={handleBuyNow}
-          >
-            <Zap className="h-4 w-4" /> Buy
-          </Button>
-        </div>
-      </div>
-
-
+      <StickyBuyBar pkg={pkg} qty={qty} message={message} onBuyNow={handleBuyNow} />
     </div>
   );
 }
 
-function InfoCell({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
-  return (
-    <div className="rounded-lg border p-3">
-      <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-        <Icon className="h-3.5 w-3.5" /> {label}
-      </div>
-      <div className="mt-1 text-xs font-medium">{value}</div>
-    </div>
-  );
-}
-
-function InfoBox({ title, items, tone = "default" }: { title: string; items: string[]; tone?: "default" | "warning" }) {
-  return (
-    <div className={`rounded-xl border p-4 ${tone === "warning" ? "border-warning/40 bg-warning/5" : "bg-accent/40"}`}>
-      <div className="mb-2 text-sm font-semibold">{title}</div>
-      <ul className="space-y-1 text-sm text-muted-foreground">
-        {items.map((i) => <li key={i} className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{i}</li>)}
-      </ul>
-    </div>
-  );
-}
