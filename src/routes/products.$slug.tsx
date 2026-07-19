@@ -205,8 +205,8 @@ function ProductDetailPage() {
   }
 
   const pkg = product.packages.find((p) => p.id === pkgId) ?? product.packages[0];
-  const savings = pkg.originalPrice ? pkg.originalPrice - pkg.price : 0;
-  const savingsPct = pkg.originalPrice ? Math.round((savings / pkg.originalPrice) * 100) : 0;
+  const { savings, savingsPct } = computePackagePricing(pkg);
+
 
 
   const cartItem = {
