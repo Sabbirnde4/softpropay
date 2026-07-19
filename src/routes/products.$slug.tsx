@@ -6,21 +6,26 @@ import { Button } from "@/components/ui/button";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { ProductLogo } from "@/components/product/ProductLogo";
 import { formatCurrency, generateOrderReference } from "@/lib/formatCurrency";
+import { computePackagePricing, pickBestValuePackageId } from "@/lib/pricing";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { buildOrderMessage, whatsappLink, telegramLink } from "@/lib/generateOrderMessage";
 import { useCart } from "@/store/cart";
 import { toast } from "sonner";
 import {
   ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, CheckCircle2, AlertTriangle,
-  Minus, Plus, Flame, Sparkles, HelpCircle, PackageX,
+  Minus, Plus, Flame, PackageX,
 } from "lucide-react";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductDetailSkeleton } from "@/components/product/ProductDetailSkeleton";
+import { PackageSelector } from "@/components/product/PackageSelector";
+import { ProductFAQ } from "@/components/product/ProductFAQ";
+import { StickyBuyBar } from "@/components/product/StickyBuyBar";
+import { InfoCell, InfoBox } from "@/components/product/ProductInfoBits";
 import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 import { ShareBar } from "@/components/shared/ShareBar";
 import { RouteError } from "@/components/shared/RouteError";
+
 
 export const Route = createFileRoute("/products/$slug")({
   loader: async ({ params, context }) => {
