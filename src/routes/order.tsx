@@ -92,38 +92,6 @@ function OrderPage() {
 
   const submit = (data: FormData) => {
     const channel = data.channel;
-    const referredBy = (typeof window !== "undefined"
-      ? (() => { try { return JSON.parse(localStorage.getItem("dgs-referral") || "{}")?.state?.referredBy || null; } catch { return null; } })()
-      : null);
-    const att = getAttribution();
-    const attSummary = att
-      ? `Source: ${att.source}${att.campaign ? ` (${att.campaign})` : ""}${att.medium ? ` / ${att.medium}` : ""}`
-      : null;
-    const noteWithCoupon = [
-      data.note,
-      applied ? `Coupon: ${applied.code} (−${formatCurrency(discount)})` : null,
-      referredBy ? `Referred by: ${referredBy}` : null,
-      attSummary,
-    ]
-      .filter(Boolean)
-      .join(" | ");
-    const message = buildOrderMessage({
-      items,
-      total,
-      subtotal,
-      discount: discount || undefined,
-      couponCode: applied?.code,
-      orderReference: orderRef,
-      customer: {
-        fullName: data.fullName,
-        phone: data.phone,
-        email: data.email || "",
-        preferredContact: channel,
-        note: noteWithCoupon || undefined,
-      },
-      deliveryMethod: channel,
-    });
-    const url = channel === "whatsapp" ? whatsappLink(message) : telegramLink(message);
     if (typeof window !== "undefined") {
       // Persist for next-time prefill
       try {
@@ -143,11 +111,11 @@ function OrderPage() {
         "dgs-last-order",
         JSON.stringify({ orderRef, total, subtotal, discount, coupon: applied?.code ?? null, items, customer: data, channel }),
       );
-      window.open(url, "_blank");
     }
     if (applied) markUsed();
     navigate({ to: "/payment", search: { ref: orderRef, amount: total } });
   };
+
 
   const channel = form.watch("channel");
 
