@@ -25,9 +25,11 @@ export const Route = createFileRoute("/products/")({
     <RouteError error={error} reset={reset} boundary="products-list" />
   ),
   validateSearch: (search) => searchSchema.parse(search),
-  loader: ({ context }) => {
-    context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
-    context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData({ queryKey: ["products"], queryFn: fetchProducts }),
+      context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
+    ]);
   },
   head: () => {
     const url = "https://dpbd.lovable.app/products";
