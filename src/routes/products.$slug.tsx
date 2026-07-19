@@ -158,17 +158,8 @@ function ProductDetailPage() {
     });
   }, [product]);
 
-  // Best-value package = biggest discount %; fallback to the last (usually longest) package
-  const bestValueId = useMemo(() => {
-    if (!product || product.packages.length < 2) return null;
-    let bestId = product.packages[product.packages.length - 1].id;
-    let bestPct = -1;
-    for (const p of product.packages) {
-      const pct = p.originalPrice ? (p.originalPrice - p.price) / p.originalPrice : 0;
-      if (pct > bestPct) { bestPct = pct; bestId = p.id; }
-    }
-    return bestId;
-  }, [product]);
+  const bestValueId = useMemo(() => (product ? pickBestValuePackageId(product.packages) : null), [product]);
+
 
   const orderRef = useMemo(() => generateOrderReference(), []);
 
