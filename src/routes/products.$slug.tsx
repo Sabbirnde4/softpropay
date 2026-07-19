@@ -23,9 +23,87 @@ import { ShareBar } from "@/components/shared/ShareBar";
 import { RouteError } from "@/components/shared/RouteError";
 
 export const Route = createFileRoute("/products/$slug")({
-  head: () => ({
-    meta: [{ title: "Product — DigitalStore BD" }],
-  }),
+  loader: async ({ params, context }) => {
+    try {
+      const product = await context.queryClient.ensureQueryData({
+        queryKey: ["product", params.slug],
+        queryFn: () => fetchProductBySlug(params.slug),
+      });
+      return { product };
+    } catch {
+      return { product: null };
+    }
+  },
+  head: ({ params, loaderData }) => {
+    const p = loaderData?.product;
+    const url = `https://dpbd.lovable.app/products/${params.slug}`;
+    if (!p) {
+      return {
+        meta: [
+          { title: "Product — DigitalProduct BD" },
+          { property: "og:url", content: url },
+        ],
+        links: [{ rel: "canonical", href: url }],
+      };
+    }
+    const title = `${p.title} — Buy in Bangladesh | DigitalProduct BD`;
+    const desc = (p.shortDescription || p.description || `Buy ${p.title} in Bangladesh with instant delivery. Pay via bKash, Nagad, Rocket. Support on WhatsApp and Telegram.`).slice(0, 300);
+    const image = typeof p.logo === "string" && p.logo.startsWith("http") ? p.logo : undefined;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+        ...(image ? [{ property: "og:image", content: image } as const, { name: "twitter:image", content: image } as const] : []),
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: desc },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.title,
+            description: desc,
+            brand: p.brand || undefined,
+            category: p.category || undefined,
+            image: image || undefined,
+            aggregateRating: p.reviewCount > 0 ? {
+              "@type": "AggregateRating",
+              ratingValue: p.rating,
+              reviewCount: p.reviewCount,
+            } : undefined,
+            offers: {
+              "@type": "Offer",
+              price: p.startingPrice,
+              priceCurrency: p.currency || "BDT",
+              availability: p.availability === "in_stock"
+                ? "https://schema.org/InStock"
+                : "https://schema.org/OutOfStock",
+              url,
+            },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://dpbd.lovable.app/" },
+              { "@type": "ListItem", position: 2, name: "Products", item: "https://dpbd.lovable.app/products" },
+              { "@type": "ListItem", position: 3, name: p.title, item: url },
+            ],
+          }),
+        },
+      ],
+    };
+  },
   component: ProductDetailPage,
   errorComponent: ({ error, reset }) => (
     <RouteError
