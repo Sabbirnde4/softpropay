@@ -74,7 +74,7 @@ export function Navbar() {
               <SheetHeader className="border-b p-4">
                 <SheetTitle className="flex items-center gap-2 text-left">
                   <img src={logoAsset.url} alt={siteConfig.businessName} className="h-9 w-auto" />
-                  <span className="sr-only">{siteConfig.businessName}</span>
+                  <span className="text-base font-bold tracking-tight">{siteConfig.businessName}</span>
                 </SheetTitle>
               </SheetHeader>
 
