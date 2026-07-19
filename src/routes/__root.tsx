@@ -190,7 +190,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
-        {!isAdmin && <AnnouncementBar />}
+        {/* AnnouncementBar hidden per request */}
         {!isAdmin && <InAppBrowserBanner />}
         {!isAdmin && <WelcomeBanner />}
         {!isAdmin && <Navbar />}
