@@ -15,26 +15,28 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
   // avoids rebuilding them on every parent re-render of the grid.
   const message = useMemo(
     () =>
-      buildOrderMessage({
-        items: [
-          {
-            id: product.id,
-            productId: product.id,
-            productSlug: product.slug,
-            title: product.title,
-            brand: product.brand,
-            logo: product.logo,
-            packageId: firstPkg.id,
-            packageName: firstPkg.name,
-            duration: firstPkg.duration,
-            quantity: 1,
-            price: firstPkg.price,
-          },
-        ],
-        total: firstPkg.price,
-        orderReference: "DGS-XXXXX",
-      }),
-    [product.id, product.slug, product.title, product.brand, product.logo, firstPkg.id, firstPkg.name, firstPkg.duration, firstPkg.price],
+      firstPkg
+        ? buildOrderMessage({
+            items: [
+              {
+                id: product.id,
+                productId: product.id,
+                productSlug: product.slug,
+                title: product.title,
+                brand: product.brand,
+                logo: product.logo,
+                packageId: firstPkg.id,
+                packageName: firstPkg.name,
+                duration: firstPkg.duration,
+                quantity: 1,
+                price: firstPkg.price,
+              },
+            ],
+            total: firstPkg.price,
+            orderReference: "DGS-XXXXX",
+          })
+        : `Hi, I'd like to order ${product.title}.`,
+    [product.id, product.slug, product.title, product.brand, product.logo, firstPkg?.id, firstPkg?.name, firstPkg?.duration, firstPkg?.price],
   );
 
 
