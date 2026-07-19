@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
 
 
 function HomePage() {
-  const { data: products = [], isLoading: productsLoading } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
   const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
   const featured = products.filter((p) => p.isFeatured);
   const sellers = products.filter((p) => p.isBestSeller);
