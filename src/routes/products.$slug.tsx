@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProductBySlug, fetchProducts } from "@/data/productsApi";
@@ -12,7 +12,7 @@ import { useCart } from "@/store/cart";
 import { toast } from "sonner";
 import {
   ShieldCheck, Zap, Globe, Monitor, Clock, ShoppingCart, Heart, CheckCircle2, AlertTriangle,
-  Minus, Plus, Flame, Sparkles, HelpCircle,
+  Minus, Plus, Flame, Sparkles, HelpCircle, PackageX,
 } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -20,12 +20,22 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ProductDetailSkeleton } from "@/components/product/ProductDetailSkeleton";
 import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 import { ShareBar } from "@/components/shared/ShareBar";
+import { RouteError } from "@/components/shared/RouteError";
 
 export const Route = createFileRoute("/products/$slug")({
   head: () => ({
     meta: [{ title: "Product — DigitalStore BD" }],
   }),
   component: ProductDetailPage,
+  errorComponent: ({ error, reset }) => (
+    <RouteError
+      error={error}
+      reset={reset}
+      title="Couldn't load this product"
+      description="The product data failed to load. Please try again or browse other products."
+      boundary="product-detail"
+    />
+  ),
 });
 
 
