@@ -62,7 +62,13 @@ export function WelcomeBanner() {
             </button>
           )}
           <button
-            onClick={dismissBanner}
+            onClick={() => {
+              if (isApplied) {
+                remove();
+                toast.message("WELCOME10 removed");
+              }
+              dismissBanner();
+            }}
             aria-label="Dismiss"
             className="inline-flex h-11 w-11 items-center justify-center rounded-md text-white/90 hover:bg-white/10"
           >
