@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGridSkeleton } from "@/components/product/ProductCardSkeleton";
+import { RouteError } from "@/components/shared/RouteError";
 
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
@@ -13,8 +14,13 @@ import * as Icons from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
+  errorComponent: ({ error, reset }) => (
+    <RouteError error={error} reset={reset} boundary="home" />
+  ),
   loader: ({ context }) => {
-    // Prime the cache during SSR / route match so the grid paints without a client waterfall.
+    // Prime the cache during SSR / route match. Prefetch is non-throwing —
+    // the queries themselves handle errors on the client so a slow Supabase
+    // call never breaks the initial paint.
     context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
     context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
   },
