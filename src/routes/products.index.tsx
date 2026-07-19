@@ -20,6 +20,9 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/products/")({
   component: ProductsPage,
+  errorComponent: ({ error, reset }) => (
+    <RouteError error={error} reset={reset} boundary="products-list" />
+  ),
   validateSearch: (search) => searchSchema.parse(search),
   loader: ({ context }) => {
     context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
