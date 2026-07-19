@@ -109,6 +109,11 @@ function HomePage() {
         </div>
         {productsLoading ? (
           <ProductGridSkeleton count={8} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
+        ) : productsError ? (
+          <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-6 text-center">
+            <p className="text-sm font-medium text-destructive">Couldn't load products right now.</p>
+            <Button onClick={() => refetchProducts()} variant="outline" size="sm" className="mt-3">Try again</Button>
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {featured.slice(0, 8).map((p) => (
