@@ -6,7 +6,33 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Search } from "lucide-react";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({ meta: [{ title: "FAQ — DigitalStore BD" }] }),
+  head: () => {
+    const url = "https://dpbd.lovable.app/faq";
+    const title = "FAQ — Ordering, Payment & Delivery | DigitalProduct BD";
+    const description = "Answers about ordering, bKash/Nagad/Rocket payment, digital delivery times, refunds and warranty from DigitalProduct BD.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.slice(0, 20).map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }),
+      }],
+    };
+  },
   component: FAQPage,
 });
 
