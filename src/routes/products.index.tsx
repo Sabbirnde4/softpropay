@@ -21,6 +21,10 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/products/")({
   component: ProductsPage,
   validateSearch: (search) => searchSchema.parse(search),
+  loader: ({ context }) => {
+    context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
+    context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  },
   head: () => ({
     meta: [
       { title: "All Digital Products — DigitalStore BD" },
@@ -29,6 +33,7 @@ export const Route = createFileRoute("/products/")({
     links: [{ rel: "canonical", href: "/products" }],
   }),
 });
+
 
 function ProductsPage() {
   const search = Route.useSearch();

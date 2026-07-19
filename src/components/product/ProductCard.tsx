@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { memo, useMemo } from "react";
 import { ShieldCheck, Zap } from "lucide-react";
 import type { Product } from "@/types";
 import { Button } from "@/components/ui/button";
@@ -7,30 +8,35 @@ import { RatingStars } from "@/components/shared/RatingStars";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { ProductLogo } from "@/components/product/ProductLogo";
 import { whatsappLink, telegramLink, buildOrderMessage } from "@/lib/generateOrderMessage";
-import { generateOrderReference } from "@/lib/formatCurrency";
 
-export function ProductCard({ product }: { product: Product }) {
-  const orderRef = `DGS-XXXXX`;
+export const ProductCard = memo(function ProductCard({ product }: { product: Product }) {
   const firstPkg = product.packages[0];
-  const message = buildOrderMessage({
-    items: [
-      {
-        id: product.id,
-        productId: product.id,
-        productSlug: product.slug,
-        title: product.title,
-        brand: product.brand,
-        logo: product.logo,
-        packageId: firstPkg.id,
-        packageName: firstPkg.name,
-        duration: firstPkg.duration,
-        quantity: 1,
-        price: firstPkg.price,
-      },
-    ],
-    total: firstPkg.price,
-    orderReference: orderRef,
-  });
+  // Message strings only change when the product identity/price changes — memo
+  // avoids rebuilding them on every parent re-render of the grid.
+  const message = useMemo(
+    () =>
+      buildOrderMessage({
+        items: [
+          {
+            id: product.id,
+            productId: product.id,
+            productSlug: product.slug,
+            title: product.title,
+            brand: product.brand,
+            logo: product.logo,
+            packageId: firstPkg.id,
+            packageName: firstPkg.name,
+            duration: firstPkg.duration,
+            quantity: 1,
+            price: firstPkg.price,
+          },
+        ],
+        total: firstPkg.price,
+        orderReference: "DGS-XXXXX",
+      }),
+    [product.id, product.slug, product.title, product.brand, product.logo, firstPkg.id, firstPkg.name, firstPkg.duration, firstPkg.price],
+  );
+
 
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
@@ -108,6 +114,5 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
     </div>
   );
-}
+});
 
-export { generateOrderReference };
