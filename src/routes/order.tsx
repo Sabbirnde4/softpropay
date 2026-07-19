@@ -339,25 +339,17 @@ function OrderPage() {
           <div className="mt-6 hidden sm:block">
             <Button
               type="button"
-              variant={channel === "telegram" ? "telegram" : "whatsapp"}
               size="lg"
               className="w-full gap-2"
               onClick={form.handleSubmit(submit)}
             >
-              {channel === "telegram" ? (
-                <>
-                  <TelegramIcon className="h-5 w-5" /> Continue with Telegram
-                </>
-              ) : (
-                <>
-                  <WhatsAppIcon className="h-5 w-5" /> Continue with WhatsApp
-                </>
-              )}
+              Continue to Send Money payment <ArrowRight className="h-5 w-5" />
             </Button>
             <p className="mt-2 text-center text-[11px] text-muted-foreground">
-              No account needed — checkout as guest.
+              Next: pay via bKash / Nagad / Rocket, then send proof on {channel === "telegram" ? "Telegram" : "WhatsApp"}.
             </p>
           </div>
+
 
         </form>
 
