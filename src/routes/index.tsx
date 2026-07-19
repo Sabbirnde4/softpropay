@@ -13,7 +13,13 @@ import * as Icons from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
+  loader: ({ context }) => {
+    // Prime the cache during SSR / route match so the grid paints without a client waterfall.
+    context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
+    context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  },
 });
+
 
 
 function HomePage() {
