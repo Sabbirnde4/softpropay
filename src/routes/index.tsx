@@ -17,9 +17,14 @@ export const Route = createFileRoute("/")({
   errorComponent: ({ error, reset }) => (
     <RouteError error={error} reset={reset} boundary="home" />
   ),
-  loader: ({ context }) => {
-    context.queryClient.prefetchQuery({ queryKey: ["products"], queryFn: fetchProducts });
-    context.queryClient.prefetchQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  loader: async ({ context }) => {
+    // Await both so the SSR HTML and the client's first render see the same data
+    // (fire-and-forget prefetch causes hydration mismatches — the server renders
+    // empty lists while the client hydrates with cached data).
+    await Promise.all([
+      context.queryClient.ensureQueryData({ queryKey: ["products"], queryFn: fetchProducts }),
+      context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
+    ]);
   },
   head: () => {
     const url = "https://dpbd.lovable.app/";
