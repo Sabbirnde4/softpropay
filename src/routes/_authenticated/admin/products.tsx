@@ -84,6 +84,23 @@ function ProductsAdmin() {
     },
   });
 
+  const syncCheapestPackage = async (productId: string, price: number, originalPrice: number | null) => {
+    const { data: pkgs, error } = await supabase
+      .from("product_packages")
+      .select("id, price")
+      .eq("product_id", productId)
+      .order("price", { ascending: true })
+      .limit(1);
+    if (error) throw error;
+    const cheapest = pkgs?.[0];
+    if (!cheapest) return; // no packages — frontend will fall back to starting_price
+    const { error: upErr } = await supabase
+      .from("product_packages")
+      .update({ price, original_price: originalPrice })
+      .eq("id", cheapest.id);
+    if (upErr) throw upErr;
+  };
+
   const save = useMutation({
     mutationFn: async (f: ProductForm) => {
       if (f.id) {
@@ -94,23 +111,28 @@ function ProductsAdmin() {
           is_featured: f.is_featured, active: f.active,
         }).eq("id", f.id);
         if (error) throw error;
+        await syncCheapestPackage(f.id, f.starting_price, f.original_price);
       } else {
-        const { error } = await supabase.from("products").insert({
+        const { data: inserted, error } = await supabase.from("products").insert({
           slug: f.slug, title: f.title, brand: f.brand,
           short_description: f.short_description, starting_price: f.starting_price,
           original_price: f.original_price, logo_url: f.logo_url,
           is_featured: f.is_featured, active: f.active,
-        });
+        }).select("id").single();
         if (error) throw error;
+        if (inserted?.id) await syncCheapestPackage(inserted.id, f.starting_price, f.original_price);
       }
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin-products"] });
+      qc.invalidateQueries({ queryKey: ["products"] });
+      qc.invalidateQueries({ queryKey: ["product"] });
       setOpen(false); setForm(empty);
       toast.success("Product saved");
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
 
   const del = useMutation({
     mutationFn: async (id: string) => {
