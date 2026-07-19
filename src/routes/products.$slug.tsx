@@ -330,62 +330,13 @@ function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="mt-6">
-              <div className="mb-3 flex items-center justify-between">
-                <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Choose your package</div>
-                {product.packages.length > 1 && (
-                  <div className="text-[10px] font-medium text-muted-foreground">{product.packages.length} options</div>
-                )}
-              </div>
-              <div className="space-y-2.5">
-                {product.packages.map((p) => {
-                  const isBest = p.id === bestValueId;
-                  const isSelected = pkgId === p.id;
-                  const pct = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setPkgId(p.id)}
-                      aria-pressed={isSelected}
-                      className={`relative flex w-full items-center gap-3 rounded-xl border-2 p-3.5 text-left transition ${
-                        isSelected
-                          ? "border-primary bg-primary/5 shadow-sm"
-                          : "border-border bg-card hover:border-primary/40"
-                      }`}
-                    >
-                      <span
-                        className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 transition ${
-                          isSelected ? "border-primary bg-primary" : "border-muted-foreground/40"
-                        }`}
-                      >
-                        {isSelected && <span className="h-2 w-2 rounded-full bg-primary-foreground" />}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-sm font-semibold">{p.name}</span>
-                          {isBest && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary-foreground">
-                              <Sparkles className="h-2.5 w-2.5" /> Best value
-                            </span>
-                          )}
-                        </div>
-                        <div className="mt-0.5 text-xs text-muted-foreground">{p.duration}</div>
-                      </div>
-                      <div className="shrink-0 text-right">
-                        <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
-                        {p.originalPrice && (
-                          <div className="text-[10px] leading-tight">
-                            <span className="text-muted-foreground line-through">{formatCurrency(p.originalPrice)}</span>
-                            {pct > 0 && <span className="ml-1 font-bold text-success">-{pct}%</span>}
-                          </div>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <PackageSelector
+              packages={product.packages}
+              selectedId={pkgId}
+              bestValueId={bestValueId}
+              onSelect={setPkgId}
+            />
+
 
 
             <div className="mt-5 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
