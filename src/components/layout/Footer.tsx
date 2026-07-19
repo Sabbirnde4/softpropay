@@ -60,20 +60,11 @@ export function Footer() {
       </div>
 
       <div className="border-t">
-        <div className="container-page flex flex-col items-start justify-between gap-3 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center">
+        <div className="container-page py-5 text-xs text-muted-foreground">
           <div>© {new Date().getFullYear()} {siteConfig.businessName}. All rights reserved.</div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span>{siteConfig.businessHours}</span>
-            <span className="hidden sm:inline">·</span>
-            <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
-              <WhatsAppIcon className="h-3.5 w-3.5 text-whatsapp" /> {siteConfig.whatsappDisplayNumber}
-            </a>
-            <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
-              <TelegramIcon className="h-3.5 w-3.5 text-telegram" /> {siteConfig.telegramDisplayName}
-            </a>
-          </div>
         </div>
       </div>
+
     </footer>
   );
 }
