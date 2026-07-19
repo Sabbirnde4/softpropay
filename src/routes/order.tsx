@@ -481,17 +481,13 @@ function OrderPage() {
           </div>
           <Button
             type="button"
-            variant={channel === "telegram" ? "telegram" : "whatsapp"}
             size="lg"
             className="h-12 flex-1 gap-1.5 text-sm font-semibold"
             onClick={form.handleSubmit(submit)}
           >
-            {channel === "telegram" ? (
-              <><TelegramIcon className="h-4 w-4" /> Continue</>
-            ) : (
-              <><WhatsAppIcon className="h-4 w-4" /> Continue</>
-            )}
+            Pay now <ArrowRight className="h-4 w-4" />
           </Button>
+
         </div>
       </div>
     </div>
