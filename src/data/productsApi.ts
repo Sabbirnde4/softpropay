@@ -84,45 +84,97 @@ export function mapCategory(c: DbCategory): ProductCategory {
   };
 }
 
+/**
+ * Retry a transient-failing async operation with exponential backoff + jitter.
+ * Only retries on network/5xx-style errors; PostgREST 4xx errors (validation,
+ * permission, not-found) are re-thrown immediately since retrying won't help.
+ */
+const MAX_ATTEMPTS = 3;
+const BASE_DELAY_MS = 300;
+
+function isTransientError(err: any): boolean {
+  if (!err) return false;
+  // Supabase/PostgREST errors expose a `code` (Postgres SQLSTATE) and/or `status` (HTTP).
+  const status: number | undefined = err.status ?? err.statusCode;
+  const code: string | undefined = err.code;
+  const message: string = (err.message ?? "").toLowerCase();
+
+  // Network-level failures (fetch aborted, DNS, offline, etc.)
+  if (message.includes("failed to fetch") || message.includes("network") || message.includes("timeout") || message.includes("fetch")) {
+    return true;
+  }
+  // Retry on server errors and rate limits, not on client errors.
+  if (typeof status === "number") {
+    if (status >= 500 || status === 408 || status === 429) return true;
+    if (status >= 400 && status < 500) return false;
+  }
+  // Postgres connection-class SQLSTATEs (08xxx = connection exception, 57P = admin shutdown, 53 = insufficient resources)
+  if (code && (code.startsWith("08") || code.startsWith("57") || code.startsWith("53"))) return true;
+  return false;
+}
+
+async function withRetry<T>(label: string, fn: () => Promise<T>): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (attempt === MAX_ATTEMPTS || !isTransientError(err)) break;
+      const delay = BASE_DELAY_MS * 2 ** (attempt - 1) + Math.random() * 150;
+      // eslint-disable-next-line no-console
+      console.warn(`[productsApi] ${label} attempt ${attempt} failed, retrying in ${Math.round(delay)}ms`, err);
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+  throw lastErr;
+}
+
 export async function fetchCategories(): Promise<ProductCategory[]> {
-  const { data, error } = await supabase
-    .from("categories")
-    .select("*")
-    .eq("active", true)
-    .order("sort_order", { ascending: true });
-  if (error) throw error;
-  return (data ?? []).map(mapCategory);
+  return withRetry("fetchCategories", async () => {
+    const { data, error } = await supabase
+      .from("categories")
+      .select("*")
+      .eq("active", true)
+      .order("sort_order", { ascending: true });
+    if (error) throw error;
+    return (data ?? []).map(mapCategory);
+  });
 }
 
 export async function fetchProducts(): Promise<Product[]> {
-  const [{ data: rows, error }, { data: cats, error: catErr }] = await Promise.all([
-    supabase
-      .from("products")
-      .select("*, product_packages(*)")
-      .eq("active", true)
-      .order("created_at", { ascending: false }),
-    supabase.from("categories").select("*"),
-  ]);
-  if (error) throw error;
-  if (catErr) throw catErr;
-  const map: Record<string, any> = {};
-  (cats ?? []).forEach((c: any) => { map[c.id] = c; });
-  return (rows ?? []).map((r: any) => mapProduct(r, map));
+  return withRetry("fetchProducts", async () => {
+    const [{ data: rows, error }, { data: cats, error: catErr }] = await Promise.all([
+      supabase
+        .from("products")
+        .select("*, product_packages(*)")
+        .eq("active", true)
+        .order("created_at", { ascending: false }),
+      supabase.from("categories").select("*"),
+    ]);
+    if (error) throw error;
+    if (catErr) throw catErr;
+    const map: Record<string, any> = {};
+    (cats ?? []).forEach((c: any) => { map[c.id] = c; });
+    return (rows ?? []).map((r: any) => mapProduct(r, map));
+  });
 }
 
 export async function fetchProductBySlug(slug: string): Promise<Product | null> {
-  const { data, error } = await supabase
-    .from("products")
-    .select("*, product_packages(*)")
-    .eq("slug", slug)
-    .eq("active", true)
-    .maybeSingle();
-  if (error) throw error;
-  if (!data) return null;
-  const catMap: Record<string, any> = {};
-  if (data.category_id) {
-    const { data: cat } = await supabase.from("categories").select("*").eq("id", data.category_id).maybeSingle();
-    if (cat) catMap[cat.id] = cat;
-  }
-  return mapProduct(data, catMap);
+  return withRetry(`fetchProductBySlug(${slug})`, async () => {
+    const { data, error } = await supabase
+      .from("products")
+      .select("*, product_packages(*)")
+      .eq("slug", slug)
+      .eq("active", true)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) return null;
+    const catMap: Record<string, any> = {};
+    if (data.category_id) {
+      const { data: cat } = await supabase.from("categories").select("*").eq("id", data.category_id).maybeSingle();
+      if (cat) catMap[cat.id] = cat;
+    }
+    return mapProduct(data, catMap);
+  });
 }
