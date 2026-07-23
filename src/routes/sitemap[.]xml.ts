@@ -74,7 +74,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = entries.map((e) =>
           [
             "  <url>",
-            `    <loc>${xmlEscape(BASE_URL + e.path)}</loc>`,
+            `    <loc>${xmlEscape(BASE_URL + encodeURI(e.path))}</loc>`,
             e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
