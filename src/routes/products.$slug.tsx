@@ -51,18 +51,40 @@ export const Route = createFileRoute("/products/$slug")({
         links: [{ rel: "canonical", href: url }],
       };
     }
-    const title = `${p.title} — Buy in Bangladesh | DigitalProduct BD`;
-    const desc = (p.shortDescription || p.description || `Buy ${p.title} in Bangladesh with instant delivery. Pay via bKash, Nagad, Rocket. Support on WhatsApp and Telegram.`).slice(0, 300);
+    const title = `${p.title} - DigitalProduct BD`;
+    const price = p.startingPrice;
+    const desc = (
+      p.shortDescription ||
+      p.description ||
+      `Buy ${p.title} subscription at the best price in Bangladesh. Instant delivery, pay via bKash, Nagad or Rocket. Support on WhatsApp & Telegram.`
+    ).slice(0, 300);
     const image = typeof p.logo === "string" && p.logo.startsWith("http") ? p.logo : undefined;
+    // priceValidUntil: 1 year out (required for Product rich-results)
+    const validUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
     return {
       meta: [
         { title },
         { name: "description", content: desc },
+        { name: "keywords", content: `${p.title}, ${p.brand || ""}, ${p.category || ""}, buy in Bangladesh, bKash, Nagad, Rocket, digital product` },
+        // Open Graph
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
-        ...(image ? [{ property: "og:image", content: image } as const, { name: "twitter:image", content: image } as const] : []),
+        { property: "og:site_name", content: "DigitalProduct BD" },
+        { property: "og:locale", content: "en_BD" },
+        { property: "product:price:amount", content: String(price) },
+        { property: "product:price:currency", content: p.currency || "BDT" },
+        ...(image
+          ? [
+              { property: "og:image", content: image } as const,
+              { property: "og:image:alt", content: `${p.title} logo` } as const,
+              { name: "twitter:image", content: image } as const,
+            ]
+          : []),
+        // Twitter
+        { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc },
       ],
@@ -75,22 +97,32 @@ export const Route = createFileRoute("/products/$slug")({
             "@type": "Product",
             name: p.title,
             description: desc,
-            brand: p.brand || undefined,
+            sku: p.id,
+            brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
             category: p.category || undefined,
-            image: image || undefined,
-            aggregateRating: p.reviewCount > 0 ? {
-              "@type": "AggregateRating",
-              ratingValue: p.rating,
-              reviewCount: p.reviewCount,
-            } : undefined,
+            image: image ? [image] : undefined,
+            aggregateRating:
+              p.reviewCount > 0
+                ? {
+                    "@type": "AggregateRating",
+                    ratingValue: p.rating,
+                    reviewCount: p.reviewCount,
+                  }
+                : undefined,
             offers: {
               "@type": "Offer",
-              price: p.startingPrice,
+              price,
               priceCurrency: p.currency || "BDT",
-              availability: p.availability === "in_stock"
-                ? "https://schema.org/InStock"
-                : "https://schema.org/OutOfStock",
+              priceValidUntil: validUntil,
+              availability:
+                p.availability === "in_stock"
+                  ? "https://schema.org/InStock"
+                  : p.availability === "limited"
+                    ? "https://schema.org/LimitedAvailability"
+                    : "https://schema.org/OutOfStock",
+              itemCondition: "https://schema.org/NewCondition",
               url,
+              seller: { "@type": "Organization", name: "DigitalProduct BD" },
             },
           }),
         },
