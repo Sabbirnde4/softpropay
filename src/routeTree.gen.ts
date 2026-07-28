@@ -17,6 +17,7 @@ import { Route as PaymentGuideRouteImport } from './routes/payment-guide'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
 import { Route as OrderRouteImport } from './routes/order'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as HowToOrderRouteImport } from './routes/how-to-order'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -77,6 +78,11 @@ const OrderSuccessRoute = OrderSuccessRouteImport.update({
 const OrderRoute = OrderRouteImport.update({
   id: '/order',
   path: '/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowToOrderRoute = HowToOrderRouteImport.update({
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/how-to-order': typeof HowToOrderRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/order': typeof OrderRoute
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
@@ -229,6 +236,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/how-to-order': typeof HowToOrderRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/order': typeof OrderRoute
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/how-to-order': typeof HowToOrderRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/order': typeof OrderRoute
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
@@ -292,6 +301,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/how-to-order'
+    | '/llms.txt'
     | '/order'
     | '/order-success'
     | '/payment'
@@ -322,6 +332,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/how-to-order'
+    | '/llms.txt'
     | '/order'
     | '/order-success'
     | '/payment'
@@ -352,6 +363,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/how-to-order'
+    | '/llms.txt'
     | '/order'
     | '/order-success'
     | '/payment'
@@ -384,6 +396,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   HowToOrderRoute: typeof HowToOrderRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   OrderRoute: typeof OrderRoute
   OrderSuccessRoute: typeof OrderSuccessRoute
   PaymentRoute: typeof PaymentRoute
@@ -454,6 +467,13 @@ declare module '@tanstack/react-router' {
       path: '/order'
       fullPath: '/order'
       preLoaderRoute: typeof OrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-to-order': {
@@ -655,6 +675,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   HowToOrderRoute: HowToOrderRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   OrderRoute: OrderRoute,
   OrderSuccessRoute: OrderSuccessRoute,
   PaymentRoute: PaymentRoute,
@@ -671,13 +692,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -1,3 +1,26 @@
+# AI / LLM crawlers are welcome to read the site overview at /llms.txt
+# Sitemap: https://dpbd.lovable.app/sitemap.xml
+
+User-agent: ChatGPT-User
+Disallow:
+Allow: /
+
+User-agent: Claude-Web
+Disallow:
+Allow: /
+
+User-agent: PerplexityBot
+Disallow:
+Allow: /
+
+User-agent: Google-Extended
+Disallow:
+Allow: /
+
+User-agent: BingPreview
+Disallow:
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /admin
