@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/public/ai-search-index.json")({
           const categoryMap = Object.fromEntries((categories ?? []).map((c) => [c.id, c]));
 
           const index = (products ?? []).map((p) => {
-            const category = categoryMap[p.category_id];
+            const category = p.category_id ? categoryMap[p.category_id] : undefined;
             const discount = p.original_price && p.original_price > p.starting_price
               ? Math.round(((Number(p.original_price) - Number(p.starting_price)) / Number(p.original_price)) * 100)
               : undefined;
