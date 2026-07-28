@@ -26,15 +26,23 @@ export const Route = createFileRoute("/products/")({
   ),
   validateSearch: (search) => searchSchema.parse(search),
   loader: async ({ context }) => {
-    await Promise.all([
+    const [products, categories] = await Promise.all([
       context.queryClient.ensureQueryData({ queryKey: ["products"], queryFn: fetchProducts }),
       context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
     ]);
+    return { products, categories };
   },
-  head: () => {
+  head: ({ loaderData }) => {
     const url = "https://dpbd.lovable.app/products";
     const title = "All Digital Products — ChatGPT, Claude, Windows, Coursera | DigitalProduct BD";
     const description = "Browse all digital products: ChatGPT Plus, Claude Pro, Windows 11 keys, Coursera Plus, and more. Instant delivery in Bangladesh with bKash/Nagad/Rocket.";
+    const products = loaderData?.products ?? [];
+    const itemList = products.slice(0, 50).map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.title,
+      url: `https://dpbd.lovable.app/products/${p.slug}`,
+    }));
     return {
       meta: [
         { title },
@@ -47,6 +55,19 @@ export const Route = createFileRoute("/products/")({
         { name: "twitter:description", content: description },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: itemList.length
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                name: "DigitalProduct BD Catalog",
+                itemListElement: itemList,
+              }),
+            },
+          ]
+        : undefined,
     };
   },
 });

@@ -98,6 +98,7 @@ export const Route = createFileRoute("/products/$slug")({
             name: p.title,
             description: desc,
             sku: p.id,
+            mpn: p.slug,
             brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
             category: p.category || undefined,
             image: image ? [image] : undefined,
@@ -122,7 +123,24 @@ export const Route = createFileRoute("/products/$slug")({
                     : "https://schema.org/OutOfStock",
               itemCondition: "https://schema.org/NewCondition",
               url,
+              areaServed: { "@type": "Country", name: "Bangladesh" },
               seller: { "@type": "Organization", name: "DigitalProduct BD" },
+              availableChannel: {
+                "@type": "ServiceChannel",
+                serviceType: "Digital delivery via WhatsApp, Telegram or email",
+                serviceSmsNumber: "+8801734222467",
+              },
+              ...(p.refundPolicy
+                ? {
+                    hasMerchantReturnPolicy: {
+                      "@type": "MerchantReturnPolicy",
+                      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                      merchantReturnDays: 7,
+                      returnMethod: "https://schema.org/ReturnByMail",
+                      returnFees: "https://schema.org/FreeReturn",
+                    },
+                  }
+                : {}),
             },
           }),
         },

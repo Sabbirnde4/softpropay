@@ -17,6 +17,7 @@ import { Route as PaymentGuideRouteImport } from './routes/payment-guide'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
 import { Route as OrderRouteImport } from './routes/order'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as HowToOrderRouteImport } from './routes/how-to-order'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -31,6 +32,7 @@ import { Route as OrdersRefRouteImport } from './routes/orders.$ref'
 import { Route as LegalPageRouteImport } from './routes/legal.$page'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as ApiPublicAiSearchIndexDotjsonRouteImport } from './routes/api/public/ai-search-index[.]json'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
 import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin/products'
 import { Route as AuthenticatedAdminPaymentMethodsRouteImport } from './routes/_authenticated/admin/payment-methods'
@@ -77,6 +79,11 @@ const OrderSuccessRoute = OrderSuccessRouteImport.update({
 const OrderRoute = OrderRouteImport.update({
   id: '/order',
   path: '/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowToOrderRoute = HowToOrderRouteImport.update({
@@ -148,6 +155,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const ApiPublicAiSearchIndexDotjsonRoute =
+  ApiPublicAiSearchIndexDotjsonRouteImport.update({
+    id: '/api/public/ai-search-index.json',
+    path: '/api/public/ai-search-index.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminSettingsRoute =
   AuthenticatedAdminSettingsRouteImport.update({
     id: '/settings',
@@ -199,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/how-to-order': typeof HowToOrderRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/order': typeof OrderRoute
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
@@ -219,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/admin/payment-methods': typeof AuthenticatedAdminPaymentMethodsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/api/public/ai-search-index.json': typeof ApiPublicAiSearchIndexDotjsonRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -229,6 +244,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/how-to-order': typeof HowToOrderRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/order': typeof OrderRoute
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
@@ -248,6 +264,7 @@ export interface FileRoutesByTo {
   '/admin/payment-methods': typeof AuthenticatedAdminPaymentMethodsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/api/public/ai-search-index.json': typeof ApiPublicAiSearchIndexDotjsonRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -260,6 +277,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/how-to-order': typeof HowToOrderRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/order': typeof OrderRoute
   '/order-success': typeof OrderSuccessRoute
   '/payment': typeof PaymentRoute
@@ -280,6 +298,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/payment-methods': typeof AuthenticatedAdminPaymentMethodsRoute
   '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/api/public/ai-search-index.json': typeof ApiPublicAiSearchIndexDotjsonRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -292,6 +311,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/how-to-order'
+    | '/llms.txt'
     | '/order'
     | '/order-success'
     | '/payment'
@@ -312,6 +332,7 @@ export interface FileRouteTypes {
     | '/admin/payment-methods'
     | '/admin/products'
     | '/admin/settings'
+    | '/api/public/ai-search-index.json'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -322,6 +343,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/how-to-order'
+    | '/llms.txt'
     | '/order'
     | '/order-success'
     | '/payment'
@@ -341,6 +363,7 @@ export interface FileRouteTypes {
     | '/admin/payment-methods'
     | '/admin/products'
     | '/admin/settings'
+    | '/api/public/ai-search-index.json'
     | '/admin'
   id:
     | '__root__'
@@ -352,6 +375,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/how-to-order'
+    | '/llms.txt'
     | '/order'
     | '/order-success'
     | '/payment'
@@ -372,6 +396,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/payment-methods'
     | '/_authenticated/admin/products'
     | '/_authenticated/admin/settings'
+    | '/api/public/ai-search-index.json'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -384,6 +409,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   HowToOrderRoute: typeof HowToOrderRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   OrderRoute: typeof OrderRoute
   OrderSuccessRoute: typeof OrderSuccessRoute
   PaymentRoute: typeof PaymentRoute
@@ -396,6 +422,7 @@ export interface RootRouteChildren {
   OrdersRefRoute: typeof OrdersRefRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  ApiPublicAiSearchIndexDotjsonRoute: typeof ApiPublicAiSearchIndexDotjsonRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -454,6 +481,13 @@ declare module '@tanstack/react-router' {
       path: '/order'
       fullPath: '/order'
       preLoaderRoute: typeof OrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-to-order': {
@@ -553,6 +587,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/api/public/ai-search-index.json': {
+      id: '/api/public/ai-search-index.json'
+      path: '/api/public/ai-search-index.json'
+      fullPath: '/api/public/ai-search-index.json'
+      preLoaderRoute: typeof ApiPublicAiSearchIndexDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/settings': {
       id: '/_authenticated/admin/settings'
@@ -655,6 +696,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   HowToOrderRoute: HowToOrderRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   OrderRoute: OrderRoute,
   OrderSuccessRoute: OrderSuccessRoute,
   PaymentRoute: PaymentRoute,
@@ -667,6 +709,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrdersRefRoute: OrdersRefRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  ApiPublicAiSearchIndexDotjsonRoute: ApiPublicAiSearchIndexDotjsonRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
