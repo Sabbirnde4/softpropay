@@ -18,6 +18,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/contact", changefreq: "monthly", priority: "0.5" },
   { path: "/faq", changefreq: "monthly", priority: "0.6" },
   { path: "/support", changefreq: "monthly", priority: "0.5" },
+  { path: "/llms.txt", changefreq: "weekly", priority: "0.4" },
   { path: "/legal/terms", changefreq: "yearly", priority: "0.3" },
   { path: "/legal/privacy", changefreq: "yearly", priority: "0.3" },
   { path: "/legal/refund", changefreq: "yearly", priority: "0.3" },
