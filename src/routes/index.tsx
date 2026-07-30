@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => {
     const url = "https://softpropay.lovable.app/";
-    const title = "SoftProPay — Buy ChatGPT, Claude, Windows & Coursera in Bangladesh";
+    const title = "SoftProPay — Buy ChatGPT, Claude & Windows in BD";
     const description = "Trusted Bangladesh store for ChatGPT Plus, Claude Pro, Windows 11, Coursera Plus and more. Instant digital delivery. Pay via bKash, Nagad, Rocket.";
     return {
       meta: [

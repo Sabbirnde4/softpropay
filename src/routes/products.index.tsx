@@ -34,7 +34,7 @@ export const Route = createFileRoute("/products/")({
   },
   head: ({ loaderData }) => {
     const url = "https://softpropay.lovable.app/products";
-    const title = "All Digital Products — ChatGPT, Claude, Windows, Coursera | SoftProPay";
+    const title = "All Digital Products & Subscriptions | SoftProPay";
     const description = "Browse all digital products: ChatGPT Plus, Claude Pro, Windows 11 keys, Coursera Plus, and more. Instant delivery in Bangladesh with bKash/Nagad/Rocket.";
     const products = loaderData?.products ?? [];
     const itemList = products.slice(0, 50).map((p, i) => ({

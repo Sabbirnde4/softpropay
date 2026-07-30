@@ -46,7 +46,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
         <div className="relative aspect-[16/9] overflow-hidden bg-card">
           <ProductLogo
             logo={product.logo}
-            alt={product.title}
+            alt={`${product.title} subscription logo`}
             className="absolute inset-0 h-full w-full object-cover"
           />
 
