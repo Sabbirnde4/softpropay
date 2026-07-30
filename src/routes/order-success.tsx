@@ -18,7 +18,7 @@ const search = z.object({
 
 export const Route = createFileRoute("/order-success")({
   validateSearch: (s) => search.parse(s),
-  head: () => ({ meta: [{ title: "Order submitted — SoftProPay" }] }),
+  head: () => ({ meta: [{ title: "Order submitted — SoftProPay" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: SuccessPage,
 });
 

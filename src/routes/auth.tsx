@@ -13,6 +13,7 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Admin Sign In — SoftProPay" },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "robots", content: "noindex" },
     ],
   }),
