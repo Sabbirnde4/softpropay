@@ -14,7 +14,6 @@ export const Route = createFileRoute("/reset-password")({
     meta: [
       { title: "Reset Password — SoftProPay" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "robots", content: "noindex" },
     ],
   }),
   component: ResetPasswordPage,

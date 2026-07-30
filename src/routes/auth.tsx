@@ -14,7 +14,6 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "Admin Sign In — SoftProPay" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "robots", content: "noindex" },
     ],
   }),
   component: AuthPage,
