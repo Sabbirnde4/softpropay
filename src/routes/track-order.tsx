@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { CheckCircle2, Circle } from "lucide-react";
 
 export const Route = createFileRoute("/track-order")({
-  head: () => ({ meta: [{ title: "Track Order — DigitalStore BD" }] }),
+  head: () => ({ meta: [{ title: "Track Order — SoftProPay" }] }),
   component: TrackOrderPage,
 });
 

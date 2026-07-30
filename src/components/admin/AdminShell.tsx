@@ -50,7 +50,7 @@ function AppSidebar() {
             <Store className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
-            <div className="font-bold text-sm truncate">DigitalStore BD</div>
+            <div className="font-bold text-sm truncate">SoftProPay</div>
             <div className="text-xs text-muted-foreground">Admin</div>
           </div>
         </Link>

@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <Link to="/" className="inline-flex items-center gap-2" aria-label={siteConfig.businessName}>
             <img src={logoAsset.url} alt={siteConfig.businessName} className="h-12 w-auto" loading="lazy" decoding="async" />
-            <span className="text-lg font-bold tracking-tight">DigitalProduct BD</span>
+            <span className="text-lg font-bold tracking-tight">SoftProPay</span>
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{siteConfig.description}</p>
         </div>

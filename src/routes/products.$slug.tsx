@@ -45,13 +45,13 @@ export const Route = createFileRoute("/products/$slug")({
     if (!p) {
       return {
         meta: [
-          { title: "Product — DigitalProduct BD" },
+          { title: "Product — SoftProPay" },
           { property: "og:url", content: url },
         ],
         links: [{ rel: "canonical", href: url }],
       };
     }
-    const title = `${p.title} - DigitalProduct BD`;
+    const title = `${p.title} - SoftProPay`;
     const price = p.startingPrice;
     const desc = (
       p.shortDescription ||
@@ -72,7 +72,7 @@ export const Route = createFileRoute("/products/$slug")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
-        { property: "og:site_name", content: "DigitalProduct BD" },
+        { property: "og:site_name", content: "SoftProPay" },
         { property: "og:locale", content: "en_BD" },
         { property: "product:price:amount", content: String(price) },
         { property: "product:price:currency", content: p.currency || "BDT" },
@@ -124,7 +124,7 @@ export const Route = createFileRoute("/products/$slug")({
               itemCondition: "https://schema.org/NewCondition",
               url,
               areaServed: { "@type": "Country", name: "Bangladesh" },
-              seller: { "@type": "Organization", name: "DigitalProduct BD" },
+              seller: { "@type": "Organization", name: "SoftProPay" },
               availableChannel: {
                 "@type": "ServiceChannel",
                 serviceType: "Digital delivery via WhatsApp, Telegram or email",
@@ -424,8 +424,8 @@ function ProductDetailPage() {
 
             <div className="mt-5 border-t pt-4">
               <ShareBar
-                url={typeof window !== "undefined" ? window.location.href : `https://digitalstorebd.lovable.app/products/${product.slug}`}
-                title={`${product.title} — DigitalStore BD`}
+                url={typeof window !== "undefined" ? window.location.href : `https://dpbd.lovable.app/products/${product.slug}`}
+                title={`${product.title} — SoftProPay`}
                 text={`${product.title} at ${formatCurrency(pkg?.price ?? 0)} — delivered on WhatsApp in minutes.`}
               />
             </div>

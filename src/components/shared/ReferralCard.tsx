@@ -19,7 +19,7 @@ export function ReferralCard() {
 
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const shareUrl = `${origin}/?ref=${code}`;
-  const shareMsg = `I just bought from DigitalStore BD 🎁 Use my code ${code} and we both get ${formatCurrency(REFERRAL_REWARD)} off your first order. Shop here: ${shareUrl}`;
+  const shareMsg = `I just bought from SoftProPay 🎁 Use my code ${code} and we both get ${formatCurrency(REFERRAL_REWARD)} off your first order. Shop here: ${shareUrl}`;
   const waUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
   const copy = async () => {
@@ -36,7 +36,7 @@ export function ReferralCard() {
   const nativeShare = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: "DigitalStore BD", text: shareMsg, url: shareUrl });
+        await navigator.share({ title: "SoftProPay", text: shareMsg, url: shareUrl });
       } catch {
         /* dismissed */
       }

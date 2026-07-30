@@ -12,7 +12,7 @@ import { RouteError } from "@/components/shared/RouteError";
 
 export const Route = createFileRoute("/orders/$ref")({
   head: ({ params }) => ({
-    meta: [{ title: `Order ${params.ref} — DigitalStore BD` }],
+    meta: [{ title: `Order ${params.ref} — SoftProPay` }],
   }),
   component: OrderStatusPage,
   errorComponent: ({ error, reset }) => (

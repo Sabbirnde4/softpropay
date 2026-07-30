@@ -4,7 +4,7 @@ const pages: Record<string, { title: string; body: { h?: string; p: string }[] }
   terms: {
     title: "Terms & Conditions",
     body: [
-      { p: "By using DigitalStore BD you agree to these terms. Please read them before placing an order." },
+      { p: "By using SoftProPay you agree to these terms. Please read them before placing an order." },
       { h: "Products and services", p: "We offer authorized licenses, official subscription assistance, and legitimate digital services. We do not offer cracked software, stolen accounts, or unauthorized keys." },
       { h: "Orders", p: "Orders are placed through WhatsApp or Telegram. Placing an order does not guarantee availability until confirmed by our team." },
       { h: "Payment", p: "Payments are made manually through Send Money. See our Payment Policy for details." },
@@ -78,8 +78,8 @@ export const Route = createFileRoute("/legal/$page")({
     if (!loaderData) {
       return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     }
-    const title = `${loaderData.title} — DigitalProduct BD`;
-    const description = loaderData.body[0]?.p?.slice(0, 200) ?? `${loaderData.title} for DigitalProduct BD.`;
+    const title = `${loaderData.title} — SoftProPay`;
+    const description = loaderData.body[0]?.p?.slice(0, 200) ?? `${loaderData.title} for SoftProPay.`;
     return {
       meta: [
         { title },

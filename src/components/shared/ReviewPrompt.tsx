@@ -27,7 +27,7 @@ export function ReviewPrompt() {
 
   if (!candidate || dismissed) return null;
 
-  const msg = `Hi! I ordered from DigitalStore BD (Order ${candidate.ref}). I'd like to leave a review 🌟`;
+  const msg = `Hi! I ordered from SoftProPay (Order ${candidate.ref}). I'd like to leave a review 🌟`;
   const waUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 
   const submit = () => {

@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => {
     const url = "https://dpbd.lovable.app/";
-    const title = "DigitalProduct BD — Buy ChatGPT, Claude, Windows & Coursera in Bangladesh";
+    const title = "SoftProPay — Buy ChatGPT, Claude, Windows & Coursera in Bangladesh";
     const description = "Trusted Bangladesh store for ChatGPT Plus, Claude Pro, Windows 11, Coursera Plus and more. Instant digital delivery. Pay via bKash, Nagad, Rocket.";
     return {
       meta: [
