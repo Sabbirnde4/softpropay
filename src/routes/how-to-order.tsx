@@ -12,7 +12,7 @@ const steps = [
 ];
 
 export const Route = createFileRoute("/how-to-order")({
-  head: () => ({ meta: [{ title: "How to Order — DigitalStore BD" }] }),
+  head: () => ({ meta: [{ title: "How to Order — SoftProPay" }] }),
   component: HowToOrderPage,
 });
 

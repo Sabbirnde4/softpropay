@@ -31,7 +31,7 @@ type FormData = z.infer<typeof schema>;
 export const Route = createFileRoute("/order")({
   head: () => ({
     meta: [
-      { title: "Checkout — DigitalStore BD" },
+      { title: "Checkout — SoftProPay" },
       { name: "description", content: "Fast, guest-friendly checkout. Just your name and WhatsApp number." },
     ],
   }),

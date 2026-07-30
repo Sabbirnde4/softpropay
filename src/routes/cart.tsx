@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { trackBeginCheckout } from "@/lib/analytics";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "Cart — DigitalStore BD" }, { name: "description", content: "Review your cart before ordering on WhatsApp or Telegram." }] }),
+  head: () => ({ meta: [{ title: "Cart — SoftProPay" }, { name: "description", content: "Review your cart before ordering on WhatsApp or Telegram." }] }),
   component: CartPage,
 });
 

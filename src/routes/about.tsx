@@ -4,8 +4,8 @@ import { ShieldCheck, MessageCircle, Wallet, PackageCheck } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => {
     const url = "https://dpbd.lovable.app/about";
-    const title = "About DigitalProduct BD — Trusted Digital Store in Bangladesh";
-    const description = "Learn how DigitalProduct BD delivers authorized software, AI subscriptions and courses to customers across Bangladesh with instant support.";
+    const title = "About SoftProPay — Trusted Digital Store in Bangladesh";
+    const description = "Learn how SoftProPay delivers authorized software, AI subscriptions and courses to customers across Bangladesh with instant support.";
     return {
       meta: [
         { title },
@@ -31,9 +31,9 @@ function AboutPage() {
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">About DigitalStore BD</h1>
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">About SoftProPay</h1>
         <p className="mt-3 text-muted-foreground">
-          DigitalStore BD is a digital product storefront focused on authorized subscriptions, licenses and setup
+          SoftProPay is a digital product storefront focused on authorized subscriptions, licenses and setup
           services. Our mission is to make premium digital products accessible to customers in Bangladesh and
           internationally, without compromising on authenticity or support.
         </p>

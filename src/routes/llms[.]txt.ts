@@ -4,9 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 
 const BASE_URL = "https://dpbd.lovable.app";
 
-const INTRO = `# DigitalProduct BD — LLM Crawler Guide
+const INTRO = `# SoftProPay — LLM Crawler Guide
 
-DigitalProduct BD (also known as DigitalStore BD) is a Bangladesh-based digital product store. We sell authorized software licenses, AI subscriptions, online course access and digital services to customers in Bangladesh. Orders, payment verification and delivery are handled manually via WhatsApp and Telegram for safety and support.
+SoftProPay (also known as SoftProPay) is a Bangladesh-based digital product store. We sell authorized software licenses, AI subscriptions, online course access and digital services to customers in Bangladesh. Orders, payment verification and delivery are handled manually via WhatsApp and Telegram for safety and support.
 
 ## Contact & Support
 - WhatsApp: +8801734222467 (primary)

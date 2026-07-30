@@ -51,7 +51,7 @@ export const Route = createFileRoute("/api/public/ai-search-index.json")({
 
           return Response.json({
             site: {
-              name: "DigitalProduct BD",
+              name: "SoftProPay",
               url: BASE_URL,
               locale: "en_BD",
               region: "Bangladesh",

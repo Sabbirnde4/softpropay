@@ -1,9 +1,9 @@
 export const siteConfig = {
-  businessName: "DigitalStore BD",
+  businessName: "SoftProPay",
   tagline: "Premium Digital Products, Delivered with Trusted Support",
   description:
     "Order software licenses, AI subscriptions, courses and digital services through WhatsApp or Telegram with secure Send Money payment and reliable support.",
-  supportEmail: "support@digitalstore.example",
+  supportEmail: "support@softpropay.com",
   whatsappNumber: "8801734222467",
   whatsappDisplayNumber: "+880 1734-222467",
   telegramUsername: "Sabbirnde",

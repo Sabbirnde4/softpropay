@@ -92,14 +92,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#0F172A" },
-      { title: "DigitalProduct BD — Buy ChatGPT, Claude, Windows & Coursera in BD" },
+      { title: "SoftProPay — Buy ChatGPT, Claude, Windows & Coursera in BD" },
       {
         name: "description",
         content:
           "Bangladesh's trusted store for ChatGPT Plus, Claude Pro, Windows 11 keys, Coursera Plus and more. Instant delivery. Pay with bKash, Nagad, Rocket.",
       },
-      { name: "author", content: "DigitalProduct BD" },
-      { property: "og:site_name", content: "DigitalProduct BD" },
+      { name: "author", content: "SoftProPay" },
+      { property: "og:site_name", content: "SoftProPay" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -129,8 +129,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "DigitalProduct BD",
-          alternateName: "DigitalStore BD",
+          name: "SoftProPay",
+          alternateName: "SoftProPay",
           url: "https://dpbd.lovable.app",
           logo: "https://dpbd.lovable.app/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png",
           areaServed: "BD",
@@ -149,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "DigitalProduct BD",
+          name: "SoftProPay",
           url: "https://dpbd.lovable.app",
           potentialAction: {
             "@type": "SearchAction",
@@ -163,13 +163,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          name: "DigitalProduct BD",
-          alternateName: "DigitalStore BD",
+          name: "SoftProPay",
+          alternateName: "SoftProPay",
           url: "https://dpbd.lovable.app",
           logo: "https://dpbd.lovable.app/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png",
           image: "https://dpbd.lovable.app/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png",
           telephone: "+8801734222467",
-          email: "support@digitalstore.example",
+          email: "support@softpropay.com",
           areaServed: { "@type": "Country", name: "Bangladesh" },
           address: {
             "@type": "PostalAddress",

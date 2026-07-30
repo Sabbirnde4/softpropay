@@ -4,7 +4,7 @@ import { CopyButton } from "@/components/shared/CopyButton";
 import { AlertTriangle, ShieldAlert } from "lucide-react";
 
 export const Route = createFileRoute("/payment-guide")({
-  head: () => ({ meta: [{ title: "Payment Guide — DigitalStore BD" }] }),
+  head: () => ({ meta: [{ title: "Payment Guide — SoftProPay" }] }),
   component: PaymentGuide,
 });
 

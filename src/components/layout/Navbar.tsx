@@ -32,7 +32,7 @@ export function Navbar() {
             fetchPriority="high"
             decoding="async"
           />
-          <span className="truncate text-base font-bold tracking-tight sm:text-lg">DigitalProduct BD</span>
+          <span className="truncate text-base font-bold tracking-tight sm:text-lg">SoftProPay</span>
         </Link>
 
         <nav className="ml-6 hidden items-center gap-1 md:flex">

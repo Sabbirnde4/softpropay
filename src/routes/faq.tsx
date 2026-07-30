@@ -8,8 +8,8 @@ import { Search } from "lucide-react";
 export const Route = createFileRoute("/faq")({
   head: () => {
     const url = "https://dpbd.lovable.app/faq";
-    const title = "FAQ — Ordering, Payment & Delivery | DigitalProduct BD";
-    const description = "Answers about ordering, bKash/Nagad/Rocket payment, digital delivery times, refunds and warranty from DigitalProduct BD.";
+    const title = "FAQ — Ordering, Payment & Delivery | SoftProPay";
+    const description = "Answers about ordering, bKash/Nagad/Rocket payment, digital delivery times, refunds and warranty from SoftProPay.";
     return {
       meta: [
         { title },

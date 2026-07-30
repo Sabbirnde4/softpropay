@@ -10,8 +10,8 @@ import { faqs } from "@/data/faqs";
 export const Route = createFileRoute("/support")({
   head: () => {
     const url = "https://dpbd.lovable.app/support";
-    const title = "Support — WhatsApp & Telegram Help | DigitalProduct BD";
-    const description = "Get order, payment and delivery help from DigitalProduct BD via WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies daily.";
+    const title = "Support — WhatsApp & Telegram Help | SoftProPay";
+    const description = "Get order, payment and delivery help from SoftProPay via WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies daily.";
     return {
       meta: [
         { title },
