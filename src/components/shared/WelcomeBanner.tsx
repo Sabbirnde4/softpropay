@@ -20,10 +20,7 @@ export function WelcomeBanner() {
     if (seen) return;
     localStorage.setItem(SEEN_KEY, "1");
     apply(WELCOME_COUPON);
-    toast.success("Welcome gift unlocked 🎁", {
-      description: "WELCOME10 auto-applied — 10% off your first order (up to ৳300).",
-      duration: 5000,
-    });
+    toast.success("Welcome gift unlocked 🎁", { duration: 5000 });
   }, [mounted, used, applied, apply]);
 
   if (!mounted) return null;
@@ -31,23 +28,17 @@ export function WelcomeBanner() {
   if (bannerDismissed && !applied) return null;
 
   const isApplied = applied?.code === WELCOME_COUPON.code;
+  if (isApplied) return null;
 
   return (
     <div className="relative bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 text-white">
       <div className="container-page flex items-center justify-between gap-3 py-2 text-xs sm:text-sm">
         <div className="flex min-w-0 items-center gap-2">
           <Gift className="h-4 w-4 shrink-0" />
-          {isApplied ? (
-            <p className="truncate font-medium">
-              <span className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[11px]">WELCOME10</span>{" "}
-              auto-applied — 10% off your first order (up to ৳300).
-            </p>
-          ) : (
-            <p className="truncate font-medium">
-              New here? Get <span className="font-bold">10% off</span> your first order with code{" "}
-              <span className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[11px]">WELCOME10</span>
-            </p>
-          )}
+          <p className="truncate font-medium">
+            New here? Get <span className="font-bold">10% off</span> your first order with code{" "}
+            <span className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[11px]">WELCOME10</span>
+          </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {!isApplied && (
