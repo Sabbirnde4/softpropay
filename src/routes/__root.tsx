@@ -119,9 +119,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png" },
-      { rel: "apple-touch-icon", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png" },
-      { rel: "preload", as: "image", href: "/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png", fetchPriority: "high" } as any,
+      { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png" },
+      { rel: "apple-touch-icon", href: "/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png" },
+      { rel: "preload", as: "image", href: "/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png", fetchPriority: "high" } as any,
     ],
     scripts: [
       {
@@ -131,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Organization",
           name: "SoftProPay",
           url: "https://dpbd.lovable.app",
-          logo: "https://dpbd.lovable.app/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png",
+          logo: "https://dpbd.lovable.app/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png",
           areaServed: "BD",
           contactPoint: [{
             "@type": "ContactPoint",
@@ -164,8 +164,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "LocalBusiness",
           name: "SoftProPay",
           url: "https://dpbd.lovable.app",
-          logo: "https://dpbd.lovable.app/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png",
-          image: "https://dpbd.lovable.app/__l5e/assets-v1/f81526a3-eafb-4cbf-a900-0467188efebd/digitalstore-bd-logo.png",
+          logo: "https://dpbd.lovable.app/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png",
+          image: "https://dpbd.lovable.app/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png",
           telephone: "+8801734222467",
           email: "support@softpropay.com",
           areaServed: { "@type": "Country", name: "Bangladesh" },
