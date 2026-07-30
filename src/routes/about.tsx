@@ -3,7 +3,7 @@ import { ShieldCheck, MessageCircle, Wallet, PackageCheck } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () => {
-    const url = "https://dpbd.lovable.app/about";
+    const url = "https://softpropay.lovable.app/about";
     const title = "About SoftProPay — Trusted Digital Store in Bangladesh";
     const description = "Learn how SoftProPay delivers authorized software, AI subscriptions and courses to customers across Bangladesh with instant support.";
     return {

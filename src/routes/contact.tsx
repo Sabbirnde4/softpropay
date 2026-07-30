@@ -7,7 +7,7 @@ import { Clock, Mail, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
   head: () => {
-    const url = "https://dpbd.lovable.app/contact";
+    const url = "https://softpropay.lovable.app/contact";
     const title = "Contact SoftProPay — WhatsApp & Telegram Support";
     const description = "Contact SoftProPay on WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies for orders, payments and delivery help.";
     return {

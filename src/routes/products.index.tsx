@@ -33,7 +33,7 @@ export const Route = createFileRoute("/products/")({
     return { products, categories };
   },
   head: ({ loaderData }) => {
-    const url = "https://dpbd.lovable.app/products";
+    const url = "https://softpropay.lovable.app/products";
     const title = "All Digital Products — ChatGPT, Claude, Windows, Coursera | SoftProPay";
     const description = "Browse all digital products: ChatGPT Plus, Claude Pro, Windows 11 keys, Coursera Plus, and more. Instant delivery in Bangladesh with bKash/Nagad/Rocket.";
     const products = loaderData?.products ?? [];
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/products/")({
       "@type": "ListItem",
       position: i + 1,
       name: p.title,
-      url: `https://dpbd.lovable.app/products/${p.slug}`,
+      url: `https://softpropay.lovable.app/products/${p.slug}`,
     }));
     return {
       meta: [

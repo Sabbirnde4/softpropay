@@ -74,7 +74,7 @@ export const Route = createFileRoute("/legal/$page")({
     return page;
   },
   head: ({ params, loaderData }) => {
-    const url = `https://dpbd.lovable.app/legal/${params.page}`;
+    const url = `https://softpropay.lovable.app/legal/${params.page}`;
     if (!loaderData) {
       return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     }

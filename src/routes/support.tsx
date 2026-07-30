@@ -9,7 +9,7 @@ import { faqs } from "@/data/faqs";
 
 export const Route = createFileRoute("/support")({
   head: () => {
-    const url = "https://dpbd.lovable.app/support";
+    const url = "https://softpropay.lovable.app/support";
     const title = "Support — WhatsApp & Telegram Help | SoftProPay";
     const description = "Get order, payment and delivery help from SoftProPay via WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies daily.";
     return {
