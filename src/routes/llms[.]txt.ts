@@ -6,7 +6,7 @@ const BASE_URL = "https://dpbd.lovable.app";
 
 const INTRO = `# SoftProPay — LLM Crawler Guide
 
-SoftProPay (also known as SoftProPay) is a Bangladesh-based digital product store. We sell authorized software licenses, AI subscriptions, online course access and digital services to customers in Bangladesh. Orders, payment verification and delivery are handled manually via WhatsApp and Telegram for safety and support.
+SoftProPay is a Bangladesh-based digital product store. We sell authorized software licenses, AI subscriptions, online course access and digital services to customers in Bangladesh. Orders, payment verification and delivery are handled manually via WhatsApp and Telegram for safety and support.
 
 ## Contact & Support
 - WhatsApp: +8801734222467 (primary)
