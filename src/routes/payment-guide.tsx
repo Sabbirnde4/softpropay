@@ -4,7 +4,26 @@ import { CopyButton } from "@/components/shared/CopyButton";
 import { AlertTriangle, ShieldAlert } from "lucide-react";
 
 export const Route = createFileRoute("/payment-guide")({
-  head: () => ({ meta: [{ title: "Payment Guide — SoftProPay" }] }),
+  head: () => {
+    const url = "https://softpropay.lovable.app/payment-guide";
+    const title = "bKash, Nagad & Rocket Payment Guide | SoftProPay";
+    const description =
+      "Step-by-step Send Money payment guide for SoftProPay orders. Pay safely with bKash, Nagad or Rocket, then share your Transaction ID for fast verification and delivery.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: PaymentGuide,
 });
 

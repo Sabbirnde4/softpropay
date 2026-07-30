@@ -27,7 +27,7 @@ type ProofData = z.infer<typeof proofSchema>;
 
 export const Route = createFileRoute("/payment")({
   validateSearch: (s) => search.parse(s),
-  head: () => ({ meta: [{ title: "Send Money Payment — SoftProPay" }, { name: "description", content: "Complete manual Send Money payment and submit your transaction details." }] }),
+  head: () => ({ meta: [{ title: "Send Money Payment — SoftProPay" }, { name: "description", content: "Complete manual Send Money payment and submit your transaction details." }, { name: "robots", content: "noindex, nofollow" }] }),
   component: PaymentPage,
 });
 

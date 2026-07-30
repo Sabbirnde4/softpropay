@@ -33,6 +33,12 @@ export const Route = createFileRoute("/order")({
     meta: [
       { title: "Checkout — SoftProPay" },
       { name: "description", content: "Fast, guest-friendly checkout. Just your name and WhatsApp number." },
+      { property: "og:title", content: "Checkout — SoftProPay" },
+      {
+        property: "og:description",
+        content: "Fast, guest-friendly checkout. Just your name and WhatsApp number.",
+      },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: OrderPage,

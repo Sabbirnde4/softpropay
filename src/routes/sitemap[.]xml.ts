@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 
-const BASE_URL = "https://dpbd.lovable.app";
+const BASE_URL = "https://softpropay.lovable.app";
 
 type Entry = {
   path: string;
@@ -17,6 +17,9 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/about", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", changefreq: "monthly", priority: "0.5" },
   { path: "/faq", changefreq: "monthly", priority: "0.6" },
+  { path: "/how-to-order", changefreq: "monthly", priority: "0.6" },
+  { path: "/payment-guide", changefreq: "monthly", priority: "0.6" },
+  { path: "/track-order", changefreq: "monthly", priority: "0.4" },
   { path: "/support", changefreq: "monthly", priority: "0.5" },
   { path: "/llms.txt", changefreq: "weekly", priority: "0.4" },
   { path: "/legal/terms", changefreq: "yearly", priority: "0.3" },

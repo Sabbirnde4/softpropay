@@ -41,7 +41,7 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ params, loaderData }) => {
     const p = loaderData?.product;
-    const url = `https://dpbd.lovable.app/products/${params.slug}`;
+    const url = `https://softpropay.lovable.app/products/${params.slug}`;
     if (!p) {
       return {
         meta: [
@@ -150,8 +150,8 @@ export const Route = createFileRoute("/products/$slug")({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://dpbd.lovable.app/" },
-              { "@type": "ListItem", position: 2, name: "Products", item: "https://dpbd.lovable.app/products" },
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://softpropay.lovable.app/" },
+              { "@type": "ListItem", position: 2, name: "Products", item: "https://softpropay.lovable.app/products" },
               { "@type": "ListItem", position: 3, name: p.title, item: url },
             ],
           }),
@@ -326,7 +326,7 @@ function ProductDetailPage() {
               <Heart className={`h-4 w-4 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
             </button>
             <div className="aspect-video overflow-hidden text-7xl sm:text-9xl [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
-              <ProductLogo logo={product.logo} alt={product.title} priority />
+              <ProductLogo logo={product.logo} alt={`${product.title} product logo`} priority />
             </div>
 
           </div>
@@ -424,7 +424,7 @@ function ProductDetailPage() {
 
             <div className="mt-5 border-t pt-4">
               <ShareBar
-                url={typeof window !== "undefined" ? window.location.href : `https://dpbd.lovable.app/products/${product.slug}`}
+                url={typeof window !== "undefined" ? window.location.href : `https://softpropay.lovable.app/products/${product.slug}`}
                 title={`${product.title} — SoftProPay`}
                 text={`${product.title} at ${formatCurrency(pkg?.price ?? 0)} — delivered on WhatsApp in minutes.`}
               />

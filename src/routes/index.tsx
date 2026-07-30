@@ -27,8 +27,8 @@ export const Route = createFileRoute("/")({
     ]);
   },
   head: () => {
-    const url = "https://dpbd.lovable.app/";
-    const title = "SoftProPay — Buy ChatGPT, Claude, Windows & Coursera in Bangladesh";
+    const url = "https://softpropay.lovable.app/";
+    const title = "SoftProPay — Buy ChatGPT, Claude & Windows in BD";
     const description = "Trusted Bangladesh store for ChatGPT Plus, Claude Pro, Windows 11, Coursera Plus and more. Instant digital delivery. Pay via bKash, Nagad, Rocket.";
     return {
       meta: [
@@ -61,10 +61,14 @@ function HomePage() {
       <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
         <div className="container-page py-10 sm:py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-5xl">
+              Affordable Subscription Services You Can Trust
+            </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-hero-muted md:text-xl">
               {siteConfig.description}
             </p>
+
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link to="/products">

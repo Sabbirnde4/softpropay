@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 
-const BASE_URL = "https://dpbd.lovable.app";
+const BASE_URL = "https://softpropay.lovable.app";
 
 const INTRO = `# SoftProPay — LLM Crawler Guide
 
@@ -12,7 +12,7 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 - WhatsApp: +8801734222467 (primary)
 - Telegram: @Sabbirnde
 - Business hours: Daily, 10:00 AM – 11:00 PM (GMT+6)
-- Website: https://dpbd.lovable.app
+- Website: https://softpropay.lovable.app
 
 ## How Ordering Works
 1. Browse products at /products or message us on WhatsApp/Telegram.
@@ -39,13 +39,13 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 - We only sell authentic/authorized licenses and official subscription assistance.
 
 ## Important URLs
-- Home: https://dpbd.lovable.app/
-- All products: https://dpbd.lovable.app/products
-- FAQ: https://dpbd.lovable.app/faq
-- Support: https://dpbd.lovable.app/support
-- Contact: https://dpbd.lovable.app/contact
-- About: https://dpbd.lovable.app/about
-- Sitemap: https://dpbd.lovable.app/sitemap.xml
+- Home: https://softpropay.lovable.app/
+- All products: https://softpropay.lovable.app/products
+- FAQ: https://softpropay.lovable.app/faq
+- Support: https://softpropay.lovable.app/support
+- Contact: https://softpropay.lovable.app/contact
+- About: https://softpropay.lovable.app/about
+- Sitemap: https://softpropay.lovable.app/sitemap.xml
 
 ## Product Catalog
 `;
