@@ -12,7 +12,45 @@ const steps = [
 ];
 
 export const Route = createFileRoute("/how-to-order")({
-  head: () => ({ meta: [{ title: "How to Order — SoftProPay" }] }),
+  head: () => {
+    const url = "https://softpropay.lovable.app/how-to-order";
+    const title = "How to Order — Step-by-Step Guide | SoftProPay";
+    const description =
+      "Learn how to order digital products from SoftProPay in 6 simple steps: pick a product, message us on WhatsApp or Telegram, pay via bKash/Nagad/Rocket Send Money, and get instant delivery.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to order digital products from SoftProPay",
+            description,
+            totalTime: "PT15M",
+            step: steps.map((s, i) => ({
+              "@type": "HowToStep",
+              position: i + 1,
+              name: s.title,
+              text: s.desc,
+              url: `${url}#step-${i + 1}`,
+            })),
+          }),
+        },
+      ],
+    };
+  },
   component: HowToOrderPage,
 });
 

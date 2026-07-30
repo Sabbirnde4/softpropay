@@ -8,7 +8,26 @@ import { siteConfig } from "@/config/siteConfig";
 import { CheckCircle2, Circle } from "lucide-react";
 
 export const Route = createFileRoute("/track-order")({
-  head: () => ({ meta: [{ title: "Track Order — SoftProPay" }] }),
+  head: () => {
+    const url = "https://softpropay.lovable.app/track-order";
+    const title = "Track Your Order — SoftProPay";
+    const description =
+      "Check the live status of your SoftProPay order, from payment verification to digital delivery, or reach support on WhatsApp and Telegram.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: TrackOrderPage,
 });
 
