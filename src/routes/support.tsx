@@ -12,6 +12,7 @@ export const Route = createFileRoute("/support")({
     const url = "https://softpropay.lovable.app/support";
     const title = "Support — WhatsApp & Telegram Help | SoftProPay";
     const description = "Get order, payment and delivery help from SoftProPay via WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies daily.";
+    const supportFaqs = faqs.slice(0, 8);
     return {
       meta: [
         { title },
@@ -19,8 +20,26 @@ export const Route = createFileRoute("/support")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: supportFaqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          }),
+        },
+      ],
     };
   },
   component: SupportPage,
