@@ -10,6 +10,9 @@ import { Loader2, Shield } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  validateSearch: (s: Record<string, unknown>) => ({
+    next: typeof s['next'] === "string" && s['next'].startsWith("/") ? s['next'] : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Admin Sign In — SoftProPay" },
@@ -19,8 +22,19 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
+/** Only same-origin relative paths are honoured. */
+function safeNext(next?: string) {
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : undefined;
+}
+
 function AuthPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  const redirectTarget = safeNext(next);
+  const goNext = () => {
+    if (redirectTarget) window.location.href = redirectTarget;
+    else navigate({ to: "/admin" });
+  };
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,9 +43,10 @@ function AuthPage() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/admin" });
+      if (data.user) goNext();
     });
-  }, [navigate]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [navigate, redirectTarget]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +67,7 @@ function AuthPage() {
           password,
           options: {
             data: { full_name: fullName },
-            emailRedirectTo: window.location.origin + "/admin",
+            emailRedirectTo: window.location.origin + (redirectTarget ?? "/admin"),
           },
         });
         if (error) throw error;
@@ -63,7 +78,7 @@ function AuthPage() {
       }
       await supabase.rpc("claim_first_admin");
       toast.success("Welcome!");
-      navigate({ to: "/admin" });
+      goNext();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Authentication failed");
     } finally {
