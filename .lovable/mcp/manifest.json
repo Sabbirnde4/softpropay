@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://pqsoojevdznfugmxdasm.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "softpropay",
+      "version": "0.1.0",
+      "title": "SoftProPay"
+    },
+    "tools": [
+      {
+        "name": "list_products",
+        "title": "List products",
+        "description": "List the SoftProPay digital product catalog (title, slug, brand, price, availability). Optionally filter by a search term.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "Optional text to match against product title or brand.",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Maximum number of products to return (default 25).",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_product",
+        "title": "Get product",
+        "description": "Get one SoftProPay product by slug, including its description, features, delivery details and pricing packages.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The product slug, e.g. 'windows-11-pro'."
+            }
+          },
+          "required": [
+            "slug"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_orders",
+        "title": "List orders",
+        "description": "List SoftProPay orders with customer, amount and status. Only store admins can read orders; other users get an empty list.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "status": {
+              "description": "Only return orders with this status.",
+              "type": "string",
+              "enum": [
+                "pending",
+                "paid",
+                "delivered",
+                "cancelled"
+              ]
+            },
+            "limit": {
+              "description": "Maximum number of orders to return (default 20).",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_order",
+        "title": "Get order",
+        "description": "Get one SoftProPay order by its reference (e.g. DS-260804-A1B2C3), including the purchased items. Admins only.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "order_reference": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The order reference shown to the customer."
+            }
+          },
+          "required": [
+            "order_reference"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_order_status",
+        "title": "Update order status",
+        "description": "Change the status of a SoftProPay order (pending, paid, delivered, cancelled) and optionally set an internal admin note. Admins only.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "order_reference": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The order reference to update."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "paid",
+                "delivered",
+                "cancelled"
+              ],
+              "description": "The new order status."
+            },
+            "admin_note": {
+              "description": "Optional internal note stored with the order.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_reference",
+            "status"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
