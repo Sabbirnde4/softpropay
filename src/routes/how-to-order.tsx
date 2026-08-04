@@ -16,7 +16,7 @@ export const Route = createFileRoute("/how-to-order")({
     const url = "https://softpropay.lovable.app/how-to-order";
     const title = "How to Order — Step-by-Step Guide | SoftProPay";
     const description =
-      "Learn how to order digital products from SoftProPay in 6 simple steps: pick a product, message us on WhatsApp or Telegram, pay via bKash/Nagad/Rocket Send Money, and get instant delivery.";
+      "Order digital products from SoftProPay in 6 steps: pick a product, message us, pay via bKash/Nagad/Rocket Send Money, get instant delivery.";
     return {
       meta: [
         { title },

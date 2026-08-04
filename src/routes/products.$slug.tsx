@@ -53,11 +53,14 @@ export const Route = createFileRoute("/products/$slug")({
     }
     const title = `${p.title} - SoftProPay`;
     const price = p.startingPrice;
-    const desc = (
+    const rawDesc =
       p.shortDescription ||
       p.description ||
-      `Buy ${p.title} subscription at the best price in Bangladesh. Instant delivery, pay via bKash, Nagad or Rocket. Support on WhatsApp & Telegram.`
-    ).slice(0, 300);
+      `Buy ${p.title} at the best price in Bangladesh. Instant delivery, pay via bKash, Nagad or Rocket.`;
+    const desc =
+      rawDesc.length <= 160
+        ? rawDesc
+        : rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "…";
     const image = typeof p.logo === "string" && p.logo.startsWith("http") ? p.logo : undefined;
     // priceValidUntil: 1 year out (required for Product rich-results)
     const validUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
