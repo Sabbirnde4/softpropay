@@ -1,5 +1,6 @@
 import { auth, defineMcp } from "@lovable.dev/mcp-js";
 import listProductsTool from "./tools/list-products";
+import searchProductsTool from "./tools/search-products";
 import getProductTool from "./tools/get-product";
 import listOrdersTool from "./tools/list-orders";
 import getOrderTool from "./tools/get-order";
@@ -14,10 +15,17 @@ export default defineMcp({
   title: "SoftProPay",
   version: "0.1.0",
   instructions:
-    "Tools for the SoftProPay digital product store. Use `list_products` and `get_product` to browse the catalog and pricing packages. Use `list_orders`, `get_order` and `update_order_status` for order management — these act as the signed-in user and only store admins can see or change orders.",
+    "Tools for the SoftProPay digital product store. Use `list_products`, `search_products` (name/category/keyword search with pagination) and `get_product` to browse the catalog and pricing packages. Use `list_orders`, `get_order` and `update_order_status` for order management — these act as the signed-in user and only store admins can see or change orders.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
   }),
-  tools: [listProductsTool, getProductTool, listOrdersTool, getOrderTool, updateOrderStatusTool],
+  tools: [
+    listProductsTool,
+    searchProductsTool,
+    getProductTool,
+    listOrdersTool,
+    getOrderTool,
+    updateOrderStatusTool,
+  ],
 });
