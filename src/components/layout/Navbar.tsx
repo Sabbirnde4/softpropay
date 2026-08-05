@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/co
 import { useCart, cartCount } from "@/store/cart";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
-import logoAsset from "@/assets/softpropay-logo.png.asset.json";
+import logoAsset from "@/assets/softpropay-logo-round.png.asset.json";
 
 const links = [
   { to: "/products", label: "Products", icon: ShoppingBag },
@@ -26,7 +26,7 @@ export function Navbar() {
           <img
             src={logoAsset.url}
             alt={siteConfig.businessName}
-            className="h-10 w-auto sm:h-11"
+            className="h-10 w-auto rounded-full sm:h-11"
             width="140"
             height="44"
             fetchPriority="high"
@@ -73,7 +73,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-[85%] max-w-sm p-0">
               <SheetHeader className="border-b p-4">
                 <SheetTitle className="flex items-center gap-2 text-left">
-                  <img src={logoAsset.url} alt={siteConfig.businessName} className="h-9 w-auto" />
+                  <img src={logoAsset.url} alt={siteConfig.businessName} className="h-9 w-auto rounded-full" />
                   <span className="text-base font-bold tracking-tight">{siteConfig.businessName}</span>
                 </SheetTitle>
               </SheetHeader>
