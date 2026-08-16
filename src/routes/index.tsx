@@ -78,12 +78,12 @@ function HomePage() {
               </Link>
               <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
                 <Button variant="whatsappOutline" size="xl" className="gap-2">
-                  <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+                  <WhatsAppIcon className="h-5 w-5" /> Order via WhatsApp
                 </Button>
               </a>
               <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
                 <Button variant="telegramOutline" size="xl" className="gap-2">
-                  <TelegramIcon className="h-5 w-5" /> Telegram
+                  <TelegramIcon className="h-5 w-5" /> Order via Telegram
                 </Button>
               </a>
               <a href={siteConfig.whatsappGroupUrl} target="_blank" rel="noreferrer">
