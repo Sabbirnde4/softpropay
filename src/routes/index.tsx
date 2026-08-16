@@ -86,6 +86,16 @@ function HomePage() {
                   <TelegramIcon className="h-5 w-5" /> Telegram
                 </Button>
               </a>
+              <a href={siteConfig.whatsappGroupUrl} target="_blank" rel="noreferrer">
+                <Button variant="ghost" size="xl" className="gap-2 border border-whatsapp/40 text-hero-muted hover:bg-whatsapp/10 hover:text-whatsapp">
+                  <WhatsAppIcon className="h-5 w-5 text-whatsapp" /> WhatsApp Support Group
+                </Button>
+              </a>
+              <a href={siteConfig.telegramGroupUrl} target="_blank" rel="noreferrer">
+                <Button variant="ghost" size="xl" className="gap-2 border border-telegram/40 text-hero-muted hover:bg-telegram/10 hover:text-telegram">
+                  <TelegramIcon className="h-5 w-5 text-telegram" /> Telegram Group
+                </Button>
+              </a>
             </div>
           </div>
         </div>
