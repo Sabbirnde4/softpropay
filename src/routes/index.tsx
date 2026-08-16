@@ -93,7 +93,7 @@ function HomePage() {
               </a>
               <a href={siteConfig.telegramGroupUrl} target="_blank" rel="noreferrer">
                 <Button variant="ghost" size="xl" className="gap-2 border border-telegram/40 text-hero-muted hover:bg-telegram/10 hover:text-telegram">
-                  <TelegramIcon className="h-5 w-5 text-telegram" /> Telegram Group
+                  <TelegramIcon className="h-5 w-5 text-telegram" /> Telegram Support Group
                 </Button>
               </a>
             </div>
