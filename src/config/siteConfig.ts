@@ -8,6 +8,8 @@ export const siteConfig = {
   whatsappDisplayNumber: "+880 1734-222467",
   telegramUsername: "Sabbirnde",
   telegramDisplayName: "@Sabbirnde",
+  whatsappGroupUrl: "https://wa.me/message/PCPEK3EWMABDK1",
+  telegramGroupUrl: "https://t.me/+5vwtKziDPchkZDc1",
   businessHours: "Daily · 10:00 AM – 11:00 PM (GMT+6)",
   averageResponseTime: "Usually within 15 minutes",
   defaultCurrency: "BDT",
