@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 
 import appCss from "../styles.css?url";
+import logoUrl from "@/assets/softpropay-logo-128.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { WelcomeBanner } from "@/components/shared/WelcomeBanner";
@@ -109,19 +110,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "https://fonts.gstatic.com/s/spacegrotesk/v16/V8mDoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUUxjLA.woff2",
-        crossOrigin: "anonymous",
-      },
-      {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png" },
-      { rel: "apple-touch-icon", href: "/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png" },
-      { rel: "preload", as: "image", href: "/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png", fetchPriority: "high" } as any,
+      { rel: "icon", type: "image/png", href: logoUrl },
+      { rel: "apple-touch-icon", href: logoUrl },
+      { rel: "preload", as: "image", href: logoUrl, fetchPriority: "high" } as any,
     ],
     scripts: [
       {
