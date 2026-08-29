@@ -48,7 +48,6 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
             logo={product.logo}
             alt=""
             width={480}
-            imgWidth={480}
             height={270}
             className="absolute inset-0 h-full w-full object-cover"
           />
