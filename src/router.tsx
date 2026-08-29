@@ -1,6 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
-import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
@@ -25,11 +24,6 @@ export const getRouter = () => {
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
   });
-
-  // Dehydrate/hydrate the React Query cache with the SSR payload so the client's
-  // first render matches the server HTML (fixes hydration mismatches and the
-  // duplicate client-side fetch of products/categories).
-  setupRouterSsrQueryIntegration({ router, queryClient });
 
   return router;
 };
