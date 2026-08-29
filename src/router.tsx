@@ -26,5 +26,10 @@ export const getRouter = () => {
     defaultPreloadStaleTime: 0,
   });
 
+  // Dehydrate/hydrate the React Query cache with the SSR payload so the client's
+  // first render matches the server HTML (fixes hydration mismatches and the
+  // duplicate client-side fetch of products/categories).
+  setupRouterSsrQueryIntegration({ router, queryClient });
+
   return router;
 };
