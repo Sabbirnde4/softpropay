@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/co
 import { useCart, cartCount } from "@/store/cart";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
-import logoAsset from "@/assets/softpropay-logo.png.asset.json";
+import logoUrl from "@/assets/softpropay-logo-128.png";
 
 const links = [
   { to: "/products", label: "Products", icon: ShoppingBag },
@@ -24,10 +24,10 @@ export function Navbar() {
       <div className="container-page flex h-16 items-center gap-3 sm:h-[68px]">
         <Link to="/" className="flex min-w-0 items-center gap-2" aria-label={siteConfig.businessName}>
           <img
-            src={logoAsset.url}
+            src={logoUrl}
             alt={siteConfig.businessName}
             className="h-10 w-auto sm:h-11"
-            width="140"
+            width="44"
             height="44"
             fetchPriority="high"
             decoding="async"
@@ -54,7 +54,7 @@ export function Navbar() {
 
         <div className="ml-auto flex items-center gap-2">
           <Link to="/products" aria-label="Search products" className="inline-flex">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" aria-label="Search products">
               <Search className="h-5 w-5" />
             </Button>
           </Link>
@@ -73,7 +73,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-[85%] max-w-sm p-0">
               <SheetHeader className="border-b p-4">
                 <SheetTitle className="flex items-center gap-2 text-left">
-                  <img src={logoAsset.url} alt={siteConfig.businessName} className="h-9 w-auto" />
+                  <img src={logoUrl} alt={siteConfig.businessName} width="36" height="36" className="h-9 w-auto" />
                   <span className="text-base font-bold tracking-tight">{siteConfig.businessName}</span>
                 </SheetTitle>
               </SheetHeader>

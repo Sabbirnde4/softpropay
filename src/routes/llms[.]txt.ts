@@ -39,13 +39,16 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 - We only sell authentic/authorized licenses and official subscription assistance.
 
 ## Important URLs
-- Home: https://softpropay.lovable.app/
-- All products: https://softpropay.lovable.app/products
-- FAQ: https://softpropay.lovable.app/faq
-- Support: https://softpropay.lovable.app/support
-- Contact: https://softpropay.lovable.app/contact
-- About: https://softpropay.lovable.app/about
-- Sitemap: https://softpropay.lovable.app/sitemap.xml
+- [Home](https://softpropay.lovable.app/): store overview and featured products
+- [All products](https://softpropay.lovable.app/products): full catalog with prices
+- [FAQ](https://softpropay.lovable.app/faq): common questions
+- [Support](https://softpropay.lovable.app/support): help and troubleshooting
+- [Contact](https://softpropay.lovable.app/contact): reach the team
+- [About](https://softpropay.lovable.app/about): about SoftProPay
+- [How to order](https://softpropay.lovable.app/how-to-order): step-by-step ordering guide
+- [Payment guide](https://softpropay.lovable.app/payment-guide): bKash, Nagad and Rocket instructions
+- [Track order](https://softpropay.lovable.app/track-order): check an order status
+- [Sitemap](https://softpropay.lovable.app/sitemap.xml): all indexable URLs
 
 ## Product Catalog
 `;
@@ -68,7 +71,7 @@ async function buildCatalogSection(): Promise<string> {
         const discount = original && original > price ? ` (was ${original} ${p.currency ?? "BDT"})` : "";
         const badges = [p.is_featured ? "Featured" : "", p.is_best_seller ? "Best Seller" : ""].filter(Boolean).join(", ");
         const badgeLine = badges ? ` [${badges}]` : "";
-        return `- ${p.title}${badgeLine}\n  URL: ${url}\n  Price: ${price} ${p.currency ?? "BDT"}${discount}\n  Brand: ${p.brand || "N/A"}\n  ${p.short_description || ""}`.trim();
+        return `- [${p.title}](${url})${badgeLine}\n  URL: ${url}\n  Price: ${price} ${p.currency ?? "BDT"}${discount}\n  Brand: ${p.brand || "N/A"}\n  ${p.short_description || ""}`.trim();
       })
       .join("\n\n") + "\n";
   } catch (err) {

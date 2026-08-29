@@ -329,7 +329,7 @@ function ProductDetailPage() {
               <Heart className={`h-4 w-4 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
             </button>
             <div className="aspect-video overflow-hidden text-7xl sm:text-9xl [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
-              <ProductLogo logo={product.logo} alt={`${product.title} product logo`} priority />
+              <ProductLogo logo={product.logo} alt={`${product.title} product logo`} priority width={800} />
             </div>
 
           </div>
