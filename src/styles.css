@@ -100,13 +100,13 @@
   --gold-foreground: oklch(0.22 0.05 82);
   --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.6 0.16 152);
+  --success: oklch(0.48 0.13 152);
   --success-foreground: oklch(0.99 0 0);
   --warning: oklch(0.78 0.15 75);
   --warning-foreground: oklch(0.25 0.05 75);
-  --whatsapp: oklch(0.62 0.17 152);
+  --whatsapp: oklch(0.48 0.14 152);
   --whatsapp-foreground: oklch(0.99 0 0);
-  --telegram: oklch(0.62 0.14 235);
+  --telegram: oklch(0.48 0.13 235);
   --telegram-foreground: oklch(0.99 0 0);
   --border: oklch(0.92 0.008 258);
   --input: oklch(0.92 0.008 258);

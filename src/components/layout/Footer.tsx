@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
-import logoAsset from "@/assets/softpropay-logo.png.asset.json";
+import logoUrl from "@/assets/softpropay-logo-128.png";
 
 export function Footer() {
   return (
@@ -11,14 +11,14 @@ export function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
           <Link to="/" className="inline-flex items-center gap-2" aria-label={siteConfig.businessName}>
-            <img src={logoAsset.url} alt={siteConfig.businessName} className="h-12 w-auto" loading="lazy" decoding="async" />
+            <img src={logoUrl} width="48" height="48" alt={siteConfig.businessName} className="h-12 w-auto" loading="lazy" decoding="async" />
             <span className="text-lg font-bold tracking-tight">SoftProPay</span>
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{siteConfig.description}</p>
         </div>
 
         <div>
-          <h4 className="mb-3 text-sm font-semibold">Shop</h4>
+          <h2 className="mb-3 text-sm font-semibold">Shop</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link to="/products" className="inline-block py-1.5 hover:text-foreground">All Products</Link></li>
             <li><Link to="/products" className="inline-block py-1.5 hover:text-foreground">Categories</Link></li>
@@ -29,7 +29,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-3 text-sm font-semibold">Support</h4>
+          <h2 className="mb-3 text-sm font-semibold">Support</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link to="/support" className="inline-block py-1.5 hover:text-foreground">Support</Link></li>
             <li><Link to="/faq" className="inline-block py-1.5 hover:text-foreground">FAQ</Link></li>
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
 
         <div className="hidden md:block">
-          <h4 className="mb-3 text-sm font-semibold">We accept</h4>
+          <h2 className="mb-3 text-sm font-semibold">We accept</h2>
           <div className="mb-3 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
             Secure payments accepted

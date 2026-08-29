@@ -31,7 +31,13 @@ export function optimizedImageUrl(url: string, width = 600): string {
   if (url.includes("/storage/v1/object/public/")) {
     const rendered = url.replace("/storage/v1/object/public/", "/storage/v1/render/image/public/");
     const sep = rendered.includes("?") ? "&" : "?";
-    return `${rendered}${sep}width=${width}&resize=contain&quality=75`;
+    return `${rendered}${sep}width=${width}&resize=contain&quality=70`;
+  }
+  // Signed URLs (private buckets) support the same transform endpoint.
+  if (url.includes("/storage/v1/object/sign/")) {
+    const rendered = url.replace("/storage/v1/object/sign/", "/storage/v1/render/image/sign/");
+    const sep = rendered.includes("?") ? "&" : "?";
+    return `${rendered}${sep}width=${width}&resize=contain&quality=70`;
   }
   return url;
 }

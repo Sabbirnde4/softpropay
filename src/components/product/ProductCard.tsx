@@ -46,7 +46,9 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
         <div className="relative aspect-[16/9] overflow-hidden bg-card">
           <ProductLogo
             logo={product.logo}
-            alt={`${product.title} subscription logo`}
+            alt=""
+            width={480}
+            height={270}
             className="absolute inset-0 h-full w-full object-cover"
           />
 
@@ -94,7 +96,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
 
         <div className="mt-auto grid gap-2 pt-3">
           <Button asChild className="w-full" size="sm">
-            <Link to="/products/$slug" params={{ slug: product.slug }}>View details</Link>
+            <Link to="/products/$slug" params={{ slug: product.slug }} aria-label={`View details for ${product.title}`}>View details</Link>
           </Button>
 
           <div className="grid grid-cols-2 gap-2">
