@@ -113,16 +113,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // so the first data/image requests skip the TLS handshake.
       { rel: "preconnect", href: import.meta.env.VITE_SUPABASE_URL as string, crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: import.meta.env.VITE_SUPABASE_URL as string },
+      // Fonts are fetched but not render-blocking: preload as a stylesheet, then
+      // the inline script below promotes it to an applied stylesheet on load.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
-      },
-      { rel: "icon", type: "image/png", href: logoUrl },
-      { rel: "apple-touch-icon", href: logoUrl },
+        rel: "preload",
+        as: "style",
+        href: FONT_CSS,
+      } as any,
+      { rel: "icon", type: "image/png", href: faviconUrl },
+      { rel: "apple-touch-icon", href: faviconUrl },
       { rel: "preload", as: "image", href: logoUrl, fetchPriority: "high" } as any,
     ],
     scripts: [
       {
+        children: `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(
+          FONT_CSS,
+        )};l.media='print';l.onload=function(){l.media='all'};document.head.appendChild(l)})();`,
+      },
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
