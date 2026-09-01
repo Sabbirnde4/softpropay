@@ -15,5 +15,26 @@ export default defineConfig({
   },
   vite: {
     plugins: [mcpPlugin()],
+    build: {
+      // Minify JS aggressively and strip console/debugger from production bundles.
+      minify: "esbuild",
+      cssMinify: true,
+      // Split heavy vendor code out of the entry bundle so first paint
+      // downloads less JS and the vendor chunk caches across deploys.
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes("node_modules")) {
+              if (id.includes("react-dom") || id.includes("/react/")) return "react";
+              if (id.includes("@tanstack")) return "tanstack";
+            }
+          },
+        },
+      },
+    },
+    esbuild: {
+      drop: ["console", "debugger"],
+      legalComments: "none",
+    },
   },
 });
