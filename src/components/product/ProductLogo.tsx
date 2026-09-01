@@ -10,15 +10,33 @@ type Props = {
   width?: number;
   /** Intrinsic height attr — set alongside width to reserve layout space (CLS). */
   height?: number;
+  /** Responsive `sizes` attribute — tells the browser the rendered width so it picks the smallest candidate. */
+  sizes?: string;
 };
 
-export function ProductLogo({ logo, alt = "", className, priority = false, width = 600, height }: Props) {
+/** Candidate widths for the responsive srcSet (kept small — cards render ~300-500px). */
+const CANDIDATES = [240, 360, 480, 720, 960];
+
+export function ProductLogo({
+  logo,
+  alt = "",
+  className,
+  priority = false,
+  width = 600,
+  height,
+  sizes,
+}: Props) {
   const isImage = logo.startsWith("/") || logo.startsWith("http");
   if (isImage) {
     const src = optimizedImageUrl(logo, width);
+    const candidates = CANDIDATES.filter((w) => w <= width * 2);
+    const srcSet = candidates.length > 1
+      ? candidates.map((w) => `${optimizedImageUrl(logo, w)} ${w}w`).join(", ")
+      : undefined;
     return (
       <img
         src={src}
+        {...(srcSet ? { srcSet, sizes: sizes ?? `(max-width: 640px) 100vw, ${width}px` } : {})}
         alt={alt}
         width={width}
         {...(height ? { height } : {})}
