@@ -23,9 +23,11 @@ export default defineConfig({
       // downloads less JS and the vendor chunk caches across deploys.
       rollupOptions: {
         output: {
-          manualChunks: {
-            react: ["react", "react-dom"],
-            tanstack: ["@tanstack/react-router", "@tanstack/react-query"],
+          manualChunks(id: string) {
+            if (id.includes("node_modules")) {
+              if (id.includes("react-dom") || id.includes("/react/")) return "react";
+              if (id.includes("@tanstack")) return "tanstack";
+            }
           },
         },
       },
