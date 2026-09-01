@@ -21,10 +21,13 @@ export const Route = createFileRoute("/")({
     // Await both so the SSR HTML and the client's first render see the same data
     // (fire-and-forget prefetch causes hydration mismatches — the server renders
     // empty lists while the client hydrates with cached data).
-    await Promise.all([
+    const [products, categories] = await Promise.all([
       context.queryClient.ensureQueryData({ queryKey: ["products"], queryFn: fetchProducts }),
       context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
     ]);
+    // Returned to the client so the hydrating render starts from the same data
+    // the server rendered (the query cache itself is not dehydrated).
+    return { products, categories };
   },
   head: () => {
     const url = "https://softpropay.lovable.app/";
@@ -49,8 +52,17 @@ export const Route = createFileRoute("/")({
 
 
 function HomePage() {
-  const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
-  const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  const initial = Route.useLoaderData();
+  const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProducts,
+    initialData: initial?.products,
+  });
+  const { data: categories = [] } = useQuery({
+    queryKey: ["categories"],
+    queryFn: fetchCategories,
+    initialData: initial?.categories,
+  });
   const featured = products.filter((p) => p.isFeatured);
   const sellers = products.filter((p) => p.isBestSeller);
 
