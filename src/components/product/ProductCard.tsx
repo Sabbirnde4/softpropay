@@ -42,7 +42,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
 
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
-      <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
+      <Link to="/products/$slug" params={{ slug: product.slug }} className="block" aria-label={product.title}>
         <div className="relative aspect-[16/9] overflow-hidden bg-card">
           <ProductLogo
             logo={product.logo}
