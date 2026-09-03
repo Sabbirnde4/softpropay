@@ -314,7 +314,7 @@ function ProductDetailPage() {
         </nav>
 
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-          <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-accent to-muted p-6 sm:p-10">
+          <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-accent to-muted p-3 sm:p-5">
             {product.isVerified && (
               <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary shadow-sm backdrop-blur">
                 <ShieldCheck className="h-3 w-3" /> Verified
@@ -331,7 +331,6 @@ function ProductDetailPage() {
             <div className="aspect-video overflow-hidden text-7xl sm:text-9xl [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
               <ProductLogo logo={product.logo} alt={`${product.title} product logo`} priority width={800} />
             </div>
-
           </div>
 
           <div className="min-w-0">
@@ -390,15 +389,12 @@ function ProductDetailPage() {
               onSelect={setPkgId}
             />
 
-
-
             <div className="mt-5 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
               <InfoCell icon={Monitor} label="Devices" value={product.supportedDevices.join(", ")} />
               <InfoCell icon={Globe} label="Region" value={product.region} />
               <InfoCell icon={Clock} label="Delivery" value={product.deliveryTime} />
               <InfoCell icon={ShieldCheck} label="License" value={product.licenseType} />
             </div>
-
 
             <div className="mt-5">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quantity</div>
