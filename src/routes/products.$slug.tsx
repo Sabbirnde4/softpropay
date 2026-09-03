@@ -447,27 +447,26 @@ function ProductDetailPage() {
                 "Read the refund and replacement terms",
               ]} tone="warning" />
             </div>
-          </div>
-        </div>
 
-        {/* Details tabs */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <section className="rounded-2xl border bg-card p-6">
-              <h2 className="text-lg font-bold">Description</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{product.description}</p>
-              <h3 className="mt-5 text-sm font-semibold">Key features</h3>
+            {/* Full description moved up into the product details column */}
+            <section className="mt-6 rounded-2xl border bg-card p-5">
+              <h2 className="text-base font-bold">Description</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+
+              <h3 className="mt-4 text-sm font-semibold">Key features</h3>
               <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
                 {product.features.map((f) => (
                   <li key={f} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-success" />{f}</li>
                 ))}
               </ul>
-              <h3 className="mt-5 text-sm font-semibold">Activation process</h3>
+
+              <h3 className="mt-4 text-sm font-semibold">Activation process</h3>
               <ol className="mt-2 list-inside list-decimal space-y-1 text-sm text-muted-foreground">
                 {product.activationSteps.map((s) => <li key={s}>{s}</li>)}
               </ol>
-              {product.restrictions && (
-                <div className="mt-5 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
+
+              {product.restrictions && product.restrictions.length > 0 && (
+                <div className="mt-4 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
                   <div className="mb-1 flex items-center gap-2 font-semibold"><AlertTriangle className="h-4 w-4 text-warning" /> Restrictions</div>
                   <ul className="list-inside list-disc space-y-1 text-muted-foreground">
                     {product.restrictions.map((r) => <li key={r}>{r}</li>)}
@@ -475,9 +474,13 @@ function ProductDetailPage() {
                 </div>
               )}
             </section>
+          </div>
+        </div>
 
+        {/* FAQ & policies now sit directly under the product grid */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2">
             <ProductFAQ productTitle={product.title} />
-
           </div>
 
           <aside className="space-y-4">
