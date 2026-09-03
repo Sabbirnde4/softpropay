@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
-import logoUrl from "@/assets/softpropay-logo-128.png";
+import logoUrl from "@/assets/softpropay-logo-120.webp";
 
 export function Footer() {
   return (

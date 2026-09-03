@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/co
 import { useCart, cartCount } from "@/store/cart";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
-import logoUrl from "@/assets/softpropay-logo-128.png";
+import logoUrl from "@/assets/softpropay-logo-120.webp";
 
 const links = [
   { to: "/products", label: "Products", icon: ShoppingBag },
