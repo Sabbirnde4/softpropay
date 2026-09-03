@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
-import logoUrl from "@/assets/softpropay-logo-128.png";
+import logoUrl from "@/assets/softpropay-logo-120.webp";
 
 export function Footer() {
   return (
@@ -11,7 +11,7 @@ export function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
           <Link to="/" className="inline-flex items-center gap-2" aria-label={siteConfig.businessName}>
-            <img src={logoUrl} width="48" height="48" alt={siteConfig.businessName} className="h-12 w-auto" loading="lazy" decoding="async" />
+            <img src={logoUrl} width="48" height="48" alt="" className="h-12 w-auto" loading="lazy" decoding="async" />
             <span className="text-lg font-bold tracking-tight">SoftProPay</span>
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{siteConfig.description}</p>
