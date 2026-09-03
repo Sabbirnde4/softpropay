@@ -25,7 +25,7 @@ export function Navbar() {
         <Link to="/" className="flex min-w-0 items-center gap-2" aria-label={siteConfig.businessName}>
           <img
             src={logoUrl}
-            alt={siteConfig.businessName}
+            alt=""
             className="h-10 w-auto sm:h-11"
             width="44"
             height="44"
@@ -73,7 +73,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-[85%] max-w-sm p-0">
               <SheetHeader className="border-b p-4">
                 <SheetTitle className="flex items-center gap-2 text-left">
-                  <img src={logoUrl} alt={siteConfig.businessName} width="36" height="36" className="h-9 w-auto" />
+                  <img src={logoUrl} alt="" width="36" height="36" className="h-9 w-auto" />
                   <span className="text-base font-bold tracking-tight">{siteConfig.businessName}</span>
                 </SheetTitle>
               </SheetHeader>
