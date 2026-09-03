@@ -12,7 +12,12 @@ import { useEffect, type ReactNode } from "react";
 
 
 import appCss from "../styles.css?url";
-import logoUrl from "@/assets/softpropay-logo-128.png";
+import logoUrl from "@/assets/softpropay-logo-120.webp";
+import faviconUrl from "@/assets/softpropay-logo-64.png";
+
+/** Google Fonts stylesheet, loaded async so it never blocks first render. */
+const FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { WelcomeBanner } from "@/components/shared/WelcomeBanner";
