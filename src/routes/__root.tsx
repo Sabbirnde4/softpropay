@@ -130,6 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           FONT_CSS,
         )};l.media='print';l.onload=function(){l.media='all'};document.head.appendChild(l)})();`,
       },
+      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
