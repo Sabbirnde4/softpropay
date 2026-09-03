@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
-export function InfoCell({ icon: Icon, label, value }: { icon: ComponentType<{ className?: string }>; label: string; value: string }) {
+export function InfoCell({ icon: Icon, label, value }: { icon: ComponentType<{ className?: string }>; label: string; value?: string | null }) {
+  if (!value || !value.trim()) return null;
   return (
     <div className="rounded-lg border p-3">
       <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
