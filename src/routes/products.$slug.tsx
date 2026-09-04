@@ -316,8 +316,8 @@ function ProductDetailPage() {
           <span className="text-foreground">{product.title}</span>
         </nav>
 
-        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
-          <div className="relative self-start overflow-hidden rounded-2xl border bg-gradient-to-br from-accent to-muted p-3 sm:p-5 lg:sticky lg:top-24">
+        <div className="grid grid-cols-1 gap-6">
+          <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-accent to-muted p-3 sm:p-5">
 
             {product.isVerified && (
               <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary shadow-sm backdrop-blur">
