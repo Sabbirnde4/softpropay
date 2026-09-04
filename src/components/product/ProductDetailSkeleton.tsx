@@ -5,8 +5,8 @@ export function ProductDetailSkeleton() {
     <div className="pb-28 lg:pb-10">
       <div className="container-page pt-6">
         <Skeleton className="mb-4 h-3 w-48" />
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-          <Skeleton className="aspect-[5/4] w-full rounded-2xl sm:aspect-square" />
+        <div className="grid grid-cols-1 gap-6">
+          <Skeleton className="aspect-video w-full rounded-2xl" />
           <div className="space-y-4">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="h-7 w-3/4" />
