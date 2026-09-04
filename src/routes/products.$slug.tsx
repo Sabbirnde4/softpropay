@@ -183,9 +183,12 @@ function ProductDetailPage() {
   const wishlist = useCart((s) => s.wishlist);
   const toggleWishlist = useCart((s) => s.toggleWishlist);
 
+  const loaderProduct = Route.useLoaderData()?.product;
   const { data: product, isLoading, isError, refetch } = useQuery({
     queryKey: ["product", slug],
     queryFn: () => fetchProductBySlug(slug),
+    initialData: loaderProduct,
+    staleTime: 60_000,
   });
   const { data: allProducts = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
 
