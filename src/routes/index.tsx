@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGridSkeleton } from "@/components/product/ProductCardSkeleton";
 import { RouteError } from "@/components/shared/RouteError";
 
-import { fetchProducts, fetchCategories } from "@/data/productsApi";
+import { fetchHomeProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -30,13 +30,13 @@ export const Route = createFileRoute("/")({
     // Await both so the SSR HTML and the client's first render see the same data
     // (fire-and-forget prefetch causes hydration mismatches — the server renders
     // empty lists while the client hydrates with cached data).
-    const [products, categories] = await Promise.all([
-      context.queryClient.ensureQueryData({ queryKey: ["products"], queryFn: fetchProducts }),
+    const [home, categories] = await Promise.all([
+      context.queryClient.ensureQueryData({ queryKey: ["home-products"], queryFn: fetchHomeProducts }),
       context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
     ]);
     // Returned to the client so the hydrating render starts from the same data
     // the server rendered (the query cache itself is not dehydrated).
-    return { products, categories };
+    return { home, categories };
   },
   head: () => {
     const url = "https://softpropay.lovable.app/";
@@ -62,11 +62,13 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const initial = Route.useLoaderData();
-  const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({
-    queryKey: ["products"],
-    queryFn: fetchProducts,
-    initialData: initial?.products,
+  const { data: home, isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({
+    queryKey: ["home-products"],
+    queryFn: fetchHomeProducts,
+    initialData: initial?.home,
+    staleTime: 60_000,
   });
+  const products = home?.products ?? [];
   const { data: categories = [] } = useQuery({
     queryKey: ["categories"],
     queryFn: fetchCategories,
@@ -224,7 +226,7 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <p className="pb-8 text-center text-xs text-muted-foreground">{products.length} products in catalog</p>
+      <p className="pb-8 text-center text-xs text-muted-foreground">{home?.total ?? products.length} products in catalog</p>
 
     </div>
   );
