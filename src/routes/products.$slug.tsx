@@ -25,6 +25,7 @@ import { InfoCell, InfoBox } from "@/components/product/ProductInfoBits";
 import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 import { ShareBar } from "@/components/shared/ShareBar";
 import { RouteError } from "@/components/shared/RouteError";
+import { RichDescription } from "@/components/shared/RichDescription";
 
 
 export const Route = createFileRoute("/products/$slug")({
@@ -454,7 +455,7 @@ function ProductDetailPage() {
             {/* Full description moved up into the product details column */}
             <section className="mt-6 rounded-2xl border bg-card p-5">
               <h2 className="text-base font-bold">Description</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+              <RichDescription text={product.description} className="mt-2 text-sm leading-relaxed text-muted-foreground" />
 
               <h3 className="mt-4 text-sm font-semibold">Key features</h3>
               <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">

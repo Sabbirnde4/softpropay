@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator";
 import { Plus, Pencil, Trash2, Upload, Loader2, GripVertical } from "lucide-react";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
 import { useState, useRef } from "react";
 import { toast } from "sonner";
 
@@ -396,7 +397,8 @@ function ProductsAdmin() {
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label>Full description</Label>
-                  <Textarea rows={5} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Long description shown on the product page" />
+                  <DescriptionEditor value={form.description} onChange={(v) => setForm({ ...form, description: v })} />
+                  <p className="text-xs text-muted-foreground">Use the toolbar for bold text, headings and lists — switch to Preview to see exactly what customers see.</p>
                 </div>
                 <div className="space-y-2"><Label>Starting price (BDT)</Label><Input type="number" inputMode="decimal" value={form.starting_price} onChange={(e) => setForm({ ...form, starting_price: Number(e.target.value) })} /></div>
                 <div className="space-y-2"><Label>Original price (optional)</Label><Input type="number" inputMode="decimal" value={form.original_price ?? ""} onChange={(e) => setForm({ ...form, original_price: e.target.value ? Number(e.target.value) : null })} /></div>
