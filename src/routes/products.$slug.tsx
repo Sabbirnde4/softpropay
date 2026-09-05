@@ -25,6 +25,7 @@ import { InfoCell, InfoBox } from "@/components/product/ProductInfoBits";
 import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analytics";
 import { ShareBar } from "@/components/shared/ShareBar";
 import { RouteError } from "@/components/shared/RouteError";
+import { RichDescription } from "@/components/shared/RichDescription";
 
 
 export const Route = createFileRoute("/products/$slug")({
