@@ -237,17 +237,24 @@ function RootComponent() {
   }, [setReferredBy]);
 
   // Load GA4 + Meta Pixel (once) and fire page_view on every route change.
+  // Analytics is deferred to browser idle time so the heavy third-party scripts
+  // don't compete with first paint / hydration on the main thread (TBT/LCP).
   useEffect(() => {
-    loadAnalytics();
-    // Initial pageview after load
-    const fire = () => trackPageView(window.location.pathname + window.location.search);
-    // Small delay to ensure scripts registered
-    const t = setTimeout(fire, 50);
+    const schedule =
+      (window as any).requestIdleCallback ??
+      ((cb: () => void) => window.setTimeout(cb, 2000));
+    const cancel =
+      (window as any).cancelIdleCallback ??
+      ((id: number) => window.clearTimeout(id));
+    const idleId = schedule(() => {
+      loadAnalytics();
+      trackPageView(window.location.pathname + window.location.search);
+    });
     const unsub = router.subscribe("onResolved", () => {
       trackPageView(window.location.pathname + window.location.search);
     });
     return () => {
-      clearTimeout(t);
+      cancel(idleId);
       unsub();
     };
   }, [router]);
