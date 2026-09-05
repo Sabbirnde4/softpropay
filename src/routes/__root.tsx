@@ -271,6 +271,17 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdmin = pathname.startsWith("/admin");
 
+  // Mount the fixed overlays only once the browser is idle after hydration.
+  const [showOverlays, setShowOverlays] = useState(false);
+  useEffect(() => {
+    const schedule =
+      (window as any).requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const cancel =
+      (window as any).cancelIdleCallback ?? ((id: number) => window.clearTimeout(id));
+    const id = schedule(() => setShowOverlays(true));
+    return () => cancel(id);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
@@ -282,12 +293,17 @@ function RootComponent() {
           <Outlet />
         </main>
         {!isAdmin && <Footer />}
-        {!isAdmin && <FloatingWhatsApp />}
-        {!isAdmin && <ReviewPrompt />}
-        {!isAdmin && <MobileTabBar />}
+        {!isAdmin && showOverlays && (
+          <Suspense fallback={null}>
+            <FloatingWhatsApp />
+            <ReviewPrompt />
+            <MobileTabBar />
+          </Suspense>
+        )}
         <Toaster position="top-center" richColors />
       </div>
     </QueryClientProvider>
   );
 }
+
 
