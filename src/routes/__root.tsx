@@ -24,9 +24,18 @@ import { WelcomeBanner } from "@/components/shared/WelcomeBanner";
 import { InAppBrowserBanner } from "@/components/shared/InAppBrowserBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
-import { MobileTabBar } from "@/components/layout/MobileTabBar";
-import { ReviewPrompt } from "@/components/shared/ReviewPrompt";
+// Fixed-position overlays: not part of first paint, so they are code-split and
+// mounted after the browser goes idle to keep the main thread free for LCP.
+const FloatingWhatsApp = lazy(() =>
+  import("@/components/shared/FloatingWhatsApp").then((m) => ({ default: m.FloatingWhatsApp })),
+);
+const MobileTabBar = lazy(() =>
+  import("@/components/layout/MobileTabBar").then((m) => ({ default: m.MobileTabBar })),
+);
+const ReviewPrompt = lazy(() =>
+  import("@/components/shared/ReviewPrompt").then((m) => ({ default: m.ReviewPrompt })),
+);
+
 import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
 import { loadAnalytics, trackPageView } from "@/lib/analytics";
