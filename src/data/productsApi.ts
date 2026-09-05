@@ -142,16 +142,23 @@ export async function fetchCategories(): Promise<ProductCategory[]> {
   });
 }
 
+// Only the columns product cards / list filters actually read. Selecting "*"
+// pulled full rich descriptions, features, activation steps and policies for
+// every product into the SSR HTML — several hundred KB that delayed FCP/LCP.
+const CARD_COLUMNS =
+  "id,slug,title,brand,category_id,short_description,logo_url,starting_price,original_price,currency,delivery_time,availability,rating,review_count,badge,is_featured,is_best_seller,is_verified,is_instant_delivery,created_at";
+
 export async function fetchProducts(): Promise<Product[]> {
   return withRetry("fetchProducts", async () => {
     const [{ data: rows, error }, { data: cats, error: catErr }] = await Promise.all([
       supabase
         .from("products")
-        .select("*, product_packages(*)")
+        .select(`${CARD_COLUMNS}, product_packages(id,name,duration,price,original_price)`)
         .eq("active", true)
         .order("created_at", { ascending: false }),
-      supabase.from("categories").select("*"),
+      supabase.from("categories").select("id,slug,name"),
     ]);
+
     if (error) throw error;
     if (catErr) throw catErr;
     const map: Record<string, any> = {};
