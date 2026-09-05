@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator";
 import { Plus, Pencil, Trash2, Upload, Loader2, GripVertical } from "lucide-react";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
 import { useState, useRef } from "react";
 import { toast } from "sonner";
 
