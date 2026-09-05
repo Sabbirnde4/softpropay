@@ -8,7 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 
 
 import appCss from "../styles.css?url";
@@ -24,9 +24,18 @@ import { WelcomeBanner } from "@/components/shared/WelcomeBanner";
 import { InAppBrowserBanner } from "@/components/shared/InAppBrowserBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
-import { MobileTabBar } from "@/components/layout/MobileTabBar";
-import { ReviewPrompt } from "@/components/shared/ReviewPrompt";
+// Fixed-position overlays: not part of first paint, so they are code-split and
+// mounted after the browser goes idle to keep the main thread free for LCP.
+const FloatingWhatsApp = lazy(() =>
+  import("@/components/shared/FloatingWhatsApp").then((m) => ({ default: m.FloatingWhatsApp })),
+);
+const MobileTabBar = lazy(() =>
+  import("@/components/layout/MobileTabBar").then((m) => ({ default: m.MobileTabBar })),
+);
+const ReviewPrompt = lazy(() =>
+  import("@/components/shared/ReviewPrompt").then((m) => ({ default: m.ReviewPrompt })),
+);
+
 import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
 import { loadAnalytics, trackPageView } from "@/lib/analytics";
@@ -262,6 +271,17 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdmin = pathname.startsWith("/admin");
 
+  // Mount the fixed overlays only once the browser is idle after hydration.
+  const [showOverlays, setShowOverlays] = useState(false);
+  useEffect(() => {
+    const schedule =
+      (window as any).requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const cancel =
+      (window as any).cancelIdleCallback ?? ((id: number) => window.clearTimeout(id));
+    const id = schedule(() => setShowOverlays(true));
+    return () => cancel(id);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
@@ -273,12 +293,17 @@ function RootComponent() {
           <Outlet />
         </main>
         {!isAdmin && <Footer />}
-        {!isAdmin && <FloatingWhatsApp />}
-        {!isAdmin && <ReviewPrompt />}
-        {!isAdmin && <MobileTabBar />}
+        {!isAdmin && showOverlays && (
+          <Suspense fallback={null}>
+            <FloatingWhatsApp />
+            <ReviewPrompt />
+            <MobileTabBar />
+          </Suspense>
+        )}
         <Toaster position="top-center" richColors />
       </div>
     </QueryClientProvider>
   );
 }
+
 
