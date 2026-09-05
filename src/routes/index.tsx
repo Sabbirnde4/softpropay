@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles, KeyRound, GraduationCap, Palette, Code2, Cloud, Package, type LucideIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -10,7 +10,16 @@ import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 
-import * as Icons from "lucide-react";
+// Explicit icon map — avoids `import * as Icons from "lucide-react"`, which would
+// pull ~1,500 icons into the homepage bundle (huge parse/eval cost on first paint).
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  Sparkles,
+  KeyRound,
+  GraduationCap,
+  Palette,
+  Code2,
+  Cloud,
+};
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -124,7 +133,7 @@ function HomePage() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {categories.map((c) => {
-            const Icon = (Icons as any)[c.icon] ?? Icons.Package;
+            const Icon = CATEGORY_ICONS[c.icon] ?? Package;
             return (
               <Link
                 key={c.id}
