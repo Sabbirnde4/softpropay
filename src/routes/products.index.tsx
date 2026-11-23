@@ -26,12 +26,19 @@ export const Route = createFileRoute("/products/")({
   ),
   validateSearch: (search) => searchSchema.parse(search),
   loader: async ({ context }) => {
-    const [products, categories] = await Promise.all([
-      context.queryClient.ensureQueryData({ queryKey: ["products"], queryFn: fetchProducts }),
-      context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
-    ]);
-    return { products, categories };
+    // If the backend is briefly unreachable, render the shell and let the
+    // client-side queries retry — never 500 the whole page.
+    try {
+      const [products, categories] = await Promise.all([
+        context.queryClient.ensureQueryData({ queryKey: ["products"], queryFn: fetchProducts }),
+        context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
+      ]);
+      return { products, categories };
+    } catch {
+      return { products: [], categories: [] };
+    }
   },
+
   head: ({ loaderData }) => {
     const url = "https://softpropay.lovable.app/products";
     const title = "All Digital Products & Subscriptions | SoftProPay";
