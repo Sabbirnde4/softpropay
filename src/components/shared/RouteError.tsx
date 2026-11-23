@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 
 type Props = {
-  error: Error;
+  error: unknown;
   reset: () => void;
   title?: string;
   description?: string;
   boundary?: string;
 };
+
 
 /**
  * Reusable per-route error boundary UI. Logs the error, reports it, and
@@ -39,11 +40,12 @@ export function RouteError({
         </div>
         <h1 className="text-lg font-semibold text-foreground sm:text-xl">{title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{description}</p>
-        {import.meta.env.DEV && error?.message && (
+        {import.meta.env.DEV && error instanceof Error && error.message && (
           <p className="mt-3 rounded-md bg-muted/50 p-2 text-left font-mono text-[11px] text-muted-foreground">
             {error.message}
           </p>
         )}
+
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Button
             onClick={() => {
