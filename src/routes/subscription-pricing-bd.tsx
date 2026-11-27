@@ -5,6 +5,7 @@ import { fetchProducts } from "@/data/productsApi";
 import { Button } from "@/components/ui/button";
 import { RouteError } from "@/components/shared/RouteError";
 import { SubscriptionPriceList } from "@/components/product/SubscriptionPriceList";
+import { PricingGuideAssistant } from "@/components/product/PricingGuideAssistant";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { canonicalUrl, jsonLdScript } from "@/lib/schema";
 import { getLowestAvailableSubscription, getPricingGuideGraph, getSubscriptionPrices, PRICING_GUIDE_PATH } from "@/lib/subscriptionPricing";
@@ -52,6 +53,8 @@ function SubscriptionPricingGuide() {
           </p>
         </section>
       </header>
+
+      <PricingGuideAssistant />
 
       <section id="current-prices" aria-labelledby="current-prices-heading" className="mt-10 scroll-mt-24">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">

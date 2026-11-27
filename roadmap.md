@@ -18,3 +18,9 @@
 - [x] Incorporate the owner's confirmed Telegram identity, @Sabbirnde, into citation materials; it is already linked in the site's entity graph.
 - [ ] Publish the current site before pricing-guide outreach — blocked on publication approval.
 - [ ] Publish external profiles/outreach — blocked on external account access/approval and owner-confirmed Facebook/LinkedIn or additional Telegram profile URLs.
+
+# Pricing-guide AI helper
+
+- [x] Add server-side AI Gateway answers grounded in current catalog and verified payment information.
+- [x] Add a pricing-guide conversation with product sources and WhatsApp/Telegram purchase handoffs.
+- [x] Test factual grounding and handoff rules (17 tests passed); verify real pricing/payment/purchase questions, both handoff buttons, and connection-failure recovery on desktop/mobile.
