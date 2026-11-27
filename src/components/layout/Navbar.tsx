@@ -9,7 +9,7 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import logoUrl from "@/assets/softpropay-logo-120.webp";
 
 const links = [
-  { to: "/products", label: "Products", icon: ShoppingBag },
+  { to: "/products", label: "Browse All", icon: ShoppingBag },
   { to: "/support", label: "Support", icon: LifeBuoy },
 ];
 
@@ -50,6 +50,22 @@ export function Navbar() {
               </Link>
             );
           })}
+          <a
+            href={`https://wa.me/${siteConfig.whatsappNumber}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-whatsapp transition-colors hover:bg-whatsapp/10"
+          >
+            <WhatsAppIcon className="h-4 w-4" /> WhatsApp Order
+          </a>
+          <a
+            href={`https://t.me/${siteConfig.telegramUsername}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium text-telegram transition-colors hover:bg-telegram/10"
+          >
+            <TelegramIcon className="h-4 w-4" /> Telegram Order
+          </a>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
@@ -93,6 +109,23 @@ export function Navbar() {
                     </Link>
                   );
                 })}
+
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-whatsapp hover:bg-whatsapp/10"
+                >
+                  <WhatsAppIcon className="h-4 w-4" /> WhatsApp Order
+                </a>
+                <a
+                  href={`https://t.me/${siteConfig.telegramUsername}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-telegram hover:bg-telegram/10"
+                >
+                  <TelegramIcon className="h-4 w-4" /> Telegram Order
+                </a>
 
                 <Link
                   to="/cart"
