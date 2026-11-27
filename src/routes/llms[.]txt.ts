@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 
-const BASE_URL = "https://softpropay.lovable.app";
+const BASE_URL = "https://www.softpropay.com";
 
 const INTRO = `# SoftProPay — LLM Crawler Guide
 
@@ -12,7 +12,7 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 - WhatsApp: +8801734222467 (primary)
 - Telegram: @Sabbirnde
 - Business hours: Daily, 10:00 AM – 11:00 PM (GMT+6)
-- Website: https://softpropay.lovable.app
+- Website: https://www.softpropay.com
 
 ## How Ordering Works
 1. Browse products at /products or message us on WhatsApp/Telegram.
@@ -39,16 +39,16 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 - We only sell authentic/authorized licenses and official subscription assistance.
 
 ## Important URLs
-- [Home](https://softpropay.lovable.app/): store overview and featured products
-- [All products](https://softpropay.lovable.app/products): full catalog with prices
-- [FAQ](https://softpropay.lovable.app/faq): common questions
-- [Support](https://softpropay.lovable.app/support): help and troubleshooting
-- [Contact](https://softpropay.lovable.app/contact): reach the team
-- [About](https://softpropay.lovable.app/about): about SoftProPay
-- [How to order](https://softpropay.lovable.app/how-to-order): step-by-step ordering guide
-- [Payment guide](https://softpropay.lovable.app/payment-guide): bKash, Nagad and Rocket instructions
-- [Track order](https://softpropay.lovable.app/track-order): check an order status
-- [Sitemap](https://softpropay.lovable.app/sitemap.xml): all indexable URLs
+- [Home](https://www.softpropay.com/): store overview and featured products
+- [All products](https://www.softpropay.com/products): full catalog with prices
+- [FAQ](https://www.softpropay.com/faq): common questions
+- [Support](https://www.softpropay.com/support): help and troubleshooting
+- [Contact](https://www.softpropay.com/contact): reach the team
+- [About](https://www.softpropay.com/about): about SoftProPay
+- [How to order](https://www.softpropay.com/how-to-order): step-by-step ordering guide
+- [Payment guide](https://www.softpropay.com/payment-guide): bKash, Nagad and Rocket instructions
+- [Track order](https://www.softpropay.com/track-order): check an order status
+- [Sitemap](https://www.softpropay.com/sitemap.xml): all indexable URLs
 
 ## Product Catalog
 `;

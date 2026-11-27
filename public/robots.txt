@@ -1,5 +1,5 @@
 # AI / LLM crawlers are welcome to read the site overview at /llms.txt
-# Sitemap: https://softpropay.lovable.app/sitemap.xml
+# Sitemap: https://www.softpropay.com/sitemap.xml
 
 User-agent: ChatGPT-User
 Disallow:
@@ -33,4 +33,4 @@ Disallow: /order-success
 Disallow: /orders/
 Disallow: /cart
 
-Sitemap: https://softpropay.lovable.app/sitemap.xml
+Sitemap: https://www.softpropay.com/sitemap.xml
