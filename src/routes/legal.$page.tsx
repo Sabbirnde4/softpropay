@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { canonicalUrl, getPageGraph, jsonLdScript } from "@/lib/schema";
 
 const pages: Record<string, { title: string; body: { h?: string; p: string }[] }> = {
   terms: {
@@ -74,7 +75,8 @@ export const Route = createFileRoute("/legal/$page")({
     return page;
   },
   head: ({ params, loaderData }) => {
-    const url = `https://softpropay.lovable.app/legal/${params.page}`;
+    const path = `/legal/${encodeURIComponent(params.page)}`;
+    const url = canonicalUrl(path);
     if (!loaderData) {
       return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     }
@@ -87,8 +89,11 @@ export const Route = createFileRoute("/legal/$page")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [jsonLdScript(getPageGraph(path, title, description))],
     };
   },
   component: LegalPage,

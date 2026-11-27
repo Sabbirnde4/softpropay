@@ -6,10 +6,11 @@ import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { Clock, MessageCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqs } from "@/data/faqs";
+import { canonicalUrl, getPageGraph, jsonLdScript } from "@/lib/schema";
 
 export const Route = createFileRoute("/support")({
   head: () => {
-    const url = "https://softpropay.lovable.app/support";
+    const url = canonicalUrl("/support");
     const title = "Support — WhatsApp & Telegram Help | SoftProPay";
     const description = "Get order, payment and delivery help from SoftProPay via WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies daily.";
     const supportFaqs = faqs.slice(0, 8);
@@ -26,20 +27,14 @@ export const Route = createFileRoute("/support")({
         { name: "twitter:description", content: description },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
+      scripts: [jsonLdScript(getPageGraph("/support", title, description, "FAQPage").map((page) => ({
+            ...page,
             mainEntity: supportFaqs.map((f) => ({
               "@type": "Question",
               name: f.question,
               acceptedAnswer: { "@type": "Answer", text: f.answer },
             })),
-          }),
-        },
-      ],
+          })))],
     };
   },
   component: SupportPage,

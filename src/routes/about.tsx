@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck, MessageCircle, Wallet, PackageCheck } from "lucide-react";
+import { canonicalUrl, getPageGraph, jsonLdScript, ENTITY_IDS } from "@/lib/schema";
 
 export const Route = createFileRoute("/about")({
   head: () => {
-    const url = "https://softpropay.lovable.app/about";
+    const url = canonicalUrl("/about");
     const title = "About SoftProPay — Trusted Digital Store in Bangladesh";
     const description = "Learn how SoftProPay delivers authorized software, AI subscriptions and courses to customers across Bangladesh with instant support.";
     return {
@@ -13,8 +14,11 @@ export const Route = createFileRoute("/about")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [jsonLdScript(getPageGraph("/about", title, description, "AboutPage", ENTITY_IDS.store))],
     };
   },
   component: AboutPage,

@@ -6,13 +6,14 @@ import { Label } from "@/components/ui/label";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 import { CheckCircle2, Circle } from "lucide-react";
+import { canonicalUrl, getPageGraph, jsonLdScript } from "@/lib/schema";
 
 export const Route = createFileRoute("/track-order")({
   head: () => {
-    const url = "https://softpropay.lovable.app/track-order";
+    const url = canonicalUrl("/track-order");
     const title = "Track Your Order — SoftProPay";
     const description =
-      "Check the live status of your SoftProPay order, from payment verification to digital delivery, or reach support on WhatsApp and Telegram.";
+      "Find order tracking and WhatsApp or Telegram support contact options for your SoftProPay purchase.";
     return {
       meta: [
         { title },
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/track-order")({
         { name: "twitter:description", content: description },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [jsonLdScript(getPageGraph("/track-order", title, description))],
     };
   },
   component: TrackOrderPage,

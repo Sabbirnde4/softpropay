@@ -4,10 +4,11 @@ import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/shared/CopyButton";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { Clock, Mail, MessageCircle } from "lucide-react";
+import { canonicalUrl, getPageGraph, jsonLdScript, ENTITY_IDS } from "@/lib/schema";
 
 export const Route = createFileRoute("/contact")({
   head: () => {
-    const url = "https://softpropay.lovable.app/contact";
+    const url = canonicalUrl("/contact");
     const title = "Contact SoftProPay — WhatsApp & Telegram Support";
     const description = "Contact SoftProPay on WhatsApp +8801734222467 or Telegram @Sabbirnde. Fast replies for orders, payments and delivery help.";
     return {
@@ -17,8 +18,11 @@ export const Route = createFileRoute("/contact")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [jsonLdScript(getPageGraph("/contact", title, description, "ContactPage", ENTITY_IDS.support))],
     };
   },
   component: ContactPage,

@@ -27,6 +27,8 @@ import { ShareBar } from "@/components/shared/ShareBar";
 import { RouteError } from "@/components/shared/RouteError";
 import { RichDescription } from "@/components/shared/RichDescription";
 import { ProductDirectAnswer } from "@/components/product/ProductDirectAnswer";
+import { getProductGraph, jsonLdScript, productUrl } from "@/lib/schema";
+import { getProductAnswerFacts } from "@/lib/productAnswer";
 
 
 export const Route = createFileRoute("/products/$slug")({
@@ -43,29 +45,32 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ params, loaderData }) => {
     const p = loaderData?.product;
-    const url = `https://softpropay.lovable.app/products/${params.slug}`;
+    const url = productUrl(params.slug);
     if (!p) {
       return {
         meta: [
           { title: "Product — SoftProPay" },
+          { name: "description", content: "View product information and available packages at SoftProPay." },
+          { property: "og:title", content: "Product — SoftProPay" },
+          { property: "og:description", content: "View product information and available packages at SoftProPay." },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary" },
           { property: "og:url", content: url },
         ],
         links: [{ rel: "canonical", href: url }],
       };
     }
     const title = `${p.title} - SoftProPay`;
-    const price = p.startingPrice;
+    const price = getProductAnswerFacts(p).cheapestPackage?.price ?? p.startingPrice;
     const rawDesc =
       p.shortDescription ||
       p.description ||
-      `Buy ${p.title} at the best price in Bangladesh. Instant delivery, pay via bKash, Nagad or Rocket.`;
+      `View ${p.title} packages, prices and delivery information at SoftProPay.`;
     const desc =
       rawDesc.length <= 160
         ? rawDesc
         : rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "…";
     const image = typeof p.logo === "string" && p.logo.startsWith("http") ? p.logo : undefined;
-    // priceValidUntil: 1 year out (required for Product rich-results)
-    const validUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
     return {
       meta: [
@@ -94,74 +99,7 @@ export const Route = createFileRoute("/products/$slug")({
         { name: "twitter:description", content: desc },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            name: p.title,
-            description: desc,
-            sku: p.id,
-            mpn: p.slug,
-            brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
-            category: p.category || undefined,
-            image: image ? [image] : undefined,
-            aggregateRating:
-              p.reviewCount > 0
-                ? {
-                    "@type": "AggregateRating",
-                    ratingValue: p.rating,
-                    reviewCount: p.reviewCount,
-                  }
-                : undefined,
-            offers: {
-              "@type": "Offer",
-              price,
-              priceCurrency: p.currency || "BDT",
-              priceValidUntil: validUntil,
-              availability:
-                p.availability === "in_stock"
-                  ? "https://schema.org/InStock"
-                  : p.availability === "limited"
-                    ? "https://schema.org/LimitedAvailability"
-                    : "https://schema.org/OutOfStock",
-              itemCondition: "https://schema.org/NewCondition",
-              url,
-              areaServed: { "@type": "Country", name: "Bangladesh" },
-              seller: { "@type": "Organization", name: "SoftProPay" },
-              availableChannel: {
-                "@type": "ServiceChannel",
-                serviceType: "Digital delivery via WhatsApp, Telegram or email",
-                serviceSmsNumber: "+8801734222467",
-              },
-              ...(p.refundPolicy
-                ? {
-                    hasMerchantReturnPolicy: {
-                      "@type": "MerchantReturnPolicy",
-                      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                      merchantReturnDays: 7,
-                      returnMethod: "https://schema.org/ReturnByMail",
-                      returnFees: "https://schema.org/FreeReturn",
-                    },
-                  }
-                : {}),
-            },
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://softpropay.lovable.app/" },
-              { "@type": "ListItem", position: 2, name: "Products", item: "https://softpropay.lovable.app/products" },
-              { "@type": "ListItem", position: 3, name: p.title, item: url },
-            ],
-          }),
-        },
-      ],
+      scripts: [jsonLdScript(getProductGraph(p, desc))],
     };
   },
   component: ProductDetailPage,

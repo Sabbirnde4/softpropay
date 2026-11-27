@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShoppingBag, PackageCheck, MessageCircle, Wallet, CreditCard, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { canonicalUrl, getPageGraph, jsonLdScript, ENTITY_IDS } from "@/lib/schema";
 
 const steps = [
   { icon: ShoppingBag, title: "Select a product", desc: "Browse our catalog of authorized digital products and choose one." },
@@ -13,7 +14,7 @@ const steps = [
 
 export const Route = createFileRoute("/how-to-order")({
   head: () => {
-    const url = "https://softpropay.lovable.app/how-to-order";
+    const url = canonicalUrl("/how-to-order");
     const title = "How to Order — Step-by-Step Guide | SoftProPay";
     const description =
       "Order digital products from SoftProPay in 6 steps: pick a product, message us, pay via bKash/Nagad/Rocket Send Money, get instant delivery.";
@@ -30,15 +31,15 @@ export const Route = createFileRoute("/how-to-order")({
         { name: "twitter:description", content: description },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
+      scripts: [jsonLdScript([
+          ...getPageGraph("/how-to-order", title, description, "WebPage", `${url}#how-to`),
+          {
             "@type": "HowTo",
+            "@id": `${url}#how-to`,
             name: "How to order digital products from SoftProPay",
             description,
-            totalTime: "PT15M",
+            publisher: { "@id": ENTITY_IDS.store },
+            mainEntityOfPage: { "@id": `${url}#webpage` },
             step: steps.map((s, i) => ({
               "@type": "HowToStep",
               position: i + 1,
@@ -46,9 +47,8 @@ export const Route = createFileRoute("/how-to-order")({
               text: s.desc,
               url: `${url}#step-${i + 1}`,
             })),
-          }),
-        },
-      ],
+          },
+      ])],
     };
   },
   component: HowToOrderPage,
@@ -64,7 +64,7 @@ function HowToOrderPage() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {steps.map((s, i) => (
-          <div key={s.title} className="rounded-2xl border bg-card p-5">
+          <div key={s.title} id={`step-${i + 1}`} className="rounded-2xl border bg-card p-5">
             <div className="flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-xl bg-primary text-primary-foreground"><s.icon className="h-5 w-5" /></div>
               <div className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Step {i + 1}</div>

@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/co
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Filter, Search, SlidersHorizontal, PackageX } from "lucide-react";
 import { RouteError } from "@/components/shared/RouteError";
+import { canonicalUrl, getCatalogGraph, jsonLdScript } from "@/lib/schema";
 
 
 const searchSchema = z.object({
@@ -40,16 +41,10 @@ export const Route = createFileRoute("/products/")({
   },
 
   head: ({ loaderData }) => {
-    const url = "https://softpropay.lovable.app/products";
+    const url = canonicalUrl("/products");
     const title = "All Digital Products & Subscriptions | SoftProPay";
     const description = "Browse all digital products: ChatGPT Plus, Claude Pro, Windows 11 keys, Coursera Plus, and more. Instant delivery in Bangladesh with bKash/Nagad/Rocket.";
     const products = loaderData?.products ?? [];
-    const itemList = products.slice(0, 50).map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: p.title,
-      url: `https://softpropay.lovable.app/products/${p.slug}`,
-    }));
     return {
       meta: [
         { title },
@@ -60,21 +55,10 @@ export const Route = createFileRoute("/products/")({
         { property: "og:type", content: "website" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: itemList.length
-        ? [
-            {
-              type: "application/ld+json",
-              children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "ItemList",
-                name: "SoftProPay Catalog",
-                itemListElement: itemList,
-              }),
-            },
-          ]
-        : undefined,
+      scripts: [jsonLdScript(getCatalogGraph(products, title, description))],
     };
   },
 });

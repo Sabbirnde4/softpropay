@@ -40,6 +40,7 @@ import { useReferral } from "@/store/referral";
 import { Toaster } from "@/components/ui/sonner";
 import { loadAnalytics, trackPageView } from "@/lib/analytics";
 import { captureAttribution } from "@/lib/utm";
+import { getSiteGraph, jsonLdScript } from "@/lib/schema";
 
 function NotFoundComponent() {
   return (
@@ -144,70 +145,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           FONT_CSS,
         )};l.media='print';l.onload=function(){l.media='all'};document.head.appendChild(l)})();`,
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "SoftProPay",
-          url: "https://softpropay.lovable.app",
-          logo: "https://softpropay.lovable.app/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png",
-          areaServed: "BD",
-          contactPoint: [{
-            "@type": "ContactPoint",
-            contactType: "customer support",
-            telephone: "+8801734222467",
-            availableLanguage: ["en", "bn"],
-            areaServed: "BD",
-          }],
-          sameAs: ["https://facebook.com/", "https://instagram.com/", "https://t.me/Sabbirnde"],
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "SoftProPay",
-          url: "https://softpropay.lovable.app",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: "https://softpropay.lovable.app/products?q={search_term_string}",
-            "query-input": "required name=search_term_string",
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: "SoftProPay",
-          url: "https://softpropay.lovable.app",
-          logo: "https://softpropay.lovable.app/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png",
-          image: "https://softpropay.lovable.app/__l5e/assets-v1/4450f8c2-e7a9-4b4f-945c-cf0d8099b5d4/softpropay-logo.png",
-          telephone: "+8801734222467",
-          email: "support@softpropay.com",
-          areaServed: { "@type": "Country", name: "Bangladesh" },
-          address: {
-            "@type": "PostalAddress",
-            addressCountry: "BD",
-            addressLocality: "Bangladesh",
-          },
-          contactPoint: {
-            "@type": "ContactPoint",
-            contactType: "customer support",
-            telephone: "+8801734222467",
-            availableLanguage: ["en", "bn"],
-            areaServed: "BD",
-          },
-          sameAs: ["https://facebook.com/", "https://instagram.com/", "https://t.me/Sabbirnde"],
-          openingHours: "Mo-Su 10:00-23:00",
-          priceRange: "৳",
-          paymentAccepted: "bKash, Nagad, Rocket",
-          currenciesAccepted: "BDT",
-        }),
-      },
+      jsonLdScript(getSiteGraph(logoUrl)),
     ],
   }),
   shellComponent: RootShell,

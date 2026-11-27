@@ -4,10 +4,11 @@ import { faqs } from "@/data/faqs";
 import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Search } from "lucide-react";
+import { canonicalUrl, getPageGraph, jsonLdScript } from "@/lib/schema";
 
 export const Route = createFileRoute("/faq")({
   head: () => {
-    const url = "https://softpropay.lovable.app/faq";
+    const url = canonicalUrl("/faq");
     const title = "FAQ — Ordering, Payment & Delivery | SoftProPay";
     const description = "Answers about ordering, bKash/Nagad/Rocket payment, digital delivery times, refunds and warranty from SoftProPay.";
     return {
@@ -17,20 +18,18 @@ export const Route = createFileRoute("/faq")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
+      scripts: [jsonLdScript(getPageGraph("/faq", title, description, "FAQPage").map((page) => ({
+          ...page,
           mainEntity: faqs.slice(0, 20).map((f) => ({
             "@type": "Question",
             name: f.question,
             acceptedAnswer: { "@type": "Answer", text: f.answer },
           })),
-        }),
-      }],
+        })))],
     };
   },
   component: FAQPage,

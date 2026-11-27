@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { paymentMethods } from "@/data/paymentMethods";
 import { CopyButton } from "@/components/shared/CopyButton";
 import { AlertTriangle, ShieldAlert } from "lucide-react";
+import { canonicalUrl, getPageGraph, jsonLdScript } from "@/lib/schema";
 
 export const Route = createFileRoute("/payment-guide")({
   head: () => {
-    const url = "https://softpropay.lovable.app/payment-guide";
+    const url = canonicalUrl("/payment-guide");
     const title = "bKash, Nagad & Rocket Payment Guide | SoftProPay";
     const description =
       "Step-by-step Send Money payment guide for SoftProPay orders. Pay safely with bKash, Nagad or Rocket, then share your Transaction ID for fast verification and delivery.";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/payment-guide")({
         { name: "twitter:description", content: description },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [jsonLdScript(getPageGraph("/payment-guide", title, description))],
     };
   },
   component: PaymentGuide,

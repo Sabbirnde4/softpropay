@@ -9,6 +9,7 @@ import { RouteError } from "@/components/shared/RouteError";
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
+import { canonicalUrl, getPageGraph, jsonLdScript, ENTITY_IDS } from "@/lib/schema";
 
 // Explicit icon map — avoids `import * as Icons from "lucide-react"`, which would
 // pull ~1,500 icons into the homepage bundle (huge parse/eval cost on first paint).
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/")({
   },
 
   head: () => {
-    const url = "https://softpropay.lovable.app/";
+    const url = canonicalUrl("/");
     const title = "SoftProPay — Buy ChatGPT, Claude & Windows in BD";
     const description = "Trusted Bangladesh store for ChatGPT Plus, Claude Pro, Windows 11, Coursera Plus and more. Instant digital delivery. Pay via bKash, Nagad, Rocket.";
     return {
@@ -54,8 +55,10 @@ export const Route = createFileRoute("/")({
         { property: "og:type", content: "website" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [jsonLdScript(getPageGraph("/", title, description, "WebPage", ENTITY_IDS.store))],
     };
   },
 });
