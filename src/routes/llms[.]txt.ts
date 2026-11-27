@@ -47,6 +47,7 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 - [About](https://www.softpropay.com/about): about SoftProPay
 - [How to order](https://www.softpropay.com/how-to-order): step-by-step ordering guide
 - [Payment guide](https://www.softpropay.com/payment-guide): bKash, Nagad and Rocket instructions
+- [Subscription pricing guide (BD)](https://www.softpropay.com/subscription-pricing-bd): current subscription package prices in BDT, durations and buying considerations
 - [Track order](https://www.softpropay.com/track-order): check an order status
 - [Sitemap](https://www.softpropay.com/sitemap.xml): all indexable URLs
 

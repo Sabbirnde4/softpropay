@@ -11,3 +11,4 @@
 
 - Product direct answers use the product's existing fields and the cheapest valid package through `getProductAnswerFacts`; omit missing details so summaries do not invent commercial claims.
 - Build public JSON-LD through the browser-safe schema helpers with stable canonical entity IDs and escaped serialization; link page, product, offer, and publisher nodes rather than duplicating store identities or inventing commercial terms.
+- The subscription pricing guide derives BDT package totals from the active catalog through `subscriptionPricing`; exclude explicit one-time offers and never treat synthetic package delivery times as subscription durations.

@@ -25,6 +25,7 @@ import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as PaymentGuideRouteImport } from './routes/payment-guide'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SubscriptionPricingBdRouteImport } from './routes/subscription-pricing-bd'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TrackOrderRouteImport } from './routes/track-order'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -123,6 +124,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscriptionPricingBdRoute = SubscriptionPricingBdRouteImport.update({
+  id: '/subscription-pricing-bd',
+  path: '/subscription-pricing-bd',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SupportRoute = SupportRouteImport.update({
@@ -253,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/payment-guide': typeof PaymentGuideRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/subscription-pricing-bd': typeof SubscriptionPricingBdRoute
   '/support': typeof SupportRoute
   '/track-order': typeof TrackOrderRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -290,6 +297,7 @@ export interface FileRoutesByTo {
   '/payment-guide': typeof PaymentGuideRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/subscription-pricing-bd': typeof SubscriptionPricingBdRoute
   '/support': typeof SupportRoute
   '/track-order': typeof TrackOrderRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -328,6 +336,7 @@ export interface FileRoutesById {
   '/payment-guide': typeof PaymentGuideRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/subscription-pricing-bd': typeof SubscriptionPricingBdRoute
   '/support': typeof SupportRoute
   '/track-order': typeof TrackOrderRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -367,6 +376,7 @@ export interface FileRouteTypes {
     | '/payment-guide'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/subscription-pricing-bd'
     | '/support'
     | '/track-order'
     | '/admin'
@@ -404,6 +414,7 @@ export interface FileRouteTypes {
     | '/payment-guide'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/subscription-pricing-bd'
     | '/support'
     | '/track-order'
     | '/.mcp/list-tools'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/payment-guide'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/subscription-pricing-bd'
     | '/support'
     | '/track-order'
     | '/_authenticated/admin'
@@ -480,6 +492,7 @@ export interface RootRouteChildren {
   PaymentGuideRoute: typeof PaymentGuideRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SubscriptionPricingBdRoute: typeof SubscriptionPricingBdRoute
   SupportRoute: typeof SupportRoute
   TrackOrderRoute: typeof TrackOrderRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -605,6 +618,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscription-pricing-bd': {
+      id: '/subscription-pricing-bd'
+      path: '/subscription-pricing-bd'
+      fullPath: '/subscription-pricing-bd'
+      preLoaderRoute: typeof SubscriptionPricingBdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/support': {
@@ -807,6 +827,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentGuideRoute: PaymentGuideRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SubscriptionPricingBdRoute: SubscriptionPricingBdRoute,
   SupportRoute: SupportRoute,
   TrackOrderRoute: TrackOrderRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
