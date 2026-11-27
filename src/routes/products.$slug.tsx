@@ -188,7 +188,7 @@ function ProductDetailPage() {
   const { data: product, isLoading, isError, refetch } = useQuery({
     queryKey: ["product", slug],
     queryFn: () => fetchProductBySlug(slug),
-    initialData: loaderProduct,
+    initialData: loaderProduct ?? undefined,
     staleTime: 60_000,
   });
   const { data: allProducts = [] } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
