@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Product direct answers use the product's existing fields and the cheapest valid package through `getProductAnswerFacts`; omit missing details so summaries do not invent commercial claims.

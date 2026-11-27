@@ -26,6 +26,7 @@ import { trackAddToCart, trackBeginCheckout, trackViewItem } from "@/lib/analyti
 import { ShareBar } from "@/components/shared/ShareBar";
 import { RouteError } from "@/components/shared/RouteError";
 import { RichDescription } from "@/components/shared/RichDescription";
+import { ProductDirectAnswer } from "@/components/product/ProductDirectAnswer";
 
 
 export const Route = createFileRoute("/products/$slug")({
@@ -317,6 +318,11 @@ function ProductDetailPage() {
           <span className="text-foreground">{product.title}</span>
         </nav>
 
+        <header className="mb-6 min-w-0">
+          <h1 className="break-words text-xl font-bold leading-tight sm:text-2xl md:text-3xl">{product.title}</h1>
+          <ProductDirectAnswer product={product} />
+        </header>
+
         <div className="grid grid-cols-1 gap-6">
           <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-accent to-muted p-3 sm:p-5">
 
@@ -347,9 +353,7 @@ function ProductDetailPage() {
                 </span>
               )}
             </div>
-            <h1 className="text-xl font-bold leading-tight sm:text-2xl md:text-3xl">{product.title}</h1>
             <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.shortDescription}</p>
 
             {/* Price & trust block — consolidated */}
             <div className="mt-4 rounded-2xl border bg-gradient-to-br from-primary/5 to-transparent p-4">
@@ -387,12 +391,14 @@ function ProductDetailPage() {
               </div>
             </div>
 
+            <div id="product-packages" className="scroll-mt-24">
             <PackageSelector
               packages={product.packages}
               selectedId={pkgId}
               bestValueId={bestValueId}
               onSelect={setPkgId}
             />
+            </div>
 
             <div className="mt-5 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
               <InfoCell icon={Monitor} label="Devices" value={product.supportedDevices.join(", ")} />
