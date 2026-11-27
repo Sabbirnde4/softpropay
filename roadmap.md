@@ -9,3 +9,12 @@
 - [x] Create an answer-first Bangladesh subscription guide with current package prices and product links.
 - [x] Add guide metadata, connected structured data, and site/crawler links.
 - [x] Test pricing selection and verify desktop/mobile reading and product navigation.
+
+# Off-page entity signals
+
+- [x] Audit existing public mentions and citation destinations.
+- [x] Prepare factual profile copy, outreach drafts, AI discovery prompts, and a citation tracker.
+- [x] Verify materials and canonical links; the preview guide works, but the live guide is 404 until publication.
+- [x] Incorporate the owner's confirmed Telegram identity, @Sabbirnde, into citation materials; it is already linked in the site's entity graph.
+- [ ] Publish the current site before pricing-guide outreach — blocked on publication approval.
+- [ ] Publish external profiles/outreach — blocked on external account access/approval and owner-confirmed Facebook/LinkedIn or additional Telegram profile URLs.
