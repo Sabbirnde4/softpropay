@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGridSkeleton } from "@/components/product/ProductCardSkeleton";
 import { RouteError } from "@/components/shared/RouteError";
 
-import { fetchHomeProducts, fetchCategories } from "@/data/productsApi";
+import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
 
@@ -27,21 +27,16 @@ export const Route = createFileRoute("/")({
     <RouteError error={error} reset={reset} boundary="home" />
   ),
   loader: async ({ context }) => {
-    // Await both so the SSR HTML and the client's first render see the same data
-    // (fire-and-forget prefetch causes hydration mismatches — the server renders
-    // empty lists while the client hydrates with cached data).
-    // If the backend is briefly unreachable, render the shell with no data and
-    // let the client-side query retry — never 500 the whole page.
+    // Load only the small category list for the first screen. The full product
+    // catalog loads independently below the hero so it cannot delay first paint.
     try {
-      const [home, categories] = await Promise.all([
-        context.queryClient.ensureQueryData({ queryKey: ["home-products"], queryFn: fetchHomeProducts }),
-        context.queryClient.ensureQueryData({ queryKey: ["categories"], queryFn: fetchCategories }),
-      ]);
-      // Returned to the client so the hydrating render starts from the same data
-      // the server rendered (the query cache itself is not dehydrated).
-      return { home, categories };
+      const categories = await context.queryClient.ensureQueryData({
+        queryKey: ["categories"],
+        queryFn: fetchCategories,
+      });
+      return { categories };
     } catch {
-      return { home: null, categories: [] };
+      return { categories: [] };
     }
   },
 
@@ -69,23 +64,16 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const initial = Route.useLoaderData();
-  const { data: home, isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({
-    queryKey: ["home-products"],
-    queryFn: fetchHomeProducts,
-    // When SSR failed (loader returned null), don't seed initialData so the
-    // client fetches fresh data instead of showing an empty page.
-    initialData: initial?.home ?? undefined,
-    staleTime: 60_000,
+  const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProducts,
   });
 
-  const products = home?.products ?? [];
   const { data: categories = [] } = useQuery({
     queryKey: ["categories"],
     queryFn: fetchCategories,
     initialData: initial?.categories,
   });
-  const featured = products.filter((p) => p.isFeatured);
-  const sellers = products.filter((p) => p.isBestSeller);
 
 
   return (
@@ -134,6 +122,37 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Full catalog */}
+      <section className="container-page py-10 sm:py-12">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">All products</h2>
+            <p className="text-sm text-muted-foreground">Browse every available digital product.</p>
+          </div>
+          <p className="shrink-0 text-sm text-muted-foreground">
+            {productsLoading ? "Loading products…" : `${products.length} products`}
+          </p>
+        </div>
+        {productsLoading ? (
+          <ProductGridSkeleton count={8} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
+        ) : productsError ? (
+          <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-6 text-center">
+            <p className="text-sm font-medium text-destructive">Couldn't load products right now.</p>
+            <Button onClick={() => refetchProducts()} variant="outline" size="sm" className="mt-3">Try again</Button>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="rounded-2xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+            No products are available right now.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Categories */}
       <section className="container-page py-12 cv-auto">
         <div className="mb-6 flex items-end justify-between gap-4">
@@ -164,53 +183,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Popular */}
-      <section className="container-page py-8 cv-auto">
-
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Popular products</h2>
-            <p className="text-sm text-muted-foreground">Trusted picks from our catalog.</p>
-          </div>
-          <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
-        </div>
-        {productsLoading ? (
-          <ProductGridSkeleton count={8} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
-        ) : productsError ? (
-          <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-6 text-center">
-            <p className="text-sm font-medium text-destructive">Couldn't load products right now.</p>
-            <Button onClick={() => refetchProducts()} variant="outline" size="sm" className="mt-3">Try again</Button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {featured.slice(0, 8).map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Best sellers */}
-      <section className="container-page py-8 cv-auto">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Best sellers</h2>
-            <p className="text-sm text-muted-foreground">Customer favorites this month.</p>
-          </div>
-          <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
-        </div>
-        {productsLoading ? (
-          <ProductGridSkeleton count={4} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
-        ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {sellers.slice(0, 4).map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        )}
-      </section>
-
-
       {/* CTA */}
       <section className="container-page pb-16 cv-auto">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-8 text-center text-primary-foreground shadow-elegant sm:p-12">
@@ -236,7 +208,6 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <p className="pb-8 text-center text-xs text-muted-foreground">{home?.total ?? products.length} products in catalog</p>
 
     </div>
   );
