@@ -30,3 +30,9 @@
 - [x] Refine product imagery, typography, package choices, and purchasing controls while preserving the single-column layout.
 - [x] Remove empty description/policy sections and simplify repeated visual framing.
 - [x] Verify Canva and CapCut pages on desktop/mobile, package selection, and actual checkout price/quantity; 19 related tests passed.
+
+# Consistent related-product cards
+
+- [x] Match shared card typography and actions to the supplied reference.
+- [x] Use width-aware grids across the homepage, catalog, and all related-product sections.
+- [x] Verify desktop/mobile cards, loaded photos, and related-product navigation; 19 existing tests passed.

@@ -444,17 +444,17 @@ function ProductDetailPage() {
           </aside>}
         </div>
 
-        {/* Related */}
+      </div>
+
+        {/* Recommendations use the catalog width, not the narrow detail column. */}
         {related.length > 0 && (
-          <section className="mt-12">
-            <h2 className="mb-4 text-xl font-bold">Related products</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <section aria-labelledby="related-products-heading" className="container-page mt-12">
+            <h2 id="related-products-heading" className="mb-6 text-xl font-bold sm:text-2xl">Related products</h2>
+            <div className="product-grid">
               {related.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
           </section>
         )}
-      </div>
-
       <StickyBuyBar pkg={pkg} qty={qty} message={message} onBuyNow={handleBuyNow} />
     </div>
   );

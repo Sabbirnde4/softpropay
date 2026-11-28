@@ -137,7 +137,7 @@ function HomePage() {
           </p>
         </div>
         {productsLoading ? (
-          <ProductGridSkeleton count={8} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
+          <ProductGridSkeleton count={8} className="product-grid" />
         ) : productsError ? (
           <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-6 text-center">
             <p className="text-sm font-medium text-destructive">Couldn't load products right now.</p>
@@ -148,7 +148,7 @@ function HomePage() {
             No products are available right now.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="product-grid">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

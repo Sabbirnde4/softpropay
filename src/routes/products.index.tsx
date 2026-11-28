@@ -181,12 +181,12 @@ function ProductsPage() {
         <aside className="hidden lg:block">
           <div className="sticky top-24 rounded-2xl border bg-card p-4">{FiltersPanel}</div>
         </aside>
-        <div>
+        <div className="min-w-0">
           <div className="mb-3 text-sm text-muted-foreground">
             {productsLoading ? "Loading products…" : `${filtered.length} products`}
           </div>
           {productsLoading ? (
-            <ProductGridSkeleton count={6} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" />
+            <ProductGridSkeleton count={6} className="product-grid" />
           ) : filtered.length === 0 ? (
             <div className="grid place-items-center rounded-2xl border bg-card py-16 text-center">
               <PackageX className="mb-3 h-10 w-10 text-muted-foreground" />
@@ -194,7 +194,7 @@ function ProductsPage() {
               <p className="mt-1 text-sm text-muted-foreground">Try adjusting your search or reset filters.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="product-grid">
               {filtered.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
