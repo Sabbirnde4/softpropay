@@ -13,6 +13,7 @@ function mapPackage(p: DbPackage): ProductPackage {
     price: Number(p.price),
     originalPrice: p.original_price != null ? Number(p.original_price) : undefined,
     description: p.description ?? undefined,
+    accountType: p.account_type === "shared" || p.account_type === "personal" ? p.account_type : undefined,
   };
 }
 
@@ -153,7 +154,7 @@ export async function fetchProducts(): Promise<Product[]> {
     const [{ data: rows, error }, { data: cats, error: catErr }] = await Promise.all([
       supabase
         .from("products")
-        .select(`${CARD_COLUMNS}, product_packages(id,name,duration,price,original_price)`)
+        .select(`${CARD_COLUMNS}, product_packages(id,name,duration,price,original_price,account_type)`)
         .eq("active", true)
         .order("created_at", { ascending: false }),
       supabase.from("categories").select("id,slug,name"),
@@ -177,7 +178,7 @@ export async function fetchHomeProducts(): Promise<{ products: Product[]; total:
     const [{ data: rows, error }, { data: cats, error: catErr }, { count }] = await Promise.all([
       supabase
         .from("products")
-        .select(`${CARD_COLUMNS}, product_packages(id,name,duration,price,original_price)`)
+        .select(`${CARD_COLUMNS}, product_packages(id,name,duration,price,original_price,account_type)`)
         .eq("active", true)
         .or("is_featured.eq.true,is_best_seller.eq.true")
         .order("created_at", { ascending: false })

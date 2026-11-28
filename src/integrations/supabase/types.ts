@@ -311,6 +311,7 @@ export type Database = {
       }
       product_packages: {
         Row: {
+          account_type: string | null
           created_at: string
           description: string | null
           duration: string
@@ -322,6 +323,7 @@ export type Database = {
           sort_order: number
         }
         Insert: {
+          account_type?: string | null
           created_at?: string
           description?: string | null
           duration: string
@@ -333,6 +335,7 @@ export type Database = {
           sort_order?: number
         }
         Update: {
+          account_type?: string | null
           created_at?: string
           description?: string | null
           duration?: string

@@ -31,6 +31,7 @@ type PackageForm = {
   duration: string;
   price: number;
   original_price: number | null;
+  account_type?: "shared" | "personal" | null;
   description: string;
   sort_order: number;
 };
@@ -241,6 +242,7 @@ function ProductsAdmin() {
         duration: p.duration || "",
         price: Number(p.price) || 0,
         original_price: p.original_price != null ? Number(p.original_price) : null,
+        account_type: p.account_type ?? null,
         description: p.description || null,
         sort_order: i,
       };
@@ -315,6 +317,7 @@ function ProductsAdmin() {
         duration: pk.duration ?? "",
         price: Number(pk.price),
         original_price: pk.original_price != null ? Number(pk.original_price) : null,
+        account_type: pk.account_type ?? null,
         description: pk.description ?? "",
         sort_order: pk.sort_order ?? 0,
       }));
@@ -483,6 +486,7 @@ function ProductsAdmin() {
                         <div className="space-y-1"><Label className="text-xs">Duration label</Label><Input value={p.duration} onChange={(e) => updatePackage(idx, { duration: e.target.value })} placeholder="e.g. 30 days" /></div>
                         <div className="space-y-1"><Label className="text-xs">Price (BDT)</Label><Input type="number" inputMode="decimal" value={p.price} onChange={(e) => updatePackage(idx, { price: Number(e.target.value) })} /></div>
                         <div className="space-y-1"><Label className="text-xs">Original price</Label><Input type="number" inputMode="decimal" value={p.original_price ?? ""} onChange={(e) => updatePackage(idx, { original_price: e.target.value ? Number(e.target.value) : null })} /></div>
+                        <div className="space-y-1"><Label className="text-xs" htmlFor={`pkg-acct-${idx}`}>Account type</Label><select id={`pkg-acct-${idx}`} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm" value={p.account_type ?? ""} onChange={(e) => updatePackage(idx, { account_type: e.target.value === "shared" || e.target.value === "personal" ? e.target.value : null })}><option value="">Not stated</option><option value="personal">Personal</option><option value="shared">Shared</option></select></div>
                         <div className="space-y-1 md:col-span-2"><Label className="text-xs">Description</Label><Input value={p.description} onChange={(e) => updatePackage(idx, { description: e.target.value })} placeholder="Optional note" /></div>
                       </div>
                       <Button type="button" size="icon" variant="ghost" className="text-destructive" onClick={() => removePackage(idx)}>

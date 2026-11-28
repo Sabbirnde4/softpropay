@@ -5,6 +5,7 @@ export interface ProductPackage {
   price: number;
   originalPrice?: number;
   description?: string;
+  accountType?: "shared" | "personal";
 }
 
 export interface Product {

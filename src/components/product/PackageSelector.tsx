@@ -48,6 +48,11 @@ export function PackageSelector({ packages, selectedId, bestValueId, onSelect }:
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="break-words text-sm font-semibold">{p.name}</span>
+                  {p.accountType && (
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${p.accountType === "personal" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}`}>
+                      {p.accountType === "personal" ? "Personal account" : "Shared account"}
+                    </span>
+                  )}
                   {isBest && (
                     <span className="text-[10px] font-semibold text-primary">
                       Best value
