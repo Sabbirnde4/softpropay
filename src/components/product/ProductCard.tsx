@@ -41,7 +41,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
 
 
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block" aria-label={product.title}>
         <div className="relative aspect-[16/9] overflow-hidden bg-card">
           <ProductLogo
@@ -54,62 +54,62 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
 
 
           {product.badge && (
-            <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-gradient-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
+            <span className="absolute left-1.5 top-1.5 z-10 max-w-[70%] truncate rounded-full bg-gradient-primary px-1.5 py-0.5 text-[9px] sm:left-2.5 sm:top-2.5 sm:px-2 sm:text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-soft">
               {product.badge}
             </span>
           )}
           {product.discountPercentage ? (
-            <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-destructive px-2 py-0.5 text-[10px] font-bold text-destructive-foreground shadow-soft">
+            <span className="absolute right-1.5 top-1.5 z-10 rounded-full bg-destructive px-1.5 py-0.5 text-[9px] sm:right-2.5 sm:top-2.5 sm:px-2 sm:text-[10px] font-bold text-destructive-foreground shadow-soft">
               -{product.discountPercentage}%
             </span>
           ) : null}
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex min-w-0 items-center gap-2 text-xs font-medium uppercase text-muted-foreground">
+      <div className="flex flex-1 flex-col gap-1.5 p-3 sm:gap-3 sm:p-5">
+        <div className="flex min-w-0 items-center gap-1 text-[10px] font-medium uppercase sm:gap-2 sm:text-xs text-muted-foreground">
           <span className="min-w-0 flex-1 truncate">{product.brand}</span>
           {product.isVerified && (
             <span className="inline-flex shrink-0 items-center gap-1 text-primary">
               <ShieldCheck className="h-3 w-3" />
-              <span>Verified</span>
+              <span className="sr-only sm:not-sr-only">Verified</span>
             </span>
           )}
         </div>
 
-        <Link to="/products/$slug" params={{ slug: product.slug }} className="line-clamp-2 text-lg font-semibold leading-snug hover:text-primary">
+        <Link to="/products/$slug" params={{ slug: product.slug }} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-primary sm:text-lg">
           {product.title}
         </Link>
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{product.shortDescription}</p>
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <RatingStars rating={product.rating} count={product.reviewCount} />
+        <p className="hidden line-clamp-2 text-sm leading-relaxed text-muted-foreground sm:block">{product.shortDescription}</p>
+        <div className="mt-0.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:mt-1">
+          <div className="hidden sm:block"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
           <div className="flex flex-wrap items-baseline gap-1.5 tabular-nums">
-            <span className="text-2xl font-bold text-primary">{formatCurrency(product.startingPrice)}</span>
+            <span className="text-lg font-bold text-primary sm:text-2xl">{formatCurrency(product.startingPrice)}</span>
             {product.originalPrice && (
               <span className="text-xs text-muted-foreground line-through">{formatCurrency(product.originalPrice)}</span>
             )}
           </div>
         </div>
         {product.isInstantDelivery && (
-          <div className="flex items-center gap-1 text-xs text-success"><Zap className="h-3.5 w-3.5" /> Instant delivery</div>
+          <div className="flex items-center gap-1 text-[11px] text-success sm:text-xs"><Zap className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">Instant delivery</span></div>
         )}
 
-        <div className="mt-auto grid gap-2 pt-3">
-          <Button asChild className="h-11 w-full">
-            <Link to="/products/$slug" params={{ slug: product.slug }} aria-label={`View details for ${product.title}`}>View details</Link>
+        <div className="mt-auto grid grid-cols-2 gap-1.5 pt-2 sm:grid-cols-1 sm:gap-2 sm:pt-3">
+          <Button asChild className="col-span-2 h-10 w-full px-2 text-sm sm:col-span-1 sm:h-11">
+            <Link to="/products/$slug" params={{ slug: product.slug }} aria-label={`View details for ${product.title}`}><span className="sm:hidden">View</span><span className="hidden sm:inline">View details</span></Link>
           </Button>
 
-          <div className="grid grid-cols-2 gap-2">
-              <Button asChild variant="whatsapp" className="h-11 min-w-0 w-full gap-1.5 px-2 text-sm">
+          <div className="contents sm:grid sm:grid-cols-2 sm:gap-2">
+              <Button asChild variant="whatsapp" className="h-10 w-full min-w-0 gap-1.5 px-0 text-sm sm:h-11 sm:px-2">
                 <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${product.title} on WhatsApp`}>
                 <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                <span className="truncate">WhatsApp</span>
+                <span className="hidden truncate sm:inline">WhatsApp</span>
                 </a>
               </Button>
-              <Button asChild variant="telegram" className="h-11 min-w-0 w-full gap-1.5 px-2 text-sm">
+              <Button asChild variant="telegram" className="h-10 w-full min-w-0 gap-1.5 px-0 text-sm sm:h-11 sm:px-2">
                 <a href={telegramLink(message)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${product.title} on Telegram`}>
                 <TelegramIcon className="h-4 w-4 shrink-0" />
-                <span className="truncate">Telegram</span>
+                <span className="hidden truncate sm:inline">Telegram</span>
                 </a>
               </Button>
           </div>

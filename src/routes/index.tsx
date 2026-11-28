@@ -172,8 +172,8 @@ function HomePage() {
 
       {/* Full catalog */}
       <section className="container-page py-10 sm:py-12">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
+        <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+          <div className="min-w-0">
             <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">All products</h2>
             <p className="text-sm text-muted-foreground">Browse every available digital product.</p>
           </div>
