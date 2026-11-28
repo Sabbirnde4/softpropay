@@ -1,4 +1,5 @@
-import { Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { ProductPackage } from "@/types";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { computePackagePricing } from "@/lib/pricing";
@@ -12,9 +13,9 @@ type Props = {
 
 export function PackageSelector({ packages, selectedId, bestValueId, onSelect }: Props) {
   return (
-    <div className="mt-6">
+    <div className="mt-7">
       <div className="mb-3 flex items-center justify-between">
-        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Choose your package</div>
+        <h2 className="text-base font-semibold">Choose your package</h2>
         {packages.length > 1 && (
           <div className="text-[10px] font-medium text-muted-foreground">{packages.length} options</div>
         )}
@@ -22,17 +23,18 @@ export function PackageSelector({ packages, selectedId, bestValueId, onSelect }:
       <div className="space-y-2.5">
         {packages.map((p) => {
           const isBest = p.id === bestValueId;
-          const isSelected = selectedId === p.id;
+          const isSelected = (selectedId ?? packages[0]?.id) === p.id;
           const { original, savingsPct } = computePackagePricing(p);
           return (
-            <button
+            <Button
+              variant="outline"
               key={p.id}
               type="button"
               onClick={() => onSelect(p.id)}
               aria-pressed={isSelected}
-              className={`relative flex w-full items-center gap-3 rounded-xl border-2 p-3.5 text-left transition ${
+              className={`relative flex h-auto min-h-24 w-full items-center justify-start gap-3 whitespace-normal rounded-lg border p-4 text-left shadow-none transition ${
                 isSelected
-                  ? "border-primary bg-primary/5 shadow-sm"
+                  ? "border-primary bg-accent text-foreground ring-1 ring-primary"
                   : "border-border bg-card hover:border-primary/40"
               }`}
             >
@@ -41,29 +43,28 @@ export function PackageSelector({ packages, selectedId, bestValueId, onSelect }:
                   isSelected ? "border-primary bg-primary" : "border-muted-foreground/40"
                 }`}
               >
-                {isSelected && <span className="h-2 w-2 rounded-full bg-primary-foreground" />}
+                {isSelected && <Check className="h-3 w-3 text-primary-foreground" />}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-sm font-semibold">{p.name}</span>
+                  <span className="break-words text-sm font-semibold">{p.name}</span>
                   {isBest && (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary-foreground">
-                      <Sparkles className="h-2.5 w-2.5" /> Best value
+                    <span className="text-[10px] font-semibold text-primary">
+                      Best value
                     </span>
                   )}
                 </div>
-                <div className="mt-0.5 text-xs text-muted-foreground">{p.duration}</div>
+                {p.duration.trim() && <div className="mt-1 text-xs font-normal text-muted-foreground">{p.duration}</div>}
               </div>
               <div className="shrink-0 text-right">
-                <div className="text-sm font-bold text-primary">{formatCurrency(p.price)}</div>
+                <div className="text-base font-bold tabular-nums text-foreground">{formatCurrency(p.price)}</div>
                 {original && (
                   <div className="text-[10px] leading-tight">
                     <span className="text-muted-foreground line-through">{formatCurrency(original)}</span>
-                    {savingsPct > 0 && <span className="ml-1 font-bold text-success">-{savingsPct}%</span>}
                   </div>
                 )}
               </div>
-            </button>
+            </Button>
           );
         })}
       </div>

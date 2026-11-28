@@ -24,3 +24,9 @@
 - [x] Add server-side AI Gateway answers grounded in current catalog and verified payment information.
 - [x] Add a pricing-guide conversation with product sources and WhatsApp/Telegram purchase handoffs.
 - [x] Test factual grounding and handoff rules (17 tests passed); verify real pricing/payment/purchase questions, both handoff buttons, and connection-failure recovery on desktop/mobile.
+
+# Product-page design refinement
+
+- [x] Refine product imagery, typography, package choices, and purchasing controls while preserving the single-column layout.
+- [x] Remove empty description/policy sections and simplify repeated visual framing.
+- [x] Verify Canva and CapCut pages on desktop/mobile, package selection, and actual checkout price/quantity; 19 related tests passed.

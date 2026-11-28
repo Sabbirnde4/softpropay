@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Copy, Check } from "lucide-react";
+import { Copy, Check, Share2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { withUtm } from "@/lib/utm";
@@ -8,6 +9,7 @@ type Props = {
   url: string; // absolute URL to share
   title: string;
   text?: string;
+  compact?: boolean;
 };
 
 /**
@@ -15,7 +17,7 @@ type Props = {
  * WhatsApp, Messenger, Facebook, Telegram, plus Copy link.
  * Every outgoing link is tagged with utm so we can measure viral spread.
  */
-export function ShareBar({ url, title, text }: Props) {
+export function ShareBar({ url, title, text, compact = false }: Props) {
   const [copied, setCopied] = useState(false);
   const message = text ?? title;
 
@@ -49,6 +51,14 @@ export function ShareBar({ url, title, text }: Props) {
   const msg = `https://www.facebook.com/dialog/send?link=${encodeURIComponent(withUtm(url, "messenger"))}&app_id=140586622674265&redirect_uri=${encodeURIComponent(url)}`;
 
   const btn = "inline-flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-accent sm:text-xs";
+
+  if (compact) return <div className="flex flex-wrap items-center gap-1">
+    <span className="mr-2 text-xs text-muted-foreground">Share product</span>
+    <Button variant="ghost" size="icon" title="Share product" aria-label="Share product" onClick={share}><Share2 /></Button>
+    <Button asChild variant="ghost" size="icon"><a href={wa} target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" aria-label="Share on WhatsApp"><WhatsAppIcon className="text-whatsapp" /></a></Button>
+    <Button asChild variant="ghost" size="icon"><a href={tg} target="_blank" rel="noopener noreferrer" title="Share on Telegram" aria-label="Share on Telegram"><TelegramIcon className="text-telegram" /></a></Button>
+    <Button variant="ghost" size="icon" title={copied ? "Link copied" : "Copy product link"} aria-label={copied ? "Link copied" : "Copy product link"} onClick={copy}>{copied ? <Check className="text-success" /> : <Copy />}</Button>
+  </div>;
 
   return (
     <div className="flex flex-wrap items-center gap-2">

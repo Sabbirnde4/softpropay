@@ -10,10 +10,10 @@ export function ProductDirectAnswer({ product }: { product: Product }) {
     : null;
 
   return (
-    <section aria-labelledby="product-answer-heading" className="mt-4 border-l-2 border-primary bg-accent/40 px-4 py-3 sm:px-5">
-      <h2 id="product-answer-heading" className="text-base font-semibold">What does {product.title} cost?</h2>
+    <section aria-labelledby="product-answer-heading" className="mt-5 border-t border-border pt-5">
+      <h2 id="product-answer-heading" className="text-sm font-semibold">What does {product.title} cost?</h2>
       {product.shortDescription.trim() && (
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground">{product.shortDescription}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{product.shortDescription}</p>
       )}
       <p className="mt-2 text-sm leading-relaxed">
         {price && cheapestPackage ? (
@@ -22,7 +22,7 @@ export function ProductDirectAnswer({ product }: { product: Product }) {
         {!available ? "Currently out of stock." : product.availability === "limited" ? "Limited availability." : "Available to order."}
       </p>
       {details.length > 0 && (
-        <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
           {details.map(({ label, value }) => (
             <div key={label} className="min-w-0 max-w-full">
               <dt className="text-xs text-muted-foreground">{label}</dt>

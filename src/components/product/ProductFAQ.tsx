@@ -3,10 +3,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 export function ProductFAQ({ productTitle }: { productTitle: string }) {
   return (
-    <section className="mt-6 rounded-2xl border bg-card p-6">
+    <section className="border-t border-border py-8">
       <div className="mb-3 flex items-center gap-2">
         <HelpCircle className="h-5 w-5 text-primary" />
-        <h2 className="text-lg font-bold">Frequently asked questions</h2>
+        <h2 className="text-xl font-bold">Frequently asked questions</h2>
       </div>
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="faq-delivery">

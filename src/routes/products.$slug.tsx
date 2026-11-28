@@ -249,60 +249,62 @@ function ProductDetailPage() {
 
   return (
     <div className="pb-28 lg:pb-10">
-      <div className="container-page pt-6">
-        <nav className="mb-4 text-xs text-muted-foreground">
+      <div className="container-page max-w-4xl pt-6 sm:pt-9">
+        <nav aria-label="Breadcrumb" className="mb-6 break-words text-xs leading-relaxed text-muted-foreground">
           <Link to="/" className="hover:text-foreground">Home</Link> /{" "}
           <Link to="/products" className="hover:text-foreground">Products</Link> /{" "}
           <span className="text-foreground">{product.title}</span>
         </nav>
 
-        <header className="mb-6 min-w-0">
-          <h1 className="break-words text-xl font-bold leading-tight sm:text-2xl md:text-3xl">{product.title}</h1>
+        <header className="mb-7 min-w-0">
+          <p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">{product.brand || product.category}</p>
+          <h1 className="break-words text-3xl font-bold leading-tight sm:text-4xl">{product.title}</h1>
           <ProductDirectAnswer product={product} />
         </header>
 
-        <div className="grid grid-cols-1 gap-6">
-          <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-accent to-muted p-3 sm:p-5">
+        <div className="grid grid-cols-1 gap-7 sm:gap-9">
+          <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-lg border border-border bg-muted/40 p-2">
 
             {product.isVerified && (
               <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-primary shadow-sm backdrop-blur">
                 <ShieldCheck className="h-3 w-3" /> Verified
               </span>
             )}
-            <button
+            <Button
+              variant="outline"
+              size="icon"
               type="button"
               onClick={() => toggleWishlist(product.id)}
-              aria-label="Wishlist"
-              className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-background/90 shadow-sm backdrop-blur transition hover:bg-background"
+              aria-label={wishlist.includes(product.id) ? "Remove from wishlist" : "Add to wishlist"}
+              aria-pressed={wishlist.includes(product.id)}
+              title="Wishlist"
+              className="absolute right-3 top-3 z-10 rounded-full bg-background/90"
             >
               <Heart className={`h-4 w-4 ${wishlist.includes(product.id) ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
-            </button>
-            <div className="aspect-video overflow-hidden text-7xl sm:text-9xl [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
-              <ProductLogo logo={product.logo} alt={`${product.title} product logo`} priority width={800} />
+            </Button>
+            <div className="flex aspect-video items-center justify-center overflow-hidden text-7xl sm:text-9xl">
+              <ProductLogo logo={product.logo} alt={`${product.title} product logo`} priority width={600} height={338} sizes="(max-width: 640px) calc(100vw - 48px), 560px" className="h-full w-full object-contain" />
             </div>
           </div>
 
           <div className="min-w-0">
-            <div className="mb-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="font-semibold uppercase tracking-wide text-muted-foreground">{product.brand}</span>
+            <div className="mb-2 flex flex-wrap items-center gap-1.5 text-xs">
               {product.isInstantDelivery && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 font-semibold text-success">
                   <Zap className="h-3 w-3" /> Instant delivery
                 </span>
               )}
             </div>
-            <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
+            {product.reviewCount > 0 && <div className="mt-2"><RatingStars rating={product.rating} count={product.reviewCount} /></div>}
 
             {/* Price & trust block — consolidated */}
-            <div className="mt-4 rounded-2xl border bg-gradient-to-br from-primary/5 to-transparent p-4">
+            <div className="border-b border-border pb-6">
+              <p className="mb-2 text-xs font-medium text-muted-foreground">Selected package · {pkg.name}{pkg.duration ? ` · ${pkg.duration}` : ""}</p>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-3xl font-bold text-primary sm:text-4xl">{formatCurrency(pkg.price)}</span>
-                {pkg.originalPrice && (
+                <span className="text-3xl font-bold tabular-nums text-foreground sm:text-4xl">{formatCurrency(pkg.price)}</span>
+                {savings > 0 && pkg.originalPrice && (
                   <>
                     <span className="text-sm text-muted-foreground line-through">{formatCurrency(pkg.originalPrice)}</span>
-                    <span className="rounded-md bg-destructive/10 px-2 py-0.5 text-xs font-bold text-destructive">
-                      -{savingsPct}%
-                    </span>
                   </>
                 )}
               </div>
@@ -323,10 +325,6 @@ function ProductDetailPage() {
                 </div>
               )}
 
-              <div className="mt-3 flex items-center gap-2 rounded-lg border border-success/30 bg-success/5 px-3 py-2 text-xs font-medium text-success">
-                <Zap className="h-4 w-4 shrink-0" />
-                <span>Delivered within 10 minutes on WhatsApp or Email</span>
-              </div>
             </div>
 
             <div id="product-packages" className="scroll-mt-24">
@@ -338,7 +336,7 @@ function ProductDetailPage() {
             />
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-border py-4 text-sm sm:grid-cols-3">
               <InfoCell icon={Monitor} label="Devices" value={product.supportedDevices.join(", ")} />
               <InfoCell icon={Globe} label="Region" value={product.region} />
               <InfoCell icon={Clock} label="Delivery" value={product.deliveryTime} />
@@ -346,39 +344,36 @@ function ProductDetailPage() {
             </div>
 
             <div className="mt-5">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quantity</div>
+              <div className="mb-2 text-sm font-medium text-muted-foreground">Quantity</div>
               <div className="inline-flex items-center rounded-md border">
-                <Button variant="ghost" size="icon" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="h-4 w-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus className="h-4 w-4" /></Button>
                 <span className="w-10 text-center font-semibold">{qty}</span>
-                <Button variant="ghost" size="icon" onClick={() => setQty((q) => q + 1)}><Plus className="h-4 w-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label="Increase quantity" onClick={() => setQty((q) => q + 1)}><Plus className="h-4 w-4" /></Button>
               </div>
             </div>
 
-            <div className="mt-6 hidden gap-2 lg:flex lg:flex-wrap">
-              <Button size="lg" className="gap-2 font-semibold" onClick={handleBuyNow}>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button size="lg" className="rounded-lg gap-2 font-semibold" onClick={handleBuyNow}>
                 <Zap className="h-5 w-5" /> Buy Now
               </Button>
-              <Button variant="outline" size="lg" className="gap-2" onClick={handleAddToCart}>
+              <Button variant="outline" size="lg" className="rounded-lg gap-2" onClick={handleAddToCart}>
                 <ShoppingCart className="h-5 w-5" /> Add to cart
               </Button>
-              <a href={whatsappLink(message)} target="_blank" rel="noreferrer">
-                <Button variant="whatsapp" size="lg" className="gap-2"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</Button>
-              </a>
-              <a href={telegramLink(message)} target="_blank" rel="noreferrer">
-                <Button variant="telegram" size="lg" className="gap-2"><TelegramIcon className="h-5 w-5" /> Telegram</Button>
-              </a>
+              <Button asChild variant="whatsappOutline" className="rounded-lg"><a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a></Button>
+              <Button asChild variant="telegramOutline" className="rounded-lg"><a href={telegramLink(message)} target="_blank" rel="noopener noreferrer"><TelegramIcon className="h-4 w-4" /> Telegram</a></Button>
             </div>
 
 
             <div className="mt-5 border-t pt-4">
               <ShareBar
-                url={typeof window !== "undefined" ? window.location.href : `https://softpropay.lovable.app/products/${product.slug}`}
+                compact
+                url={productUrl(product.slug)}
                 title={`${product.title} — SoftProPay`}
-                text={`${product.title} at ${formatCurrency(pkg?.price ?? 0)} — delivered on WhatsApp in minutes.`}
+                text={`${product.title} — ${pkg.name} at ${formatCurrency(pkg.price)}. View package and delivery details at SoftProPay.`}
               />
             </div>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-8 grid gap-7 border-t border-border pt-7 sm:grid-cols-2">
               <InfoBox title="What you will receive" items={[
                 "Selected subscription or license",
                 "Activation or setup instructions",
@@ -397,21 +392,21 @@ function ProductDetailPage() {
             </div>
 
             {/* Full description moved up into the product details column */}
-            <section className="mt-6 rounded-2xl border bg-card p-5">
-              <h2 className="text-base font-bold">Description</h2>
-              <RichDescription text={product.description} className="mt-2 text-sm leading-relaxed text-muted-foreground" />
+            {(product.description.trim() || product.features.length > 0 || product.activationSteps.length > 0 || (product.restrictions?.length ?? 0) > 0) && <section className="mt-9 border-t border-border pt-8">
+              <h2 className="text-xl font-bold">Product details</h2>
+              <RichDescription text={product.description} className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground" />
 
-              <h3 className="mt-4 text-sm font-semibold">Key features</h3>
-              <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+              {product.features.length > 0 && <><h3 className="mt-6 text-base font-semibold">Key features</h3>
+              <ul className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                 {product.features.map((f) => (
                   <li key={f} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-success" />{f}</li>
                 ))}
-              </ul>
+              </ul></>}
 
-              <h3 className="mt-4 text-sm font-semibold">Activation process</h3>
-              <ol className="mt-2 list-inside list-decimal space-y-1 text-sm text-muted-foreground">
+              {product.activationSteps.length > 0 && <><h3 className="mt-6 text-base font-semibold">Activation process</h3>
+              <ol className="mt-3 list-inside list-decimal space-y-2 text-sm text-muted-foreground">
                 {product.activationSteps.map((s) => <li key={s}>{s}</li>)}
-              </ol>
+              </ol></>}
 
               {product.restrictions && product.restrictions.length > 0 && (
                 <div className="mt-4 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
@@ -421,32 +416,32 @@ function ProductDetailPage() {
                   </ul>
                 </div>
               )}
-            </section>
+            </section>}
           </div>
         </div>
 
         {/* FAQ & policies now sit directly under the product grid */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+        <div className="mt-8 space-y-7">
+          <div>
             <ProductFAQ productTitle={product.title} />
           </div>
 
-          <aside className="space-y-4">
-            <div className="rounded-2xl border bg-card p-5">
-              <h3 className="text-sm font-semibold">Refund policy</h3>
+          {(product.refundPolicy.trim() || product.replacementPolicy.trim() || product.requirements.length > 0) && <aside className="grid gap-7 border-t border-border pt-7 sm:grid-cols-2">
+            {product.refundPolicy.trim() && <section>
+              <h2 className="text-base font-semibold">Refund policy</h2>
               <p className="mt-1 text-sm text-muted-foreground">{product.refundPolicy}</p>
-            </div>
-            <div className="rounded-2xl border bg-card p-5">
-              <h3 className="text-sm font-semibold">Replacement policy</h3>
+            </section>}
+            {product.replacementPolicy.trim() && <section>
+              <h2 className="text-base font-semibold">Replacement policy</h2>
               <p className="mt-1 text-sm text-muted-foreground">{product.replacementPolicy}</p>
-            </div>
-            <div className="rounded-2xl border bg-card p-5">
-              <h3 className="text-sm font-semibold">Requirements</h3>
+            </section>}
+            {product.requirements.length > 0 && <section>
+              <h2 className="text-base font-semibold">Requirements</h2>
               <ul className="mt-1 list-inside list-disc space-y-1 text-sm text-muted-foreground">
                 {product.requirements.map((r) => <li key={r}>{r}</li>)}
               </ul>
-            </div>
-          </aside>
+            </section>}
+          </aside>}
         </div>
 
         {/* Related */}
