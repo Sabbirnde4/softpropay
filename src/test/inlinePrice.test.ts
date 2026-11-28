@@ -15,3 +15,15 @@ describe("inline price", () => {
     expect(parsePriceInput("250")).toBe(250);
   });
 });
+
+import { nextAvailability, isAvailable } from "@/lib/inlinePrice";
+describe("stock toggle", () => {
+  it("off marks stock out, on marks in stock", () => {
+    expect(nextAvailability(false)).toBe("out_of_stock");
+    expect(nextAvailability(true)).toBe("in_stock");
+  });
+  it("limited counts as available", () => {
+    expect(isAvailable("limited")).toBe(true);
+    expect(isAvailable("out_of_stock")).toBe(false);
+  });
+});

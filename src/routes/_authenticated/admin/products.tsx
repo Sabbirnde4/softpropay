@@ -15,7 +15,8 @@ import { Plus, Pencil, Trash2, Upload, Loader2, GripVertical } from "lucide-reac
 import { formatCurrency } from "@/lib/formatCurrency";
 import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
 import { InlinePriceEdit } from "@/components/admin/InlinePriceEdit";
-import { getPriceTarget } from "@/lib/inlinePrice";
+import { getPriceTarget, nextAvailability } from "@/lib/inlinePrice";
+import { StockToggle } from "@/components/admin/StockToggle";
 import { useState, useRef } from "react";
 import { toast } from "sonner";
 
@@ -137,6 +138,13 @@ function ProductsAdmin() {
       return data;
     },
   });
+
+  const saveStock = async (id: string, checked: boolean) => {
+    const { error } = await supabase.from("products").update({ availability: nextAvailability(checked) }).eq("id", id);
+    if (error) throw error;
+    await qc.invalidateQueries({ queryKey: ["admin-products"] });
+    await qc.invalidateQueries({ queryKey: ["products"] });
+  };
 
   const savePrice = async (p: any, price: number) => {
     const target = getPriceTarget(p.product_packages);
@@ -545,12 +553,13 @@ function ProductsAdmin() {
                 <th className="py-3 px-4">Brand</th>
                 <th className="py-3 px-4">Price</th>
                 <th className="py-3 px-4">Packages</th>
+                <th className="py-3 px-4">In stock</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4"></th>
               </tr>
             </thead>
             <tbody>
-              {isLoading && <tr><td colSpan={6} className="py-8 text-center text-muted-foreground">Loading…</td></tr>}
+              {isLoading && <tr><td colSpan={7} className="py-8 text-center text-muted-foreground">Loading…</td></tr>}
               {products?.map((p: any) => (
                 <tr key={p.id} className="border-b last:border-0 hover:bg-muted/30">
                   <td className="py-3 px-4">
@@ -571,10 +580,12 @@ function ProductsAdmin() {
                   <td className="py-3 px-4">{p.brand}</td>
                   <td className="py-3 px-4"><InlinePriceEdit value={Number(p.starting_price)} label={p.title} onSave={(v) => savePrice(p, v)} /></td>
                   <td className="py-3 px-4">{p.product_packages?.length ?? 0}</td>
+                  <td className="py-3 px-4"><StockToggle availability={p.availability} label={p.title} onSave={(c) => saveStock(p.id, c)} /></td>
                   <td className="py-3 px-4">
                     <span className={`text-xs px-2 py-1 rounded-full ${p.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
                       {p.active ? "Active" : "Inactive"}
                     </span>
+                    {p.availability === "out_of_stock" && <span className="ml-1 text-xs px-2 py-1 rounded-full bg-red-100 text-red-700">Stock out</span>}
                     {p.is_featured && <span className="ml-1 text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-700">Featured</span>}
                     {p.is_best_seller && <span className="ml-1 text-xs px-2 py-1 rounded-full bg-rose-100 text-rose-700">Best</span>}
                   </td>
@@ -584,7 +595,7 @@ function ProductsAdmin() {
                   </td>
                 </tr>
               ))}
-              {products && products.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-muted-foreground">No products yet</td></tr>}
+              {products && products.length === 0 && <tr><td colSpan={7} className="py-8 text-center text-muted-foreground">No products yet</td></tr>}
             </tbody>
           </table>
         </div>

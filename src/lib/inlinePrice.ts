@@ -14,3 +14,14 @@ export function parsePriceInput(raw: string): number | null {
   const n = Number(raw);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
+
+export type Availability = "in_stock" | "limited" | "out_of_stock";
+
+/** Switch ON = available (in_stock), OFF = out_of_stock. */
+export function nextAvailability(checked: boolean): Availability {
+  return checked ? "in_stock" : "out_of_stock";
+}
+
+export function isAvailable(a: string | null | undefined): boolean {
+  return a !== "out_of_stock";
+}
