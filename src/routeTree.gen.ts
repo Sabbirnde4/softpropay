@@ -49,6 +49,7 @@ import { Route as AuthenticatedAdminPostsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin/products'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
 import { Route as ApiPublicAiSearchIndexDotjsonRouteImport } from './routes/api/public/ai-search-index[.]json'
+import { Route as ApiPublicCronAiPostRouteImport } from './routes/api/public/cron/ai-post'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -260,6 +261,11 @@ const ApiPublicAiSearchIndexDotjsonRoute =
     path: '/api/public/ai-search-index.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicCronAiPostRoute = ApiPublicCronAiPostRouteImport.update({
+  id: '/api/public/cron/ai-post',
+  path: '/api/public/cron/ai-post',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -301,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/api/public/ai-search-index.json': typeof ApiPublicAiSearchIndexDotjsonRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/cron/ai-post': typeof ApiPublicCronAiPostRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -341,6 +348,7 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/api/public/ai-search-index.json': typeof ApiPublicAiSearchIndexDotjsonRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/api/public/cron/ai-post': typeof ApiPublicCronAiPostRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -384,6 +392,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/api/public/ai-search-index.json': typeof ApiPublicAiSearchIndexDotjsonRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/cron/ai-post': typeof ApiPublicCronAiPostRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -427,6 +436,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/api/public/ai-search-index.json'
     | '/admin/'
+    | '/api/public/cron/ai-post'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -467,6 +477,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/api/public/ai-search-index.json'
     | '/admin'
+    | '/api/public/cron/ai-post'
   id:
     | '__root__'
     | '/'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/settings'
     | '/api/public/ai-search-index.json'
     | '/_authenticated/admin/'
+    | '/api/public/cron/ai-post'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -542,6 +554,7 @@ export interface RootRouteChildren {
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicAiSearchIndexDotjsonRoute: typeof ApiPublicAiSearchIndexDotjsonRoute
+  ApiPublicCronAiPostRoute: typeof ApiPublicCronAiPostRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -826,6 +839,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAiSearchIndexDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/ai-post': {
+      id: '/api/public/cron/ai-post'
+      path: '/api/public/cron/ai-post'
+      fullPath: '/api/public/cron/ai-post'
+      preLoaderRoute: typeof ApiPublicCronAiPostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -903,6 +923,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicAiSearchIndexDotjsonRoute: ApiPublicAiSearchIndexDotjsonRoute,
+  ApiPublicCronAiPostRoute: ApiPublicCronAiPostRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

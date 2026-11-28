@@ -19,3 +19,4 @@
 - AEO/GEO guides live in `posts` (public read = published only); public pages, sitemap, llms.txt and the AI index read published posts through `src/lib/posts.ts` and `getArticleGraph`, so drafts never leak and Q&A markup only renders for complete pairs.
 - Package "Shared"/"Personal" labels come only from `product_packages.account_type` set by the owner; null means not stated and shows no label, so the store never guesses access type.
 - AI-written guide posts (`generateAiPost`) take facts only from the active catalog, exclude policy-risky products, and are validated (catalog prices, real product links, unique question/slug) before auto-publishing with `posts.source='ai'`.
+- AI autopilot posts run from `/api/public/cron/ai-post` (cron-auth verified), one post per run under a lease in `ai_post_autopilot`, pausing on credit/permission errors until an admin resumes; generation lives in `aiPosts.server.ts` shared with the admin button.

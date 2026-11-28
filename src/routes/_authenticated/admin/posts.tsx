@@ -48,6 +48,19 @@ function PostsAdmin() {
   const [aiSearch, setAiSearch] = useState("");
   const [aiBusy, setAiBusy] = useState(false);
   const writeAi = useServerFn(generateAiPost);
+  const { data: autopilot } = useQuery({
+    queryKey: ["admin-ai-autopilot"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("ai_post_autopilot").select("*").eq("id", 1).maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+  const setAutopilot = async (patch: { enabled?: boolean; paused_reason?: null }) => {
+    const { error } = await supabase.from("ai_post_autopilot").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
+    if (error) { toast.error(error.message); return; }
+    await qc.invalidateQueries({ queryKey: ["admin-ai-autopilot"] });
+  };
   const runAi = async () => {
     setAiBusy(true);
     try {
@@ -169,6 +182,19 @@ function PostsAdmin() {
           <Button onClick={openNew}><Plus className="w-4 h-4 mr-1" /> New post</Button>
         </div>
       </div>
+
+      <Card className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="font-semibold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-600" /> AI autopilot — 2 posts a day</div>
+          <p className="text-xs text-muted-foreground">Writes and publishes one guide at about 9 AM and 9 PM (Bangladesh time) from your live products.</p>
+          {autopilot?.paused_reason && <p className="mt-1 text-xs font-medium text-destructive">Paused: {autopilot.paused_reason}</p>}
+          {autopilot?.last_run_at && <p className="mt-1 text-xs text-muted-foreground">Last run {new Date(autopilot.last_run_at).toLocaleString()} — {autopilot.last_result}</p>}
+        </div>
+        <div className="flex shrink-0 items-center gap-3">
+          {autopilot?.paused_reason && <Button size="sm" variant="outline" onClick={() => setAutopilot({ paused_reason: null })}>Resume</Button>}
+          <Switch checked={!!autopilot?.enabled} onCheckedChange={(on) => setAutopilot({ enabled: on })} aria-label="AI autopilot on" />
+        </div>
+      </Card>
 
       <Card className="p-0 overflow-hidden">
         <div className="overflow-x-auto">
