@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, KeyRound, GraduationCap, Palette, Code2, Cloud, Package, type LucideIcon } from "lucide-react";
+import { ArrowRight, Sparkles, KeyRound, GraduationCap, Palette, Code2, Cloud, Package, Bot, BookOpen, Monitor, Clapperboard, type LucideIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -20,6 +20,10 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Palette,
   Code2,
   Cloud,
+  "🤖": Bot,
+  "📚": BookOpen,
+  "💻": Monitor,
+  "🎬": Clapperboard,
 };
 
 export const Route = createFileRoute("/")({
@@ -121,6 +125,33 @@ function HomePage() {
                 </Button>
               </a>
             </div>
+
+            {categories.length > 0 && (
+              <nav aria-labelledby="hero-categories" className="mt-10">
+                <h2 id="hero-categories" className="text-sm font-semibold uppercase tracking-wider text-hero-muted">Shop by category</h2>
+                <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {categories.map((c) => {
+                    const Icon = CATEGORY_ICONS[c.icon] ?? Package;
+                    const count = products.filter((p) => p.categorySlug === c.slug).length;
+                    return (
+                      <li key={c.id}>
+                        <Link
+                          to="/products"
+                          search={{ category: c.slug }}
+                          className="group flex h-full flex-col items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-4 text-center transition hover:border-hero-primary hover:bg-white/10"
+                        >
+                          <span className="grid h-11 w-11 place-items-center rounded-lg bg-hero-primary/15 text-hero-primary group-hover:bg-hero-primary group-hover:text-hero-primary-foreground">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="text-sm font-semibold">{c.name}</span>
+                          {count > 0 && <span className="text-xs text-hero-muted">{count} products</span>}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            )}
           </div>
         </div>
       </section>
@@ -154,36 +185,6 @@ function HomePage() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* Categories */}
-      <section className="container-page py-12 cv-auto">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl">Shop by category</h2>
-            <p className="text-sm text-muted-foreground">Find the right digital product fast.</p>
-          </div>
-          <Link to="/products" className="text-sm font-medium text-primary hover:underline">View all</Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {categories.map((c) => {
-            const Icon = CATEGORY_ICONS[c.icon] ?? Package;
-            return (
-              <Link
-                key={c.id}
-                to="/products"
-                search={{ category: c.slug }}
-                className="group flex flex-col items-center gap-2 rounded-xl border bg-card p-3 text-center transition hover:border-primary/50 hover:bg-accent sm:p-4"
-              >
-                <div className="grid h-11 w-11 place-items-center rounded-lg bg-accent text-accent-foreground group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div className="text-sm font-semibold">{c.name}</div>
-                <div className="line-clamp-2 text-[11px] text-muted-foreground">{c.description}</div>
-              </Link>
-            );
-          })}
-        </div>
       </section>
 
       {/* CTA */}
