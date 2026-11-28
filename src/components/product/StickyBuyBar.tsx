@@ -39,8 +39,9 @@ export function StickyBuyBar({ pkg, qty, message, onBuyNow }: Props) {
           </Button>
         </a>
         <a href={telegramLink(message)} target="_blank" rel="noreferrer" aria-label="Order on Telegram" className="shrink-0">
-          <Button size="sm" variant="telegram" className="h-11 w-11 p-0">
+          <Button size="sm" variant="telegram" className="h-11 gap-1 px-2.5">
             <TelegramIcon className="h-4 w-4" />
+            <span className="text-xs font-semibold">Order</span>
           </Button>
         </a>
         <Button size="sm" className="h-11 shrink-0 gap-1 px-2.5 text-xs font-semibold" onClick={onBuyNow}>
