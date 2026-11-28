@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
 import { ArrowRight, Sparkles, KeyRound, GraduationCap, Palette, Code2, Cloud, Package, Bot, BookOpen, Monitor, Clapperboard, type LucideIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -76,6 +78,13 @@ function HomePage() {
     queryKey: ["products"],
     queryFn: fetchProducts,
   });
+
+  const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
+  const visibleProducts = useMemo(
+    () => (term ? products.filter((p) => `${p.title} ${p.brand} ${p.shortDescription} ${p.categorySlug}`.toLowerCase().includes(term)) : products),
+    [products, term],
+  );
 
   const { data: categories = [] } = useQuery({
     queryKey: ["categories"],
@@ -169,9 +178,30 @@ function HomePage() {
             <p className="text-sm text-muted-foreground">Browse every available digital product.</p>
           </div>
           <p className="shrink-0 text-sm text-muted-foreground">
-            {productsLoading ? "Loading products…" : `${products.length} products`}
+            {productsLoading ? "Loading products…" : term ? `${visibleProducts.length} of ${products.length} products` : `${products.length} products`}
           </p>
         </div>
+        <form role="search" onSubmit={(e) => e.preventDefault()} className="mb-6 flex gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search products, e.g. ChatGPT, Canva, Windows"
+              aria-label="Search products"
+              className="h-11 w-full rounded-xl border bg-card pl-9 pr-9 text-sm outline-hidden focus:border-primary focus:ring-3 focus:ring-primary/20"
+            />
+            {query && (
+              <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-muted">
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+          <Button type="submit" size="lg" className="h-11 shrink-0 gap-2">
+            <Search className="h-4 w-4" aria-hidden="true" /> Search
+          </Button>
+        </form>
         {productsLoading ? (
           <ProductGridSkeleton count={8} className="product-grid" />
         ) : productsError ? (
@@ -183,9 +213,14 @@ function HomePage() {
           <div className="rounded-2xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
             No products are available right now.
           </div>
+        ) : visibleProducts.length === 0 ? (
+          <div className="rounded-2xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+            No products match “{query.trim()}”.
+            <Button variant="outline" size="sm" className="ml-3" onClick={() => setQuery("")}>Reset search</Button>
+          </div>
         ) : (
           <div className="product-grid">
-            {products.map((product) => (
+            {visibleProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
