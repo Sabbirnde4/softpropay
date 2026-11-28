@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, ShoppingCart, Search, X, ShoppingBag, LifeBuoy } from "lucide-react";
+import { Menu, ShoppingCart, Search, X, ShoppingBag, LifeBuoy, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
@@ -10,6 +10,7 @@ import logoUrl from "@/assets/softpropay-logo-120.webp";
 
 const links = [
   { to: "/products", label: "Browse All", icon: ShoppingBag },
+  { to: "/guides", label: "Guides", icon: BookOpen },
   { to: "/support", label: "Support", icon: LifeBuoy },
 ];
 

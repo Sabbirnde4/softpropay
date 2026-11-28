@@ -25,6 +25,7 @@ export function Footer() {
             <li><Link to="/how-to-order" className="inline-block py-1.5 hover:text-foreground">How to Order</Link></li>
             <li><Link to="/payment-guide" className="inline-block py-1.5 hover:text-foreground">Payment Guide</Link></li>
             <li><Link to="/subscription-pricing-bd" className="inline-block py-1.5 hover:text-foreground">Subscription Pricing (BD)</Link></li>
+            <li><Link to="/guides" className="inline-block py-1.5 hover:text-foreground">Guides & Answers</Link></li>
             <li><Link to="/track-order" className="inline-block py-1.5 hover:text-foreground">Track Order</Link></li>
           </ul>
         </div>

@@ -14,6 +14,7 @@ type Entry = {
 const STATIC_ENTRIES: Entry[] = [
   { path: "/", changefreq: "daily", priority: "1.0" },
   { path: "/products", changefreq: "daily", priority: "0.9" },
+  { path: "/guides", changefreq: "weekly", priority: "0.7" },
   { path: "/subscription-pricing-bd", changefreq: "daily", priority: "0.7" },
   { path: "/about", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", changefreq: "monthly", priority: "0.5" },
@@ -42,6 +43,11 @@ async function loadDynamicEntries(): Promise<Entry[]> {
         .eq("active", true),
       supabase.from("categories").select("slug").eq("active", true),
     ]);
+    const { data: posts, error: postsErr } = await supabase.from("posts").select("slug, updated_at").eq("status", "published");
+    if (postsErr) console.error("[sitemap] failed to load posts", postsErr);
+    for (const p of posts ?? []) {
+      out.push({ path: `/guides/${p.slug}`, lastmod: new Date(p.updated_at).toISOString().slice(0, 10), changefreq: "weekly", priority: "0.7" });
+    }
     for (const p of products ?? []) {
       if (!p.slug) continue;
       out.push({

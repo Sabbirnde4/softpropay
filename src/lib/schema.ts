@@ -123,3 +123,41 @@ export function getProductGraph(product: Product, description: string): SchemaNo
   if (product.brand.trim()) nodes.push({ "@type": "Brand", "@id": brandId, name: product.brand });
   return nodes;
 }
+export const guideUrl = (slug: string) => canonicalUrl(`/guides/${encodeURIComponent(slug)}`);
+
+export function getArticleGraph(post: {
+  slug: string; title: string; description: string; author: string; topic: string;
+  published_at: string | null; updated_at: string; cover_url: string | null;
+  faqs: { question: string; answer: string }[];
+}): SchemaNode[] {
+  const url = guideUrl(post.slug);
+  const articleId = `${url}#article`;
+  const nodes: SchemaNode[] = [
+    ...getPageGraph(`/guides/${encodeURIComponent(post.slug)}`, post.title, post.description, "WebPage", articleId)
+      .map((page) => ({ ...page, breadcrumb: ref(`${url}#breadcrumb`) })),
+    {
+      "@type": "Article", "@id": articleId, headline: post.title, description: post.description, url,
+      mainEntityOfPage: ref(`${url}#webpage`), publisher: ref(ENTITY_IDS.store), inLanguage: "en",
+      author: { "@type": "Organization", name: post.author || siteConfig.businessName, url: canonicalUrl("/about") },
+      ...(post.published_at ? { datePublished: post.published_at } : {}),
+      dateModified: post.updated_at,
+      ...(post.topic ? { articleSection: post.topic } : {}),
+      ...(post.cover_url?.startsWith("https://") ? { image: [post.cover_url] } : {}),
+    },
+    {
+      "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Guides", item: canonicalUrl("/guides") },
+        { "@type": "ListItem", position: 3, name: post.title, item: url },
+      ],
+    },
+  ];
+  if (post.faqs.length) {
+    nodes.push({
+      "@type": "FAQPage", "@id": `${url}#faq`, isPartOf: ref(`${url}#webpage`),
+      mainEntity: post.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+    });
+  }
+  return nodes;
+}

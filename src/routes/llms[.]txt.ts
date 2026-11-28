@@ -48,6 +48,7 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 - [How to order](https://www.softpropay.com/how-to-order): step-by-step ordering guide
 - [Payment guide](https://www.softpropay.com/payment-guide): bKash, Nagad and Rocket instructions
 - [Subscription pricing guide (BD)](https://www.softpropay.com/subscription-pricing-bd): current subscription package prices in BDT, durations and buying considerations
+- [Guides & answers](https://www.softpropay.com/guides): direct answers about buying digital products in Bangladesh
 - [Track order](https://www.softpropay.com/track-order): check an order status
 - [Sitemap](https://www.softpropay.com/sitemap.xml): all indexable URLs
 
@@ -81,12 +82,19 @@ async function buildCatalogSection(): Promise<string> {
   }
 }
 
+async function buildGuidesSection(): Promise<string> {
+  const { data, error } = await supabase.from("posts").select("title, slug, direct_answer").eq("status", "published").order("published_at", { ascending: false });
+  if (error) { console.error("[llms.txt] failed to load guides", error); return ""; }
+  if (!data?.length) return "";
+  return "\n## Guides & Answers\n" + data.map((g) => `- [${g.title}](${BASE_URL}/guides/${g.slug})${g.direct_answer ? `: ${g.direct_answer.replace(/\s+/g, " ").slice(0, 240)}` : ""}`).join("\n") + "\n";
+}
+
 export const Route = createFileRoute("/llms.txt")({
   server: {
     handlers: {
       GET: async () => {
-        const catalog = await buildCatalogSection();
-        const body = INTRO + catalog;
+        const [catalog, guides] = await Promise.all([buildCatalogSection(), buildGuidesSection()]);
+        const body = INTRO + catalog + guides;
         return new Response(body, {
           headers: {
             "Content-Type": "text/plain; charset=utf-8",

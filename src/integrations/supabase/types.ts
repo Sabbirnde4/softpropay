@@ -252,6 +252,63 @@ export type Database = {
         }
         Relationships: []
       }
+      posts: {
+        Row: {
+          author: string
+          body: string
+          cover_url: string | null
+          created_at: string
+          direct_answer: string
+          faqs: Json
+          id: string
+          meta_description: string
+          published_at: string | null
+          question: string
+          related_product_ids: string[]
+          slug: string
+          status: string
+          title: string
+          topic: string
+          updated_at: string
+        }
+        Insert: {
+          author?: string
+          body?: string
+          cover_url?: string | null
+          created_at?: string
+          direct_answer?: string
+          faqs?: Json
+          id?: string
+          meta_description?: string
+          published_at?: string | null
+          question?: string
+          related_product_ids?: string[]
+          slug: string
+          status?: string
+          title: string
+          topic?: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          cover_url?: string | null
+          created_at?: string
+          direct_answer?: string
+          faqs?: Json
+          id?: string
+          meta_description?: string
+          published_at?: string | null
+          question?: string
+          related_product_ids?: string[]
+          slug?: string
+          status?: string
+          title?: string
+          topic?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       product_packages: {
         Row: {
           created_at: string

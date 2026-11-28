@@ -18,6 +18,7 @@ export const Route = createFileRoute("/api/public/ai-search-index.json")({
           if (error) throw error;
 
           const { data: categories } = await supabase.from("categories").select("id, slug, name").eq("active", true);
+          const { data: posts } = await supabase.from("posts").select("title, slug, question, direct_answer, topic, updated_at").eq("status", "published").order("published_at", { ascending: false });
           const categoryMap = Object.fromEntries((categories ?? []).map((c) => [c.id, c]));
 
           const index = (products ?? []).map((p) => {
@@ -59,6 +60,11 @@ export const Route = createFileRoute("/api/public/ai-search-index.json")({
               supportChannels: ["WhatsApp +8801734222467", "Telegram @Sabbirnde"],
             },
             products: index,
+            guides: (posts ?? []).map((g) => ({
+              type: "Article", name: g.title, url: `${BASE_URL}/guides/${g.slug}`,
+              question: g.question || undefined, answer: g.direct_answer || undefined,
+              topic: g.topic || undefined, lastModified: g.updated_at,
+            })),
             generatedAt: new Date().toISOString(),
           }, {
             headers: {
