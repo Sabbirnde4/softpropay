@@ -190,7 +190,7 @@ function HomePage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search products, e.g. ChatGPT, Canva, Windows"
               aria-label="Search products"
-              className="h-11 w-full rounded-xl border bg-card pl-9 pr-9 text-sm outline-hidden focus:border-primary focus:ring-3 focus:ring-primary/20"
+              className="h-11 w-full appearance-none rounded-xl border bg-card pl-9 pr-9 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden text-sm outline-hidden focus:border-primary focus:ring-3 focus:ring-primary/20"
             />
             {query && (
               <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-muted">
@@ -214,9 +214,9 @@ function HomePage() {
             No products are available right now.
           </div>
         ) : visibleProducts.length === 0 ? (
-          <div className="rounded-2xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
-            No products match “{query.trim()}”.
-            <Button variant="outline" size="sm" className="ml-3" onClick={() => setQuery("")}>Reset search</Button>
+          <div className="flex flex-col items-center gap-3 rounded-2xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+            <p className="break-words">No products match “{query.trim()}”.</p>
+            <Button variant="outline" size="sm" onClick={() => setQuery("")}>Reset search</Button>
           </div>
         ) : (
           <div className="product-grid">
