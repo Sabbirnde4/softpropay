@@ -266,6 +266,7 @@ export type Database = {
           question: string
           related_product_ids: string[]
           slug: string
+          source: string
           status: string
           title: string
           topic: string
@@ -284,6 +285,7 @@ export type Database = {
           question?: string
           related_product_ids?: string[]
           slug: string
+          source?: string
           status?: string
           title: string
           topic?: string
@@ -302,6 +304,7 @@ export type Database = {
           question?: string
           related_product_ids?: string[]
           slug?: string
+          source?: string
           status?: string
           title?: string
           topic?: string

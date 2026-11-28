@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Upload, Loader2, ExternalLink, ArrowUp, ArrowDown } from "lucide-react";
+import { Sparkles, Plus, Pencil, Trash2, Upload, Loader2, ExternalLink, ArrowUp, ArrowDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,8 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
+import { useServerFn } from "@tanstack/react-start";
+import { generateAiPost } from "@/lib/aiPosts.functions";
 import { slugify, metaLengthStatus, cleanFaqs, META_MIN, META_MAX, type PostFaq } from "@/lib/posts";
 
 export const Route = createFileRoute("/_authenticated/admin/posts")({
@@ -40,6 +42,23 @@ function PostsAdmin() {
   const [uploading, setUploading] = useState(false);
   const [productSearch, setProductSearch] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiKind, setAiKind] = useState<"auto" | "product_guide" | "price_comparison" | "how_to_buy">("auto");
+  const [aiProducts, setAiProducts] = useState<string[]>([]);
+  const [aiSearch, setAiSearch] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
+  const writeAi = useServerFn(generateAiPost);
+  const runAi = async () => {
+    setAiBusy(true);
+    try {
+      const r = await writeAi({ data: { kind: aiKind, productIds: aiProducts, categoryId: null } });
+      if (!r.ok) { toast.error(r.error); return; }
+      toast.success(`Published: ${r.title}`);
+      setAiOpen(false); setAiProducts([]);
+      await qc.invalidateQueries({ queryKey: ["admin-posts"] });
+    } catch { toast.error("The AI writer could not finish. Please check the post list before trying again."); }
+    finally { setAiBusy(false); }
+  };
 
   const { data: posts, isLoading } = useQuery({
     queryKey: ["admin-posts"],
@@ -145,7 +164,10 @@ function PostsAdmin() {
           <h1 className="text-2xl font-bold">Posts</h1>
           <p className="text-sm text-muted-foreground">Guides with direct answers and Q&A — built to be quoted by Google and AI search.</p>
         </div>
-        <Button onClick={openNew}><Plus className="w-4 h-4 mr-1" /> New post</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => setAiOpen(true)}><Sparkles className="w-4 h-4 mr-1" /> Write with AI</Button>
+          <Button onClick={openNew}><Plus className="w-4 h-4 mr-1" /> New post</Button>
+        </div>
       </div>
 
       <Card className="p-0 overflow-hidden">
@@ -158,7 +180,7 @@ function PostsAdmin() {
               {isLoading && <tr><td colSpan={5} className="py-8 text-center text-muted-foreground">Loading…</td></tr>}
               {posts?.map((p: any) => (
                 <tr key={p.id} className="border-b last:border-0 hover:bg-muted/30">
-                  <td className="py-3 px-4"><div className="font-medium">{p.title}</div><div className="text-xs text-muted-foreground">/guides/{p.slug}</div></td>
+                  <td className="py-3 px-4"><div className="font-medium">{p.title}{p.source === "ai" && <span className="ml-2 rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-800">AI-written</span>}</div><div className="text-xs text-muted-foreground">/guides/{p.slug}</div></td>
                   <td className="py-3 px-4">{p.topic || "—"}</td>
                   <td className="py-3 px-4"><Switch checked={p.status === "published"} onCheckedChange={(on) => togglePublish(p, on)} aria-label={`Published: ${p.title}`} /></td>
                   <td className="py-3 px-4 text-muted-foreground">{new Date(p.updated_at).toLocaleDateString()}</td>
@@ -250,6 +272,37 @@ function PostsAdmin() {
           <DialogFooter className="gap-2">
             <Button variant="outline" disabled={saving} onClick={() => save("draft")}>Save as draft</Button>
             <Button disabled={saving} onClick={() => save("published")}>{saving && <Loader2 className="w-4 h-4 mr-1 animate-spin" />} Publish</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={aiOpen} onOpenChange={(o) => !aiBusy && setAiOpen(o)}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader><DialogTitle>Write a post with AI</DialogTitle></DialogHeader>
+          <p className="text-sm text-muted-foreground">The AI reads your live products and prices, writes a guide with a direct answer and Q&A, and publishes it right away. Posts with prices not in your catalog are blocked.</p>
+          <div className="space-y-2">
+            <Label htmlFor="ai-kind">Post type</Label>
+            <select id="ai-kind" className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={aiKind} onChange={(e) => setAiKind(e.target.value as typeof aiKind)}>
+              <option value="auto">Let AI choose</option>
+              <option value="product_guide">Product guide</option>
+              <option value="price_comparison">Price comparison</option>
+              <option value="how_to_buy">How to buy and pay</option>
+            </select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="ai-search">Products (optional — leave empty to cover products without a guide)</Label>
+            <Input id="ai-search" value={aiSearch} onChange={(e) => setAiSearch(e.target.value)} placeholder="Search products" />
+            <div className="max-h-48 overflow-y-auto rounded-md border p-2 space-y-1">
+              {(products ?? []).filter((p) => p.title.toLowerCase().includes(aiSearch.toLowerCase())).map((p) => (
+                <label key={p.id} className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" checked={aiProducts.includes(p.id)} onChange={(e) => setAiProducts((ids) => e.target.checked ? [...ids, p.id].slice(0, 8) : ids.filter((x) => x !== p.id))} />
+                  {p.title}
+                </label>
+              ))}
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" disabled={aiBusy} onClick={() => setAiOpen(false)}>Cancel</Button>
+            <Button disabled={aiBusy} onClick={runAi}>{aiBusy ? <><Loader2 className="w-4 h-4 mr-1 animate-spin" /> Writing… (about a minute)</> : <><Sparkles className="w-4 h-4 mr-1" /> Write and publish</>}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
