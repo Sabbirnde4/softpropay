@@ -9,6 +9,7 @@ import { RouteError } from "@/components/shared/RouteError";
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
+import { CategoryBrandLogos, hasCategoryBrands } from "@/components/shared/CategoryBrandLogos";
 import { canonicalUrl, getPageGraph, jsonLdScript, ENTITY_IDS } from "@/lib/schema";
 
 // Explicit icon map — avoids `import * as Icons from "lucide-react"`, which would
@@ -140,9 +141,13 @@ function HomePage() {
                           search={{ category: c.slug }}
                           className="group flex h-full flex-col items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-4 text-center transition hover:border-hero-primary hover:bg-white/10"
                         >
-                          <span className="grid h-11 w-11 place-items-center rounded-lg bg-hero-primary/15 text-hero-primary group-hover:bg-hero-primary group-hover:text-hero-primary-foreground">
-                            <Icon className="h-5 w-5" aria-hidden="true" />
-                          </span>
+                          {hasCategoryBrands(c.slug) ? (
+                            <CategoryBrandLogos slug={c.slug} products={products} />
+                          ) : (
+                            <span className="grid h-11 w-11 place-items-center rounded-lg bg-hero-primary/15 text-hero-primary group-hover:bg-hero-primary group-hover:text-hero-primary-foreground">
+                              <Icon className="h-5 w-5" aria-hidden="true" />
+                            </span>
+                          )}
                           <span className="text-sm font-semibold">{c.name}</span>
                           {count > 0 && <span className="text-xs text-hero-muted">{count} products</span>}
                         </Link>
