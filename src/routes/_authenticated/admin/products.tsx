@@ -14,6 +14,8 @@ import { Separator } from "@/components/ui/separator";
 import { Plus, Pencil, Trash2, Upload, Loader2, GripVertical } from "lucide-react";
 import { formatCurrency } from "@/lib/formatCurrency";
 import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
+import { InlinePriceEdit } from "@/components/admin/InlinePriceEdit";
+import { getPriceTarget } from "@/lib/inlinePrice";
 import { useState, useRef } from "react";
 import { toast } from "sonner";
 
@@ -135,6 +137,21 @@ function ProductsAdmin() {
       return data;
     },
   });
+
+  const savePrice = async (p: any, price: number) => {
+    const target = getPriceTarget(p.product_packages);
+    if (target.kind === "package") {
+      const { error } = await supabase.from("product_packages").update({ price }).eq("id", target.packageId);
+      if (error) throw error;
+    }
+    const prices = target.kind === "package"
+      ? p.product_packages.map((pk: any) => (pk.id === target.packageId ? price : Number(pk.price)))
+      : [price];
+    const { error } = await supabase.from("products").update({ starting_price: Math.min(...prices) }).eq("id", p.id);
+    if (error) throw error;
+    await qc.invalidateQueries({ queryKey: ["admin-products"] });
+    await qc.invalidateQueries({ queryKey: ["products"] });
+  };
 
   const handleUpload = async (file: File) => {
     if (!file) return;
@@ -552,7 +569,7 @@ function ProductsAdmin() {
                     </div>
                   </td>
                   <td className="py-3 px-4">{p.brand}</td>
-                  <td className="py-3 px-4">{formatCurrency(Number(p.starting_price))}</td>
+                  <td className="py-3 px-4"><InlinePriceEdit value={Number(p.starting_price)} label={p.title} onSave={(v) => savePrice(p, v)} /></td>
                   <td className="py-3 px-4">{p.product_packages?.length ?? 0}</td>
                   <td className="py-3 px-4">
                     <span className={`text-xs px-2 py-1 rounded-full ${p.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>

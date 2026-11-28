@@ -15,3 +15,4 @@
 - Pricing-guide AI runs through a same-origin public server function using AI Gateway and fresh anon-scoped catalog reads; build facts and allowlisted source/handoff URLs in `guideAssistant` so browser input cannot supply store facts, payment instructions, or destinations.
 - Product details keep a constrained single-column layout, contain rather than crop product imagery, and render optional detail/policy sections only when catalog content exists to avoid empty visual framing.
 - Storefront cards and loading placeholders share the width-aware `product-grid` utility; related products sit outside the constrained detail column to keep card content readable.
+- Admin inline price edits target the cheapest package (via `inlinePrice`) and resync products.starting_price, because the storefront price comes from the cheapest package.
