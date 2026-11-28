@@ -232,13 +232,6 @@ function ProductDetailPage() {
     trackAddToCart(analyticsItem);
     toast.success("Added to cart");
   };
-  const handleBuyNow = () => {
-    addItem(cartItem);
-    trackAddToCart(analyticsItem);
-    trackBeginCheckout([analyticsItem]);
-    navigate({ to: "/order" });
-  };
-
   const message = buildOrderMessage({
     items: [cartItem],
     total: pkg.price * qty,
@@ -352,11 +345,8 @@ function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <Button size="lg" className="rounded-lg gap-2 font-semibold" onClick={handleBuyNow}>
-                <Zap className="h-5 w-5" /> Buy Now
-              </Button>
-              <Button variant="outline" size="lg" className="rounded-lg gap-2" onClick={handleAddToCart}>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Button variant="outline" size="lg" className="rounded-lg gap-2 col-span-2 sm:col-span-1" onClick={handleAddToCart}>
                 <ShoppingCart className="h-5 w-5" /> Add to cart
               </Button>
               <Button asChild variant="whatsappOutline" className="rounded-lg"><a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a></Button>
