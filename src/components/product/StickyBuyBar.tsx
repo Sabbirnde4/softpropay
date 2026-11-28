@@ -1,4 +1,3 @@
-import { Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { formatCurrency } from "@/lib/formatCurrency";
@@ -9,10 +8,9 @@ type Props = {
   pkg: ProductPackage;
   qty: number;
   message: string;
-  onBuyNow: () => void;
 };
 
-export function StickyBuyBar({ pkg, qty, message, onBuyNow }: Props) {
+export function StickyBuyBar({ pkg, qty, message }: Props) {
   return (
     <div
       style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))" }}
@@ -44,9 +42,6 @@ export function StickyBuyBar({ pkg, qty, message, onBuyNow }: Props) {
             <span className="text-xs font-semibold">Order</span>
           </Button>
         </a>
-        <Button size="sm" className="h-11 shrink-0 gap-1 px-2.5 text-xs font-semibold" onClick={onBuyNow}>
-          <Zap className="h-4 w-4" /> Buy
-        </Button>
       </div>
     </div>
   );

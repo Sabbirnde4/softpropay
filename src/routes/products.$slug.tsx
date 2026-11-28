@@ -455,7 +455,7 @@ function ProductDetailPage() {
             </div>
           </section>
         )}
-      <StickyBuyBar pkg={pkg} qty={qty} message={message} onBuyNow={handleBuyNow} />
+      <StickyBuyBar pkg={pkg} qty={qty} message={message} />
     </div>
   );
 }
