@@ -7,20 +7,40 @@ import { Fragment, type ReactNode } from "react";
  */
 
 function renderInline(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) =>
     part.startsWith("**") && part.endsWith("**")
       ? <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>
-      : <Fragment key={i}>{part}</Fragment>,
+      : (() => {
+        const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        if (link && (/^https?:\/\//i.test(link[2]) || /^\/(?!\/)/.test(link[2]))) {
+          return <a key={i} href={link[2]} className="text-primary underline underline-offset-2">{link[1]}</a>;
+        }
+        return <Fragment key={i}>{part}</Fragment>;
+      })(),
   );
 }
 
-export function RichDescription({ text, className = "" }: { text: string; className?: string }) {
+export function RichDescription({ text, className = "", topLevelHeadings = false }: { text: string; className?: string; topLevelHeadings?: boolean }) {
   if (!text?.trim()) return null;
 
   const blocks: ReactNode[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
   let key = 0;
+  let table: string[][] = [];
+  const flushTable = () => {
+    if (!table.length) return;
+    const [headers, ...rows] = table.filter((row) => !row.every((value) => /^:?-{3,}:?$/.test(value)));
+    if (headers) blocks.push(
+      <div key={key++} className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead><tr>{headers.map((header, index) => <th key={index} scope="col" className="border-b p-3 font-semibold">{renderInline(header)}</th>)}</tr></thead>
+          <tbody>{rows.map((row, index) => <tr key={index}>{headers.map((_, col) => <td key={col} className="border-b p-3">{renderInline(row[col] ?? "")}</td>)}</tr>)}</tbody>
+        </table>
+      </div>,
+    );
+    table = [];
+  };
 
   const flushList = () => {
     if (!list) return;
@@ -35,6 +55,13 @@ export function RichDescription({ text, className = "" }: { text: string; classN
 
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
+    if (/^<!-- catalog-version:catalog-[a-f0-9-]+ -->$/.test(line)) continue;
+    if (line.startsWith("|") && line.endsWith("|")) {
+      flushList();
+      table.push(line.slice(1, -1).split(/(?<!\\)\|/).map((value) => value.trim().replace(/\\\|/g, "|")));
+      continue;
+    }
+    flushTable();
     if (!line) { flushList(); continue; }
 
     const bullet = /^[-•]\s+/.test(line);
@@ -51,14 +78,19 @@ export function RichDescription({ text, className = "" }: { text: string; classN
     if (heading) {
       blocks.push(
         heading[1].length === 2
-          ? <h3 key={key++} className="pt-1 text-sm font-bold text-foreground">{renderInline(heading[2])}</h3>
-          : <h4 key={key++} className="text-sm font-semibold text-foreground">{renderInline(heading[2])}</h4>,
+          ? topLevelHeadings
+            ? <h2 key={key++} className="pt-2 text-lg font-bold text-foreground">{renderInline(heading[2])}</h2>
+            : <h3 key={key++} className="pt-1 text-sm font-bold text-foreground">{renderInline(heading[2])}</h3>
+          : topLevelHeadings
+            ? <h3 key={key++} className="text-base font-semibold text-foreground">{renderInline(heading[2])}</h3>
+            : <h4 key={key++} className="text-sm font-semibold text-foreground">{renderInline(heading[2])}</h4>,
       );
     } else {
       blocks.push(<p key={key++}>{renderInline(line)}</p>);
     }
   }
   flushList();
+  flushTable();
 
   return <div className={`space-y-2 ${className}`}>{blocks}</div>;
 }

@@ -19,6 +19,8 @@ import { getPriceTarget, nextAvailability } from "@/lib/inlinePrice";
 import { StockToggle } from "@/components/admin/StockToggle";
 import { useState, useRef } from "react";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { runProductDraftAutomation } from "@/lib/catalogAutomation.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/products")({
   ssr: false,
@@ -113,6 +115,7 @@ const arrToLines = (a: any) => (Array.isArray(a) ? a.join("\n") : "");
 const arrToComma = (a: any) => (Array.isArray(a) ? a.join(", ") : "");
 
 function ProductsAdmin() {
+  const runDraftAutomation = useServerFn(runProductDraftAutomation);
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<ProductForm>(empty);
@@ -286,13 +289,21 @@ function ProductsAdmin() {
         productId = inserted!.id;
       }
       if (productId) await syncPackages(productId, f.packages);
+      return productId;
     },
-    onSuccess: () => {
+    onSuccess: (productId) => {
       qc.invalidateQueries({ queryKey: ["admin-products"] });
       qc.invalidateQueries({ queryKey: ["products"] });
       qc.invalidateQueries({ queryKey: ["product"] });
       setOpen(false); setForm(empty);
       toast.success("Product saved");
+      if (productId) void runDraftAutomation({ data: { productId } }).then((result) => {
+        if (!result.ok) toast.warning(`Product saved. ${result.message}`);
+        else if (result.created) {
+          toast.success(result.message);
+          void qc.invalidateQueries({ queryKey: ["admin-posts"] });
+        }
+      }).catch(() => toast.warning("Product saved, but its guide draft could not be prepared. Retry from Posts."));
     },
     onError: (e: Error) => toast.error(e.message),
   });

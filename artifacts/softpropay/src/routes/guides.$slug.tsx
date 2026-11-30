@@ -75,7 +75,7 @@ function GuidePage() {
           <img src={post.cover_url} alt="" width={1200} height={630} loading="lazy" decoding="async" className="mt-6 aspect-[1200/630] w-full rounded-xl object-cover bg-muted" />
         )}
 
-        {post.body && <RichDescription text={post.body} className="mt-8" />}
+        {post.body && <RichDescription text={post.body} className="mt-8" topLevelHeadings />}
 
         {post.faqs.length > 0 && (
           <section aria-labelledby="faq" className="mt-10 border-t pt-8">

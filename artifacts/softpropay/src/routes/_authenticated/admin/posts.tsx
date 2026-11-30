@@ -15,6 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DescriptionEditor } from "@/components/admin/DescriptionEditor";
 import { useServerFn } from "@tanstack/react-start";
 import { generateAiPost } from "@/lib/aiPosts.functions";
+import { getAutomationConnection, runProductDraftAutomation } from "@/lib/catalogAutomation.functions";
 import { slugify, metaLengthStatus, cleanFaqs, META_MIN, META_MAX, type PostFaq } from "@/lib/posts";
 
 export const Route = createFileRoute("/_authenticated/admin/posts")({
@@ -48,25 +49,52 @@ function PostsAdmin() {
   const [aiSearch, setAiSearch] = useState("");
   const [aiBusy, setAiBusy] = useState(false);
   const writeAi = useServerFn(generateAiPost);
-  const { data: autopilot } = useQuery({
+  const runAutomation = useServerFn(runProductDraftAutomation);
+  const checkAutomation = useServerFn(getAutomationConnection);
+  const [automationBusy, setAutomationBusy] = useState(false);
+  const [settingsBusy, setSettingsBusy] = useState(false);
+  const { data: connection, isError: connectionError } = useQuery({
+    queryKey: ["admin-automation-connection"], queryFn: () => checkAutomation(),
+    refetchInterval: 60_000,
+  });
+  const { data: autopilot, isError: autopilotError } = useQuery({
     queryKey: ["admin-ai-autopilot"],
     queryFn: async () => {
       const { data, error } = await supabase.from("ai_post_autopilot").select("*").eq("id", 1).maybeSingle();
       if (error) throw error;
       return data;
     },
+    refetchInterval: 30_000,
   });
   const setAutopilot = async (patch: { enabled?: boolean; paused_reason?: null }) => {
-    const { error } = await supabase.from("ai_post_autopilot").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
-    if (error) { toast.error(error.message); return; }
-    await qc.invalidateQueries({ queryKey: ["admin-ai-autopilot"] });
+    setSettingsBusy(true);
+    try {
+      const { error } = await supabase.from("ai_post_autopilot").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1).select("id").single();
+      if (error) throw error;
+      await qc.invalidateQueries({ queryKey: ["admin-ai-autopilot"] });
+      toast.success(patch.enabled === false ? "Product draft automation turned off" : "Automation settings saved");
+    } catch { toast.error("Automation settings could not be saved. Check database access."); }
+    finally { setSettingsBusy(false); }
+  };
+  const runDrafts = async () => {
+    setAutomationBusy(true);
+    try {
+      const result = await runAutomation({ data: {} });
+      if (!result.ok) toast.error(result.message);
+      else toast.success(result.message);
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["admin-posts"] }),
+        qc.invalidateQueries({ queryKey: ["admin-ai-autopilot"] }),
+      ]);
+    } catch { toast.error("Draft automation could not run. No existing guide was changed."); }
+    finally { setAutomationBusy(false); }
   };
   const runAi = async () => {
     setAiBusy(true);
     try {
       const r = await writeAi({ data: { kind: aiKind, productIds: aiProducts, categoryId: null } });
       if (!r.ok) { toast.error(r.error); return; }
-      toast.success(`Published: ${r.title}`);
+      toast.success(`Draft ready for review: ${r.title}`);
       setAiOpen(false); setAiProducts([]);
       await qc.invalidateQueries({ queryKey: ["admin-posts"] });
     } catch { toast.error("The AI writer could not finish. Please check the post list before trying again."); }
@@ -80,6 +108,7 @@ function PostsAdmin() {
       if (error) throw error;
       return data;
     },
+    refetchInterval: 30_000,
   });
   const { data: products } = useQuery({
     queryKey: ["admin-post-products"],
@@ -185,14 +214,17 @@ function PostsAdmin() {
 
       <Card className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <div className="font-semibold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-600" /> AI autopilot — 2 posts a day</div>
-          <p className="text-xs text-muted-foreground">Writes and publishes one guide at about 9 AM and 9 PM (Bangladesh time) from your live products.</p>
-          {autopilot?.paused_reason && <p className="mt-1 text-xs font-medium text-destructive">Paused: {autopilot.paused_reason}</p>}
+          <div className="font-semibold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-600" /> Automatic product guide drafts</div>
+          <p className="mt-1 max-w-2xl text-xs text-muted-foreground">Creates a factual guide from your catalog after a product is saved, or one guide per 12-hour background check while the server is active. No AI credits needed. Each product version gets one draft; existing posts are never overwritten. Review and publish drafts below.</p>
+          <p className="mt-1 text-xs text-muted-foreground">New catalog versions may create revision drafts. Review existing guides before publishing another version. Search visibility and AI citations are not guaranteed.</p>
+          {(autopilotError || !autopilot) && <p className="mt-1 text-xs text-destructive">Automation settings are unavailable. Check database access and the automation settings row.</p>}
+          {(connection || connectionError) && <p role="status" className={`mt-2 text-xs ${connection?.ready ? "text-muted-foreground" : "text-destructive"}`}>{connection?.message || "Could not check the background connection."}</p>}
+          {autopilot?.paused_reason && <p className="mt-1 text-xs font-medium text-destructive">Last error: {autopilot.paused_reason}</p>}
           {autopilot?.last_run_at && <p className="mt-1 text-xs text-muted-foreground">Last run {new Date(autopilot.last_run_at).toLocaleString()} — {autopilot.last_result}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          {autopilot?.paused_reason && <Button size="sm" variant="outline" onClick={() => setAutopilot({ paused_reason: null })}>Resume</Button>}
-          <Switch checked={!!autopilot?.enabled} onCheckedChange={(on) => setAutopilot({ enabled: on })} aria-label="AI autopilot on" />
+          <Button size="sm" variant="outline" disabled={automationBusy || !autopilot?.enabled} onClick={runDrafts}>{automationBusy ? "Preparing…" : "Prepare next draft"}</Button>
+          <Switch disabled={settingsBusy || !autopilot} checked={!!autopilot?.enabled} onCheckedChange={(on) => setAutopilot({ enabled: on, paused_reason: null })} aria-label="Product draft automation enabled" />
         </div>
       </Card>
 
@@ -304,7 +336,7 @@ function PostsAdmin() {
       <Dialog open={aiOpen} onOpenChange={(o) => !aiBusy && setAiOpen(o)}>
         <DialogContent className="max-w-lg">
           <DialogHeader><DialogTitle>Write a post with AI</DialogTitle></DialogHeader>
-          <p className="text-sm text-muted-foreground">The AI reads your live products and prices, writes a guide with a direct answer and Q&A, and publishes it right away. Posts with prices not in your catalog are blocked.</p>
+          <p className="text-sm text-muted-foreground">The AI reads your live products and prices and saves a draft with a direct answer and Q&A for your review. Nothing is published automatically. Posts with prices not in your catalog are blocked. This optional writer requires Replit AI to be connected.</p>
           <div className="space-y-2">
             <Label htmlFor="ai-kind">Post type</Label>
             <select id="ai-kind" className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={aiKind} onChange={(e) => setAiKind(e.target.value as typeof aiKind)}>
@@ -328,7 +360,7 @@ function PostsAdmin() {
           </div>
           <DialogFooter>
             <Button variant="outline" disabled={aiBusy} onClick={() => setAiOpen(false)}>Cancel</Button>
-            <Button disabled={aiBusy} onClick={runAi}>{aiBusy ? <><Loader2 className="w-4 h-4 mr-1 animate-spin" /> Writing… (about a minute)</> : <><Sparkles className="w-4 h-4 mr-1" /> Write and publish</>}</Button>
+            <Button disabled={aiBusy} onClick={runAi}>{aiBusy ? <><Loader2 className="w-4 h-4 mr-1 animate-spin" /> Writing… (about a minute)</> : <><Sparkles className="w-4 h-4 mr-1" /> Write draft</>}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

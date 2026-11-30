@@ -70,7 +70,7 @@ EXISTING_POSTS: ${JSON.stringify((posts.data ?? []).map((p) => p.question || p.t
       const { error } = await sb.from("posts").insert({
         title: p.title, slug: p.slug, question: p.question, direct_answer: p.direct_answer, body: p.body, faqs: p.faqs,
         meta_description: p.meta_description, topic: p.topic, related_product_ids: p.related_product_ids,
-        author: "SoftProPay Team", status: "published", published_at: new Date().toISOString(), source: "ai",
+        author: "SoftProPay Team", status: "draft", published_at: null, source: "ai",
       });
       if (error) return { ok: false, error: "The post could not be saved. Please try again." };
       return { ok: true, slug: p.slug, title: p.title };
