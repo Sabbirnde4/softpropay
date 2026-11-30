@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Search, X } from "lucide-react";
 import { ArrowRight, Sparkles, KeyRound, GraduationCap, Palette, Code2, Cloud, Package, Bot, BookOpen, Monitor, Clapperboard, type LucideIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -34,8 +34,18 @@ export const Route = createFileRoute("/")({
   errorComponent: ({ error, reset }) => (
     <RouteError error={error} reset={reset} boundary="home" />
   ),
-  // Categories load through the page query without blocking the HTML response.
-  // A cold database request must not prevent the storefront shell from starting.
+  loader: ({ context }) => {
+    // Start reads on the server and stream their results to the browser.
+    // Do not await: the page shell must remain independent of database latency.
+    void context.queryClient.prefetchQuery({
+      queryKey: ["products"],
+      queryFn: fetchProducts,
+    });
+    void context.queryClient.prefetchQuery({
+      queryKey: ["categories"],
+      queryFn: fetchCategories,
+    });
+  },
 
   head: () => {
     const url = canonicalUrl("/");
@@ -61,11 +71,26 @@ export const Route = createFileRoute("/")({
 
 
 
+const subscribeToHydration = () => () => {};
+const clientHydrationSnapshot = () => true;
+const serverHydrationSnapshot = () => false;
+
 function HomePage() {
-  const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({
+  // Streamed queries may resolve before React hydrates the shell. Keep that
+  // first render identical, then show the transferred data after hydration.
+  const hasHydrated = useSyncExternalStore(
+    subscribeToHydration,
+    clientHydrationSnapshot,
+    serverHydrationSnapshot,
+  );
+  const productsQuery = useQuery({
     queryKey: ["products"],
     queryFn: fetchProducts,
   });
+  const products = hasHydrated ? productsQuery.data ?? [] : [];
+  const productsLoading = !hasHydrated || productsQuery.isLoading;
+  const productsError = hasHydrated && productsQuery.isError;
+  const refetchProducts = productsQuery.refetch;
 
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
@@ -74,10 +99,11 @@ function HomePage() {
     [products, term],
   );
 
-  const { data: categories = [] } = useQuery({
+  const categoriesQuery = useQuery({
     queryKey: ["categories"],
     queryFn: fetchCategories,
   });
+  const categories = hasHydrated ? categoriesQuery.data ?? [] : [];
 
 
   return (

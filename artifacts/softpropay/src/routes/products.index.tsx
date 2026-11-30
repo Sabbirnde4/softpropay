@@ -83,7 +83,12 @@ function ProductsPage() {
     return () => clearTimeout(t);
   }, [q, navigate]);
 
-  const { data: products = [], isLoading: productsLoading } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
+  const {
+    data: products = [],
+    isLoading: productsLoading,
+    isError: productsError,
+    refetch: refetchProducts,
+  } = useQuery({ queryKey: ["products"], queryFn: fetchProducts });
   const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
 
   const brands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))), [products]);
@@ -187,6 +192,13 @@ function ProductsPage() {
           </div>
           {productsLoading ? (
             <ProductGridSkeleton count={6} className="product-grid" />
+          ) : productsError ? (
+            <div role="alert" className="rounded-2xl border border-destructive/40 bg-destructive/5 p-6 text-center">
+              <p className="text-sm font-medium text-destructive">Couldn't load products right now.</p>
+              <Button onClick={() => refetchProducts()} variant="outline" size="sm" className="mt-3">
+                Try again
+              </Button>
+            </div>
           ) : filtered.length === 0 ? (
             <div className="grid place-items-center rounded-2xl border bg-card py-16 text-center">
               <PackageX className="mb-3 h-10 w-10 text-muted-foreground" />
