@@ -34,19 +34,6 @@ export const Route = createFileRoute("/")({
   errorComponent: ({ error, reset }) => (
     <RouteError error={error} reset={reset} boundary="home" />
   ),
-  loader: ({ context }) => {
-    // Start reads on the server and stream their results to the browser.
-    // Do not await: the page shell must remain independent of database latency.
-    void context.queryClient.prefetchQuery({
-      queryKey: ["products"],
-      queryFn: fetchProducts,
-    });
-    void context.queryClient.prefetchQuery({
-      queryKey: ["categories"],
-      queryFn: fetchCategories,
-    });
-  },
-
   head: () => {
     const url = canonicalUrl("/");
     const title = "SoftProPay — Buy ChatGPT, Claude & Windows in BD";
@@ -76,8 +63,9 @@ const clientHydrationSnapshot = () => true;
 const serverHydrationSnapshot = () => false;
 
 function HomePage() {
-  // Streamed queries may resolve before React hydrates the shell. Keep that
-  // first render identical, then show the transferred data after hydration.
+  // Keep the initial shell independent of remote catalog requests. Start these
+  // queries after hydration instead of transferring pending server promises,
+  // which can be cancelled when the server finishes or a preview probe aborts.
   const hasHydrated = useSyncExternalStore(
     subscribeToHydration,
     clientHydrationSnapshot,
@@ -86,6 +74,7 @@ function HomePage() {
   const productsQuery = useQuery({
     queryKey: ["products"],
     queryFn: fetchProducts,
+    enabled: hasHydrated,
   });
   const products = hasHydrated ? productsQuery.data ?? [] : [];
   const productsLoading = !hasHydrated || productsQuery.isLoading;
@@ -102,6 +91,7 @@ function HomePage() {
   const categoriesQuery = useQuery({
     queryKey: ["categories"],
     queryFn: fetchCategories,
+    enabled: hasHydrated,
   });
   const categories = hasHydrated ? categoriesQuery.data ?? [] : [];
 

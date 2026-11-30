@@ -15,11 +15,11 @@ Do not block the storefront homepage response on remote category queries.
 
 **How to apply:** Render the homepage shell promptly and load categories through its existing client query. When a startup probe reports repeated aborted requests, separate application rendering from HTTP adaptation before replacing infrastructure.
 
-Transfer catalog query state from server rendering to the browser without changing the first hydration render.
+On the homepage, start catalog queries only after browser hydration rather than streaming pending server queries.
 
-**Why:** Recreating an empty browser query cache discards the server's catalog. Conversely, a streamed query can finish before hydration and make the initial browser markup differ from the server's loading shell. Both cases caused products to disappear or re-enter loading after the page arrived.
+**Why:** Pending dehydrated catalog requests have rejected with CancelledError when server work was cancelled. Streaming also allowed queries to finish before hydration, making the browser disagree with the server loading shell. Neither risk is necessary for the homepage.
 
-**How to apply:** Use the router's query-stream integration and keep the homepage's server and initial browser loading snapshots identical. Do not fix catalog visibility by suspending the entire server-rendered homepage, which restores the startup-probe timeout.
+**How to apply:** Keep the homepage shell fast and its first browser render identical to the server, then enable its catalog queries after hydration. Other routes that await server data can retain the router's query integration. Do not suspend the entire homepage on database requests.
 
 Keep the document head stable before React hydrates, including in the externally hosted Preview.
 
