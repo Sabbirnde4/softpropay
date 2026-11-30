@@ -1,3 +1,4 @@
 - [Imported app runtime](import-runtime.md) — preserve server rendering and server functions when adapting the source to a web artifact.
 - [AI provider](ai-provider.md) — guide and post writer use Replit built-in OpenAI; user declined a personal key.
 - [Product guide automation](product-guide-automation.md) — website-only catalog guides stay in draft until admin review; no promises of AI search rankings.
+- [GitHub authorization](github-authorization.md) — connector access and command-line GitHub authorization can differ in isolated workspaces.
