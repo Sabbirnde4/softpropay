@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Search, X } from "lucide-react";
-import { ArrowRight, Sparkles, KeyRound, GraduationCap, Palette, Code2, Cloud, Package, Bot, BookOpen, Monitor, Clapperboard, type LucideIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -11,23 +10,9 @@ import { RouteError } from "@/components/shared/RouteError";
 import { fetchProducts, fetchCategories } from "@/data/productsApi";
 import { WhatsAppIcon, TelegramIcon } from "@/components/shared/BrandIcons";
 import { siteConfig } from "@/config/siteConfig";
-import { CategoryBrandLogos, hasCategoryBrands } from "@/components/shared/CategoryBrandLogos";
+import { HomeHero } from "@/components/home/HomeHero";
 import { canonicalUrl, getPageGraph, jsonLdScript, ENTITY_IDS } from "@/lib/schema";
 
-// Explicit icon map — avoids `import * as Icons from "lucide-react"`, which would
-// pull ~1,500 icons into the homepage bundle (huge parse/eval cost on first paint).
-const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  Sparkles,
-  KeyRound,
-  GraduationCap,
-  Palette,
-  Code2,
-  Cloud,
-  "🤖": Bot,
-  "📚": BookOpen,
-  "💻": Monitor,
-  "🎬": Clapperboard,
-};
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -98,80 +83,7 @@ function HomePage() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
-        <div className="container-page py-10 sm:py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-5xl">
-              Affordable Subscription Services You Can Trust
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-hero-muted md:text-xl">
-              {siteConfig.description}
-            </p>
-
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link to="/products">
-                <Button size="xl" className="gap-2 bg-hero-primary text-hero-primary-foreground hover:bg-hero-primary/90">
-                  Browse All Products <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">
-                <Button variant="whatsappOutline" size="xl" className="gap-2">
-                  <WhatsAppIcon className="h-5 w-5" /> Order via WhatsApp
-                </Button>
-              </a>
-              <a href={`https://t.me/${siteConfig.telegramUsername}`} target="_blank" rel="noreferrer">
-                <Button variant="telegramOutline" size="xl" className="gap-2">
-                  <TelegramIcon className="h-5 w-5" /> Order via Telegram
-                </Button>
-              </a>
-              <a href={siteConfig.whatsappGroupUrl} target="_blank" rel="noreferrer">
-                <Button variant="ghost" size="xl" className="gap-2 border border-whatsapp/40 text-hero-muted hover:bg-whatsapp/10 hover:text-whatsapp">
-                  <WhatsAppIcon className="h-5 w-5 text-whatsapp" /> WhatsApp Support Group
-                </Button>
-              </a>
-              <a href={siteConfig.telegramGroupUrl} target="_blank" rel="noreferrer">
-                <Button variant="ghost" size="xl" className="gap-2 border border-telegram/40 text-hero-muted hover:bg-telegram/10 hover:text-telegram">
-                  <TelegramIcon className="h-5 w-5 text-telegram" /> Telegram Support Group
-                </Button>
-              </a>
-            </div>
-
-            {categories.length > 0 && (
-              <nav aria-labelledby="hero-categories" className="mt-10">
-                <h2 id="hero-categories" className="text-sm font-semibold uppercase tracking-wider text-hero-muted">Shop by category</h2>
-                <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {categories.map((c) => {
-                    const Icon = CATEGORY_ICONS[c.icon] ?? Package;
-                    const count = products.filter((p) => p.categorySlug === c.slug).length;
-                    return (
-                      <li key={c.id}>
-                        <Link
-                          to="/products"
-                          search={{ category: c.slug }}
-                          className="group flex h-full flex-col items-center gap-2 rounded-xl border border-white/15 bg-white/5 p-4 text-center transition hover:border-hero-primary hover:bg-white/10"
-                        >
-                          {hasCategoryBrands(c.slug) ? (
-                            <CategoryBrandLogos slug={c.slug} products={products} />
-                          ) : (
-                            <span className="grid h-11 w-11 place-items-center rounded-lg bg-hero-primary/15 text-hero-primary group-hover:bg-hero-primary group-hover:text-hero-primary-foreground">
-                              <Icon className="h-5 w-5" aria-hidden="true" />
-                            </span>
-                          )}
-                          <span className="text-sm font-semibold">{c.name}</span>
-                          {count > 0 && <span className="text-xs text-hero-muted">{count} products</span>}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-            )}
-          </div>
-        </div>
-      </section>
+      <HomeHero categories={categories} products={products} categoriesLoading={!hasHydrated || categoriesQuery.isLoading} />
 
       {/* Full catalog */}
       <section className="container-page py-10 sm:py-12">
