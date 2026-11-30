@@ -10,7 +10,7 @@ import logoUrl from "@/assets/softpropay-logo-120.webp";
 
 const links = [
   { to: "/products", label: "Browse All", icon: ShoppingBag },
-  { to: "/guides", label: "Guides", icon: BookOpen },
+  { to: "/guides", label: "Content", icon: BookOpen },
   { to: "/support", label: "Support", icon: LifeBuoy },
 ];
 
@@ -36,13 +36,14 @@ export function Navbar() {
           <span className="truncate text-base font-bold tracking-tight sm:text-lg">SoftProPay</span>
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-1 md:flex">
+        <nav aria-label="Main navigation" className="ml-6 hidden items-center gap-1 md:flex">
           {links.map((l) => {
             const active = pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
             return (
               <Link
                 key={l.to}
                 to={l.to}
+                aria-current={active ? "page" : undefined}
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 }`}
@@ -95,13 +96,14 @@ export function Navbar() {
                 </SheetTitle>
               </SheetHeader>
 
-              <nav className="flex flex-col gap-1 p-2">
+              <nav aria-label="Menu navigation" className="flex flex-col gap-1 p-2">
                 {links.map((l) => {
                   const Icon = l.icon;
                   return (
                     <Link
                       key={l.to}
                       to={l.to}
+                      aria-current={pathname === l.to || pathname.startsWith(`${l.to}/`) ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium hover:bg-accent"
                     >

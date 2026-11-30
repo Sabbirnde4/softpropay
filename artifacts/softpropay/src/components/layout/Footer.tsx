@@ -14,7 +14,7 @@ const shopLinks = [
   { to: "/how-to-order", label: "How to Order" },
   { to: "/payment-guide", label: "Payment Guide" },
   { to: "/subscription-pricing-bd", label: "Subscription Pricing (BD)" },
-  { to: "/guides", label: "Guides & Answers" },
+  { to: "/guides", label: "Content & Guides" },
   { to: "/track-order", label: "Track Order" },
 ] as const;
 

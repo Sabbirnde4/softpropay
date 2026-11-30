@@ -203,8 +203,8 @@ function PostsAdmin() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Posts</h1>
-          <p className="text-sm text-muted-foreground">Guides with direct answers and Q&A — built to be quoted by Google and AI search.</p>
+          <h1 className="text-2xl font-bold">Content</h1>
+          <p className="text-sm text-muted-foreground">Publish digital-service guides with direct answers, sources and related products. Published posts appear in the public Content section; drafts stay private.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => setAiOpen(true)}><Sparkles className="w-4 h-4 mr-1" /> Write with AI</Button>

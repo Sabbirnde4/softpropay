@@ -60,7 +60,7 @@ function GuidePage() {
   return (
     <div className="container-page py-8">
       <article className="mx-auto max-w-3xl">
-        <nav className="text-sm text-muted-foreground"><Link to="/guides" className="hover:underline">Guides</Link>{post.topic && <> · {post.topic}</>}</nav>
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><Link to="/guides" className="hover:underline">Content</Link>{post.topic && <> · {post.topic}</>}</nav>
         <h1 className="mt-2 text-2xl font-bold sm:text-3xl md:text-4xl">{post.title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">By {post.author} · Updated <time dateTime={post.updated_at}>{updated}</time></p>
 

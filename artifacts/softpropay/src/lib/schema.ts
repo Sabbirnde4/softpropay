@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/siteConfig";
 import { getProductAnswerFacts } from "@/lib/productAnswer";
 import type { Product } from "@/types";
+import { CONTENT_RESOURCES, CONTENT_TITLE, CONTENT_DESCRIPTION } from "@/lib/contentHub";
 
 export const SITE_URL = "https://www.softpropay.com";
 export const ENTITY_IDS = {
@@ -138,6 +139,22 @@ export function getProductGraph(product: Product, description: string, faqs: { q
 }
 export const guideUrl = (slug: string) => canonicalUrl(`/guides/${encodeURIComponent(slug)}`);
 
+export function getContentHubGraph(posts: { status: string; slug: string; title: string }[]): SchemaNode[] {
+  const url = canonicalUrl("/guides");
+  const entries = [
+    ...CONTENT_RESOURCES.map((resource) => ({ name: resource.title, url: canonicalUrl(resource.to) })),
+    ...posts.filter((post) => post.status === "published").map((post) => ({ name: post.title, url: guideUrl(post.slug) })),
+  ];
+  return [
+    ...getPageGraph("/guides", CONTENT_TITLE, CONTENT_DESCRIPTION, "CollectionPage", `${url}#content`),
+    {
+      "@type": "ItemList", "@id": `${url}#content`, name: "SoftProPay content and buying guides",
+      numberOfItems: entries.length,
+      itemListElement: entries.map((entry, index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "WebPage", ...entry } })),
+    },
+  ];
+}
+
 export function getArticleGraph(post: {
   slug: string; title: string; description: string; author: string; topic: string;
   published_at: string | null; updated_at: string; cover_url: string | null;
@@ -161,7 +178,7 @@ export function getArticleGraph(post: {
       "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
-        { "@type": "ListItem", position: 2, name: "Guides", item: canonicalUrl("/guides") },
+        { "@type": "ListItem", position: 2, name: "Content", item: canonicalUrl("/guides") },
         { "@type": "ListItem", position: 3, name: post.title, item: url },
       ],
     },

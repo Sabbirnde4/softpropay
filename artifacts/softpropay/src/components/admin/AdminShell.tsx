@@ -21,7 +21,7 @@ import { toast } from "sonner";
 const navItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard, exact: true },
   { title: "Products", url: "/admin/products", icon: Package },
-  { title: "Posts", url: "/admin/posts", icon: FileText },
+  { title: "Content", url: "/admin/posts", icon: FileText },
   { title: "Categories", url: "/admin/categories", icon: FolderTree },
   { title: "Orders", url: "/admin/orders", icon: ShoppingBag },
   { title: "Customers", url: "/admin/customers", icon: Users },

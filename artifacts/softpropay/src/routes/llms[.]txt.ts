@@ -53,7 +53,7 @@ Check the payment page for currently active payment methods and recipient detail
 - [How to order](https://www.softpropay.com/how-to-order): step-by-step ordering guide
 - [Payment guide](https://www.softpropay.com/payment-guide): bKash, Nagad and Rocket instructions
 - [Subscription pricing guide (BD)](https://www.softpropay.com/subscription-pricing-bd): current subscription package prices in BDT, durations and buying considerations
-- [Guides & answers](https://www.softpropay.com/guides): direct answers about buying digital products in Bangladesh
+- [Content & buying guides](https://www.softpropay.com/guides): published digital-service articles, subscription buying advice and direct answers about ordering in Bangladesh
 - [Track order](https://www.softpropay.com/track-order): check an order status
 - [Sitemap](https://www.softpropay.com/sitemap.xml): all indexable URLs
 
