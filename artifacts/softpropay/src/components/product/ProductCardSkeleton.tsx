@@ -3,8 +3,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function ProductCardSkeleton() {
   return (
     <div className="overflow-hidden rounded-xl border bg-card sm:rounded-2xl">
-      <Skeleton className="aspect-video w-full rounded-none" />
-      <div className="space-y-2 p-3 sm:space-y-3 sm:p-5">
+      <Skeleton className="aspect-[2/1] w-full rounded-none" />
+      <div className="space-y-2 p-3 sm:p-4">
         <Skeleton className="h-3 w-1/3" />
         <Skeleton className="h-4 w-4/5" />
         <Skeleton className="hidden h-3 w-full sm:block" />

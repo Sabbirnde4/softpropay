@@ -44,9 +44,9 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
 
 
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
+    <article className="group flex min-w-0 flex-col self-start overflow-hidden rounded-xl sm:rounded-2xl border border-border/70 bg-card shadow-card hover:border-primary/30 hover:shadow-elegant">
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block" aria-label={product.title}>
-        <div className="relative aspect-[16/9] overflow-hidden bg-card">
+        <div className="relative aspect-[2/1] overflow-hidden border-b border-border/40 bg-muted/20">
           <ProductLogo
             logo={product.logo}
             alt=""
@@ -75,7 +75,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-3 sm:gap-3 sm:p-5">
+      <div className="flex flex-col gap-2 p-3 sm:p-4">
         <div className="flex min-w-0 items-center gap-1 text-[10px] font-medium uppercase sm:gap-2 sm:text-xs text-muted-foreground">
           <span className="min-w-0 flex-1 truncate">{product.brand}</span>
           {product.isVerified && (
@@ -86,10 +86,10 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
           )}
         </div>
 
-        <Link to="/products/$slug" params={{ slug: product.slug }} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-primary sm:text-lg">
+        <Link to="/products/$slug" params={{ slug: product.slug }} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-primary sm:text-base">
           {product.title}
         </Link>
-        <p className="hidden line-clamp-2 text-sm leading-relaxed text-muted-foreground sm:block">{product.shortDescription}</p>
+        {product.shortDescription.trim() && <p className="hidden text-sm leading-5 text-muted-foreground sm:line-clamp-2">{product.shortDescription}</p>}
         <div className="mt-0.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:mt-1">
           <div className="hidden sm:block"><RatingStars rating={product.rating} count={product.reviewCount} /></div>
           <div className="flex flex-wrap items-baseline gap-1.5 tabular-nums">
@@ -103,7 +103,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
           <div className="flex items-center gap-1 text-[11px] text-success sm:text-xs"><Zap className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">Instant delivery</span></div>
         )}
 
-        <div className="mt-auto grid grid-cols-2 gap-1.5 pt-2 sm:grid-cols-1 sm:gap-2 sm:pt-3">
+        <div className="mt-1 grid grid-cols-2 gap-1.5 border-t border-border/50 pt-3 sm:grid-cols-1 sm:gap-2">
           {outOfStock ? (
             <Button disabled className="col-span-2 h-10 w-full gap-2 px-2 text-sm sm:col-span-1 sm:h-11">
               <PackageX className="h-4 w-4" aria-hidden="true" /> Out of stock

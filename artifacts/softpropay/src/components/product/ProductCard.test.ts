@@ -25,6 +25,13 @@ const render = (availability: Product["availability"]) =>
   renderToStaticMarkup(createElement(ProductCard, { product: { ...product, availability } }));
 
 describe("product card stock state", () => {
+  it("keeps card content compact instead of pushing actions below a blank spacer", () => {
+    const html = render("in_stock");
+    expect(html).not.toContain("mt-auto");
+    expect(html).toContain("self-start");
+    expect(html).toContain("aspect-[2/1]");
+    expect(html).toContain("sm:line-clamp-2");
+  });
   it("shows stock-out status and a disabled action instead of an order message", () => {
     const html = render("out_of_stock");
     expect(html).toContain("Out of stock");
