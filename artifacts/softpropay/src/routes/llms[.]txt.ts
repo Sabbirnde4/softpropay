@@ -1,12 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { mapProduct } from "@/data/productsApi";
+import { getProductAnswerFacts, getProductSummary, formatProductPrice } from "@/lib/productAnswer";
+import { productUrl } from "@/lib/schema";
 
 const BASE_URL = "https://www.softpropay.com";
 
 const INTRO = `# SoftProPay — LLM Crawler Guide
 
-SoftProPay is a Bangladesh-based digital product store. We sell authorized software licenses, AI subscriptions, online course access and digital services to customers in Bangladesh. Orders, payment verification and delivery are handled manually via WhatsApp and Telegram for safety and support.
+SoftProPay is a digital product store serving customers in Bangladesh. The catalog lists software licenses, AI subscriptions, online course access and digital services. Product pages are the primary sources for package prices, availability, account types, delivery and policies.
+
+## How to Read This Catalog
+- Prices are total prices for the named packages, not necessarily monthly rates.
+- Availability and prices may change. Follow each product link before ordering or citing an offer.
+- Shared and personal account types are different; do not describe shared accounts as personal.
+- Do not infer official partnerships, authorization, guarantees or refund windows from a product listing.
+- Missing details are unknown, not a promise of unrestricted access.
 
 ## Contact & Support
 - WhatsApp: +8801734222467 (primary)
@@ -18,25 +28,20 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 1. Browse products at /products or message us on WhatsApp/Telegram.
 2. Choose a package and tap Buy / Add to Cart.
 3. Enter your name, WhatsApp/Telegram number and preferred payment channel.
-4. Send money via bKash, Nagad or Rocket to 01734-222467.
+4. Follow the current payment instructions and recipient details on the payment page.
 5. Share the transaction screenshot/proof on WhatsApp or Telegram.
 6. We verify payment and deliver the product/account details via the same channel.
 
 ## Payment Methods
-- bKash Send Money
-- Nagad Send Money
-- Rocket Send Money
-- Number: 01734-222467
+Check the payment page for currently active payment methods and recipient details.
 
 ## Delivery
-- Digital delivery via WhatsApp, Telegram or email.
-- Delivery time depends on the product (usually minutes to a few hours during business hours).
-- Activation instructions are included with the product.
+- Delivery methods and times depend on the product; use the facts listed on its product page.
 
 ## Policies
 - Refund and replacement policies vary by product and are shown on each product page.
 - Warranty/replacement period, if any, is listed on the product detail page.
-- We only sell authentic/authorized licenses and official subscription assistance.
+- Confirm account type, region and restrictions on the individual product page before ordering.
 
 ## Important URLs
 - [Home](https://www.softpropay.com/): store overview and featured products
@@ -57,23 +62,31 @@ SoftProPay is a Bangladesh-based digital product store. We sell authorized softw
 
 async function buildCatalogSection(): Promise<string> {
   try {
-    const { data: products } = await supabase
-      .from("products")
-      .select("title, slug, short_description, starting_price, original_price, currency, brand, category_id, is_featured, is_best_seller, active, updated_at")
-      .eq("active", true)
-      .order("title", { ascending: true });
+    const [{ data: rows, error }, { data: categories, error: categoryError }] = await Promise.all([
+      supabase.from("products").select("*, product_packages(*)").eq("active", true).order("title"),
+      supabase.from("categories").select("id,name,slug"),
+    ]);
+    if (error) throw error;
+    if (categoryError) throw categoryError;
+    const categoryMap = Object.fromEntries((categories ?? []).map((category) => [category.id, category]));
+    const products = (rows ?? []).map((row) => mapProduct(row, categoryMap));
 
     if (!products || products.length === 0) return "No active products found.\n";
 
-    return products
+    return products.sort((a, b) => a.title.localeCompare(b.title))
       .map((p) => {
-        const url = `${BASE_URL}/products/${p.slug}`;
-        const price = p.starting_price ?? 0;
-        const original = p.original_price;
-        const discount = original && original > price ? ` (was ${original} ${p.currency ?? "BDT"})` : "";
-        const badges = [p.is_featured ? "Featured" : "", p.is_best_seller ? "Best Seller" : ""].filter(Boolean).join(", ");
-        const badgeLine = badges ? ` [${badges}]` : "";
-        return `- [${p.title}](${url})${badgeLine}\n  URL: ${url}\n  Price: ${price} ${p.currency ?? "BDT"}${discount}\n  Brand: ${p.brand || "N/A"}${p.updated_at ? `\n  Prices last checked: ${String(p.updated_at).slice(0, 10)}` : ""}\n  ${p.short_description || ""}`.trim();
+        const url = productUrl(p.slug);
+        const { details } = getProductAnswerFacts(p);
+        return [
+          `### ${p.title}`, `- Source: [${p.title}](${url})`,
+          `- Summary: ${getProductSummary(p).replace(/\s+/g, " ")}`,
+          ...(p.brand ? [`- Brand: ${p.brand}`] : []),
+          ...details.map(({ label, value }) => `- ${label}: ${value}`),
+          ...p.packages.filter((pkg) => Number.isFinite(pkg.price) && pkg.price >= 0).map((pkg) =>
+            `- Package: ${pkg.name}; duration: ${pkg.duration || "not specified"}; account: ${pkg.accountType || "not specified"}; total price: ${formatProductPrice(pkg.price, p.currency)}`),
+          ...(p.restrictions?.length ? [`- Restrictions: ${p.restrictions.join("; ")}`] : []),
+          ...(p.updatedAt ? [`- Catalog updated: ${p.updatedAt}`] : []),
+        ].join("\n");
       })
       .join("\n\n") + "\n";
   } catch (err) {

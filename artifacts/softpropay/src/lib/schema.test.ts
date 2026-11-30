@@ -33,7 +33,9 @@ describe("connected entity graph", () => {
     expect(offers.map((offer) => offer["price"])).toEqual([1200, 150]);
     for (const offer of offers) {
       expect(offer).toMatchObject({ priceCurrency: "BDT", seller: { "@id": ENTITY_IDS.store }, itemOffered: { "@id": `${productUrl(product.slug)}#product` } });
+      expect(offer["url"]).toBe(`${productUrl(product.slug)}#product-packages`);
     }
+    expect(offers[0]).toMatchObject({ name: "Test Product — Annual", description: "12 months" });
     expect(graph).toContainEqual(expect.objectContaining({ "@type": "ItemPage", mainEntity: { "@id": `${productUrl(product.slug)}#product` } }));
   });
 

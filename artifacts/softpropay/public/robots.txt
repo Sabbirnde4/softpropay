@@ -1,26 +1,8 @@
 # AI / LLM crawlers are welcome to read the site overview at /llms.txt
 # Sitemap: https://www.softpropay.com/sitemap.xml
 
-User-agent: ChatGPT-User
-Disallow:
-Allow: /
-
-User-agent: Claude-Web
-Disallow:
-Allow: /
-
-User-agent: PerplexityBot
-Disallow:
-Allow: /
-
-User-agent: Google-Extended
-Disallow:
-Allow: /
-
-User-agent: BingPreview
-Disallow:
-Allow: /
-
+# The shared rule covers search and AI crawlers without granting specific
+# bots an accidental exception to private-route exclusions.
 User-agent: *
 Allow: /
 Disallow: /admin

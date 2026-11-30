@@ -90,7 +90,11 @@ export function getProductGraph(product: Product, description: string, faqs: { q
   const availability = product.availability === "out_of_stock" ? "OutOfStock" : product.availability === "limited" ? "LimitedAvailability" : "InStock";
   const offers = product.packages.filter((pkg) => Number.isFinite(pkg.price) && pkg.price >= 0).map((pkg) => ({
     "@type": "Offer", "@id": `${url}#offer-${encodeURIComponent(pkg.id)}`,
-    name: pkg.name, url, price: pkg.price, priceCurrency: product.currency || siteConfig.defaultCurrency,
+    name: `${product.title} — ${pkg.name}`, url: `${url}#product-packages`,
+    ...(pkg.duration.trim() || pkg.description?.trim() ? {
+      description: [pkg.duration.trim(), pkg.accountType ? `${pkg.accountType} account` : "", pkg.description?.trim()].filter(Boolean).join(". "),
+    } : {}),
+    price: pkg.price, priceCurrency: product.currency || siteConfig.defaultCurrency,
     availability: `https://schema.org/${availability}`,
     seller: ref(ENTITY_IDS.store), itemOffered: ref(productId),
   }));

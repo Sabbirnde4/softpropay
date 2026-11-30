@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Product } from "@/types";
-import { getProductAnswerFacts } from "./productAnswer";
+import { getProductAnswerFacts, getProductSummary } from "./productAnswer";
+import { getProductFaqs } from "./productFaqs";
 
 const product: Product = {
   id: "test", slug: "test", title: "Test subscription", brand: "Test",
@@ -17,6 +18,22 @@ const product: Product = {
 };
 
 describe("product answer facts", () => {
+  it("builds a citable answer using the real cheapest price and its duration", () => {
+    const answer = getProductSummary(product);
+    expect(answer).toContain("150");
+    expect(answer).toContain("Monthly (1 month)");
+    expect(answer).not.toContain("999");
+    expect(getProductSummary({ ...product, availability: "out_of_stock" })).toContain("Currently out of stock");
+    expect(getProductSummary({ ...product, packages: [] })).toContain("contact support for package pricing");
+  });
+
+  it("answers region, availability and restrictions without inventing missing facts", () => {
+    const faqs = getProductFaqs({ ...product, restrictions: ["One device only"], availability: "limited" });
+    expect(faqs).toContainEqual(expect.objectContaining({ answer: expect.stringContaining("One device only") }));
+    expect(faqs).toContainEqual(expect.objectContaining({ answer: expect.stringContaining("limited availability") }));
+    expect(faqs).toContainEqual(expect.objectContaining({ answer: expect.stringContaining("Bangladesh") }));
+    expect(getProductFaqs({ ...product, region: "", restrictions: [] }).some((faq) => faq.question.startsWith("Where can") || faq.question.startsWith("What restrictions"))).toBe(false);
+  });
   it("uses the cheapest actual package rather than an unrelated starting price", () => {
     expect(getProductAnswerFacts(product).cheapestPackage).toEqual(product.packages[1]);
     expect(getProductAnswerFacts(product).cheapestPackage?.price).toBe(150);

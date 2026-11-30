@@ -28,8 +28,9 @@ import { ShareBar } from "@/components/shared/ShareBar";
 import { RouteError } from "@/components/shared/RouteError";
 import { RichDescription } from "@/components/shared/RichDescription";
 import { ProductDirectAnswer } from "@/components/product/ProductDirectAnswer";
+import { ProductPackageComparison } from "@/components/product/ProductPackageComparison";
 import { getProductGraph, jsonLdScript, productUrl } from "@/lib/schema";
-import { getProductAnswerFacts } from "@/lib/productAnswer";
+import { getProductAnswerFacts, getProductSummary } from "@/lib/productAnswer";
 
 
 export const Route = createFileRoute("/products/$slug")({
@@ -64,12 +65,9 @@ export const Route = createFileRoute("/products/$slug")({
         links: [{ rel: "canonical", href: url }],
       };
     }
-    const title = `${p.title} - SoftProPay`;
+    const title = `${p.title} Price in Bangladesh | SoftProPay`;
     const price = getProductAnswerFacts(p).cheapestPackage?.price ?? p.startingPrice;
-    const rawDesc =
-      p.shortDescription ||
-      p.description ||
-      `View ${p.title} packages, prices and delivery information at SoftProPay.`;
+    const rawDesc = getProductSummary({ ...p, shortDescription: "" });
     const desc =
       rawDesc.length <= 160
         ? rawDesc
@@ -80,7 +78,6 @@ export const Route = createFileRoute("/products/$slug")({
       meta: [
         { title },
         { name: "description", content: desc },
-        { name: "keywords", content: `${p.title}, ${p.brand || ""}, ${p.category || ""}, buy in Bangladesh, bKash, Nagad, Rocket, digital product` },
         // Open Graph
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
@@ -423,6 +420,7 @@ function ProductDetailPage() {
 
         {/* FAQ & policies now sit directly under the product grid */}
         <div className="mt-8 space-y-7">
+          <ProductPackageComparison product={product} />
           <div>
             <ProductFAQ faqs={getProductFaqs(product, paymentMethods)} />
           </div>

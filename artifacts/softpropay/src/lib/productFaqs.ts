@@ -64,6 +64,22 @@ export function getProductFaqs(product: Product, paymentMethods: string[] = []):
   const devices = list(product.supportedDevices);
   if (devices) faqs.push({ question: `What devices does ${name} work on?`, answer: `${name} works on ${devices}.` });
 
+  if (product.region.trim()) faqs.push({
+    question: `Where can I use ${name}?`,
+    answer: `The listed region for ${name} is ${product.region.trim()}. Check the package restrictions before ordering.`,
+  });
+  const restrictions = (product.restrictions ?? []).map((value) => value.trim()).filter(Boolean);
+  if (restrictions.length) faqs.push({
+    question: `What restrictions apply to ${name}?`,
+    answer: `${name} has the following listed restrictions: ${restrictions.join(" ")}`,
+  });
+  faqs.push({
+    question: `Is ${name} available to order?`,
+    answer: product.availability === "out_of_stock" ? `${name} is currently out of stock on SoftProPay. Contact support about restocking.`
+      : product.availability === "limited" ? `${name} has limited availability on SoftProPay. Confirm availability before paying.`
+      : `${name} is currently listed as available to order on SoftProPay.`,
+  });
+
   const reqs = product.requirements.map((r) => r.trim()).filter(Boolean);
   if (reqs.length) faqs.push({ question: `What do I need before ordering ${name}?`, answer: reqs.join(" ") });
 
