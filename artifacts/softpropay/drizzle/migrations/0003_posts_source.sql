@@ -1,0 +1,1 @@
+ALTER TABLE public.posts ADD COLUMN source text NOT NULL DEFAULT 'manual' CHECK (source IN ('manual','ai'));

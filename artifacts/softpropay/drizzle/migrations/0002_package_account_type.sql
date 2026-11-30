@@ -1,0 +1,2 @@
+ALTER TABLE public.product_packages ADD COLUMN account_type text CHECK (account_type IN ('shared','personal'));
+UPDATE public.product_packages SET account_type='personal' WHERE id IN ('a112154d-9cc7-4e56-8848-22451ece9740','1664ec7b-1602-42dc-aab8-1bc7525f121d','290f61c7-9699-4bf3-97a4-900680fd971c');

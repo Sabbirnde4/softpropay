@@ -1,0 +1,36 @@
+# AI / LLM crawlers are welcome to read the site overview at /llms.txt
+# Sitemap: https://www.softpropay.com/sitemap.xml
+
+User-agent: ChatGPT-User
+Disallow:
+Allow: /
+
+User-agent: Claude-Web
+Disallow:
+Allow: /
+
+User-agent: PerplexityBot
+Disallow:
+Allow: /
+
+User-agent: Google-Extended
+Disallow:
+Allow: /
+
+User-agent: BingPreview
+Disallow:
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /order
+Disallow: /payment
+Disallow: /order-success
+Disallow: /orders/
+Disallow: /cart
+
+Sitemap: https://www.softpropay.com/sitemap.xml

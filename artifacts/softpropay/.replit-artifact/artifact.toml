@@ -1,0 +1,23 @@
+kind = "web"
+previewPath = "/"
+title = "SoftProPay"
+description = "The existing SoftProPay digital-product storefront imported from the requested GitHub repository, preserving its pages and features."
+version = "1.0.0"
+id = "artifacts/softpropay"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18258
+
+[services.development]
+run = "pnpm --filter @workspace/softpropay run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/softpropay", "run", "build" ]
+run = "pnpm --filter @workspace/softpropay run start"
+
+[services.env]
+PORT = "18258"
+BASE_PATH = "/"
