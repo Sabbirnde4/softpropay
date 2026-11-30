@@ -1,0 +1,1 @@
+- [Imported app runtime](import-runtime.md) — preserve server rendering and server functions when adapting the source to a web artifact.

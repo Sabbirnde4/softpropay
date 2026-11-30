@@ -18,3 +18,13 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+SUPABASE_PROJECT_ID = "pqsoojevdznfugmxdasm"
+VITE_SUPABASE_PROJECT_ID = "pqsoojevdznfugmxdasm"
+SUPABASE_URL = "https://pqsoojevdznfugmxdasm.supabase.co"
+VITE_SUPABASE_URL = "https://pqsoojevdznfugmxdasm.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxc29vamV2ZHpuZnVnbXhkYXNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzODA5MjUsImV4cCI6MjA5OTk1NjkyNX0.M3XQJKZIQlScgLXgCPsraZuE0UtYt82fjbv1OzTjr68"
+VITE_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxc29vamV2ZHpuZnVnbXhkYXNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzODA5MjUsImV4cCI6MjA5OTk1NjkyNX0.M3XQJKZIQlScgLXgCPsraZuE0UtYt82fjbv1OzTjr68"

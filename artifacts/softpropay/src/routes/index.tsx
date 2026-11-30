@@ -34,19 +34,8 @@ export const Route = createFileRoute("/")({
   errorComponent: ({ error, reset }) => (
     <RouteError error={error} reset={reset} boundary="home" />
   ),
-  loader: async ({ context }) => {
-    // Load only the small category list for the first screen. The full product
-    // catalog loads independently below the hero so it cannot delay first paint.
-    try {
-      const categories = await context.queryClient.ensureQueryData({
-        queryKey: ["categories"],
-        queryFn: fetchCategories,
-      });
-      return { categories };
-    } catch {
-      return { categories: [] };
-    }
-  },
+  // Categories load through the page query without blocking the HTML response.
+  // A cold database request must not prevent the storefront shell from starting.
 
   head: () => {
     const url = canonicalUrl("/");
@@ -73,7 +62,6 @@ export const Route = createFileRoute("/")({
 
 
 function HomePage() {
-  const initial = Route.useLoaderData();
   const { data: products = [], isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery({
     queryKey: ["products"],
     queryFn: fetchProducts,
@@ -89,7 +77,6 @@ function HomePage() {
   const { data: categories = [] } = useQuery({
     queryKey: ["categories"],
     queryFn: fetchCategories,
-    initialData: initial?.categories,
   });
 
 
