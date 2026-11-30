@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171740"/><stop offset="1" stop-color="#5144a6"/></linearGradient></defs>
+  <rect width="1000" height="500" fill="url(#bg)"/>
+  <circle cx="880" cy="80" r="230" fill="#ffffff" opacity=".04"/>
+  <circle cx="940" cy="470" r="200" fill="#ffffff" opacity=".04"/>
+  <text x="70" y="145" fill="#d8d4ff" font-family="Arial,sans-serif" font-size="30" letter-spacing="5">SOFTPROPAY</text>
+  <text x="65" y="275" fill="#ffffff" font-family="Arial,sans-serif" font-weight="700" font-size="92">AI Combo</text>
+  <text x="70" y="350" fill="#e4e0ff" font-family="Arial,sans-serif" font-size="32">Monthly digital-tool packages</text>
+</svg>
