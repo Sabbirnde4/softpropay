@@ -72,6 +72,7 @@ export function mapProduct(row: DbProduct, categoryMap: Record<string, DbCategor
     isBestSeller: row.is_best_seller ?? false,
     isVerified: row.is_verified ?? false,
     isInstantDelivery: row.is_instant_delivery ?? false,
+    updatedAt: row.updated_at ?? undefined,
   };
 }
 
@@ -212,5 +213,18 @@ export async function fetchProductBySlug(slug: string): Promise<Product | null> 
       if (cat) catMap[cat.id] = cat;
     }
     return mapProduct(data, catMap);
+  });
+}
+
+/** Names of active payment methods, in display order (public read). */
+export async function fetchPaymentMethodNames(): Promise<string[]> {
+  return withRetry("fetchPaymentMethodNames", async () => {
+    const { data, error } = await supabase
+      .from("payment_methods")
+      .select("name")
+      .eq("active", true)
+      .order("sort_order", { ascending: true });
+    if (error) throw error;
+    return Array.from(new Set((data ?? []).map((m: any) => String(m.name).trim()).filter(Boolean)));
   });
 }

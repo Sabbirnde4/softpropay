@@ -83,7 +83,7 @@ export function getCatalogGraph(products: Product[], name: string, description: 
   ];
 }
 
-export function getProductGraph(product: Product, description: string): SchemaNode[] {
+export function getProductGraph(product: Product, description: string, faqs: { question: string; answer: string }[] = []): SchemaNode[] {
   const url = productUrl(product.slug);
   const productId = `${url}#product`;
   const brandId = `${SITE_URL}/#brand-${encodeURIComponent(product.brand.trim())}`;
@@ -101,6 +101,7 @@ export function getProductGraph(product: Product, description: string): SchemaNo
     {
       "@type": "Product", "@id": productId, url, name: product.title, description,
       sku: product.id, mainEntityOfPage: ref(`${url}#webpage`),
+      ...(product.updatedAt ? { dateModified: product.updatedAt } : {}),
       ...(product.brand.trim() ? { brand: ref(brandId) } : {}),
       ...(product.category ? { category: product.category } : {}),
       ...(product.logo.startsWith("https://") ? { image: [product.logo] } : {}),
@@ -120,6 +121,12 @@ export function getProductGraph(product: Product, description: string): SchemaNo
       ],
     },
   ];
+  if (faqs.length) {
+    nodes.push({
+      "@type": "FAQPage", "@id": `${url}#faq`, isPartOf: ref(`${url}#webpage`), about: ref(productId),
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+    });
+  }
   if (product.brand.trim()) nodes.push({ "@type": "Brand", "@id": brandId, name: product.brand });
   return nodes;
 }

@@ -43,6 +43,8 @@ export interface Product {
   isVerified?: boolean;
   isInstantDelivery?: boolean;
   badge?: string;
+  /** Latest change to the product or its packages (ISO); shown as "last checked". */
+  updatedAt?: string;
 }
 
 export interface ProductCategory {

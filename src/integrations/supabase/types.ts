@@ -354,6 +354,7 @@ export type Database = {
           price: number
           product_id: string
           sort_order: number
+          updated_at: string
         }
         Insert: {
           account_type?: string | null
@@ -366,6 +367,7 @@ export type Database = {
           price: number
           product_id: string
           sort_order?: number
+          updated_at?: string
         }
         Update: {
           account_type?: string | null
@@ -378,6 +380,7 @@ export type Database = {
           price?: number
           product_id?: string
           sort_order?: number
+          updated_at?: string
         }
         Relationships: [
           {

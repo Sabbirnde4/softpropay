@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchProductBySlug, fetchProducts } from "@/data/productsApi";
+import { fetchPaymentMethodNames, fetchProductBySlug, fetchProducts } from "@/data/productsApi";
+import { getProductFaqs } from "@/lib/productFaqs";
 import { Button } from "@/components/ui/button";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { ProductLogo } from "@/components/product/ProductLogo";
@@ -38,9 +39,12 @@ export const Route = createFileRoute("/products/$slug")({
         queryKey: ["product", params.slug],
         queryFn: () => fetchProductBySlug(params.slug),
       });
-      return { product };
+      const paymentMethods = await context.queryClient
+        .ensureQueryData({ queryKey: ["payment-method-names"], queryFn: fetchPaymentMethodNames })
+        .catch(() => [] as string[]);
+      return { product, paymentMethods };
     } catch {
-      return { product: null };
+      return { product: null, paymentMethods: [] as string[] };
     }
   },
   head: ({ params, loaderData }) => {
@@ -99,7 +103,7 @@ export const Route = createFileRoute("/products/$slug")({
         { name: "twitter:description", content: desc },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [jsonLdScript(getProductGraph(p, desc))],
+      scripts: [jsonLdScript(getProductGraph(p, desc, getProductFaqs(p, loaderData?.paymentMethods ?? [])))],
     };
   },
   component: ProductDetailPage,
@@ -123,7 +127,14 @@ function ProductDetailPage() {
   const wishlist = useCart((s) => s.wishlist);
   const toggleWishlist = useCart((s) => s.toggleWishlist);
 
-  const loaderProduct = Route.useLoaderData()?.product;
+  const loaderData = Route.useLoaderData();
+  const loaderProduct = loaderData?.product;
+  const { data: paymentMethods = [] } = useQuery({
+    queryKey: ["payment-method-names"],
+    queryFn: fetchPaymentMethodNames,
+    initialData: loaderData?.paymentMethods?.length ? loaderData.paymentMethods : undefined,
+    staleTime: 5 * 60_000,
+  });
   const { data: product, isLoading, isError, refetch } = useQuery({
     queryKey: ["product", slug],
     queryFn: () => fetchProductBySlug(slug),
@@ -413,7 +424,7 @@ function ProductDetailPage() {
         {/* FAQ & policies now sit directly under the product grid */}
         <div className="mt-8 space-y-7">
           <div>
-            <ProductFAQ productTitle={product.title} />
+            <ProductFAQ faqs={getProductFaqs(product, paymentMethods)} />
           </div>
 
           {(product.refundPolicy.trim() || product.replacementPolicy.trim() || product.requirements.length > 0) && <aside className="grid gap-7 border-t border-border pt-7 sm:grid-cols-2">

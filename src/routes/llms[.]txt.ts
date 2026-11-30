@@ -59,7 +59,7 @@ async function buildCatalogSection(): Promise<string> {
   try {
     const { data: products } = await supabase
       .from("products")
-      .select("title, slug, short_description, starting_price, original_price, currency, brand, category_id, is_featured, is_best_seller, active")
+      .select("title, slug, short_description, starting_price, original_price, currency, brand, category_id, is_featured, is_best_seller, active, updated_at")
       .eq("active", true)
       .order("title", { ascending: true });
 
@@ -73,7 +73,7 @@ async function buildCatalogSection(): Promise<string> {
         const discount = original && original > price ? ` (was ${original} ${p.currency ?? "BDT"})` : "";
         const badges = [p.is_featured ? "Featured" : "", p.is_best_seller ? "Best Seller" : ""].filter(Boolean).join(", ");
         const badgeLine = badges ? ` [${badges}]` : "";
-        return `- [${p.title}](${url})${badgeLine}\n  URL: ${url}\n  Price: ${price} ${p.currency ?? "BDT"}${discount}\n  Brand: ${p.brand || "N/A"}\n  ${p.short_description || ""}`.trim();
+        return `- [${p.title}](${url})${badgeLine}\n  URL: ${url}\n  Price: ${price} ${p.currency ?? "BDT"}${discount}\n  Brand: ${p.brand || "N/A"}${p.updated_at ? `\n  Prices last checked: ${String(p.updated_at).slice(0, 10)}` : ""}\n  ${p.short_description || ""}`.trim();
       })
       .join("\n\n") + "\n";
   } catch (err) {

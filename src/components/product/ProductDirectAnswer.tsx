@@ -1,5 +1,6 @@
 import type { Product } from "@/types";
 import { getProductAnswerFacts } from "@/lib/productAnswer";
+import { formatLastChecked } from "@/lib/productFaqs";
 import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
 
@@ -30,6 +31,11 @@ export function ProductDirectAnswer({ product }: { product: Product }) {
             </div>
           ))}
         </dl>
+      )}
+      {formatLastChecked(product.updatedAt) && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          Prices last checked: <time dateTime={product.updatedAt}>{formatLastChecked(product.updatedAt)}</time>
+        </p>
       )}
       <Button asChild variant="link" size="sm" className="mt-2 h-auto px-0">
         <a href="#product-packages">View packages <ArrowDown className="h-3.5 w-3.5" /></a>
