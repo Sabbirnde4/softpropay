@@ -1,4 +1,5 @@
 import { optimizedImageUrl } from "@/lib/pricing";
+import { resolveProductImage } from "@/lib/productImages";
 
 type Props = {
   logo: string;
@@ -26,6 +27,7 @@ export function ProductLogo({
   height,
   sizes,
 }: Props) {
+  logo = resolveProductImage(logo);
   const isImage = logo.startsWith("/") || logo.startsWith("http");
   if (isImage) {
     const src = optimizedImageUrl(logo, width);

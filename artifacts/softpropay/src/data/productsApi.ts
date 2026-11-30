@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Product, ProductCategory, ProductPackage } from "@/types";
+import { resolveProductImage } from "@/lib/productImages";
 
 type DbProduct = any;
 type DbPackage = any;
@@ -45,7 +46,7 @@ export function mapProduct(row: DbProduct, categoryMap: Record<string, DbCategor
     categorySlug: cat?.slug ?? "",
     shortDescription: row.short_description ?? "",
     description: row.description ?? "",
-    logo: row.logo_url ?? "📦",
+    logo: resolveProductImage(row.logo_url ?? "📦"),
     startingPrice,
     originalPrice,
     currency: row.currency ?? "BDT",

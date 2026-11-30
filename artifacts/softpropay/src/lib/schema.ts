@@ -108,7 +108,9 @@ export function getProductGraph(product: Product, description: string, faqs: { q
       ...(product.updatedAt ? { dateModified: product.updatedAt } : {}),
       ...(product.brand.trim() ? { brand: ref(brandId) } : {}),
       ...(product.category ? { category: product.category } : {}),
-      ...(product.logo.startsWith("https://") ? { image: [product.logo] } : {}),
+      ...(product.logo.startsWith("https://") || product.logo.startsWith("/") ? {
+        image: [product.logo.startsWith("/") ? canonicalUrl(product.logo) : product.logo],
+      } : {}),
       ...(offers.length ? { offers: offers.map((offer) => ref(offer["@id"])) } : {}),
       ...(product.reviewCount > 0 && Number.isFinite(product.rating) && product.rating >= 1 && product.rating <= 5 ? {
         aggregateRating: { "@type": "AggregateRating", ratingValue: product.rating, reviewCount: product.reviewCount, bestRating: 5, worstRating: 1 },

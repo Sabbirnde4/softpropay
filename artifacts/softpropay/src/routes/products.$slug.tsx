@@ -29,7 +29,7 @@ import { RouteError } from "@/components/shared/RouteError";
 import { RichDescription } from "@/components/shared/RichDescription";
 import { ProductDirectAnswer } from "@/components/product/ProductDirectAnswer";
 import { ProductPackageComparison } from "@/components/product/ProductPackageComparison";
-import { getProductGraph, jsonLdScript, productUrl } from "@/lib/schema";
+import { canonicalUrl, getProductGraph, jsonLdScript, productUrl } from "@/lib/schema";
 import { getProductAnswerFacts, getProductSummary } from "@/lib/productAnswer";
 
 
@@ -72,7 +72,8 @@ export const Route = createFileRoute("/products/$slug")({
       rawDesc.length <= 160
         ? rawDesc
         : rawDesc.slice(0, 157).replace(/\s+\S*$/, "") + "…";
-    const image = typeof p.logo === "string" && p.logo.startsWith("http") ? p.logo : undefined;
+    const image = p.logo.startsWith("/") ? canonicalUrl(p.logo)
+      : p.logo.startsWith("https://") ? p.logo : undefined;
 
     return {
       meta: [
