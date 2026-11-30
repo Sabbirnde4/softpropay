@@ -21,6 +21,7 @@ import { useState, useRef } from "react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { runProductDraftAutomation } from "@/lib/catalogAutomation.functions";
+import { EightWordSummaries } from "@/components/admin/EightWordSummaries";
 
 export const Route = createFileRoute("/_authenticated/admin/products")({
   ssr: false,
@@ -395,11 +396,12 @@ function ProductsAdmin() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Products</h1>
           <p className="text-sm text-muted-foreground">Full catalog control — every field the storefront uses</p>
         </div>
+        <EightWordSummaries products={products ?? []} />
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button onClick={openNew}><Plus className="w-4 h-4 mr-2" /> Add Product</Button></DialogTrigger>
           <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto">
