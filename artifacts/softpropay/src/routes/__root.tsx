@@ -15,7 +15,7 @@ import appCss from "../styles.css?url";
 import logoUrl from "@/assets/softpropay-logo-120.webp";
 import faviconUrl from "@/assets/softpropay-logo-64.png";
 
-/** Google Fonts stylesheet, loaded async so it never blocks first render. */
+/** Declarative font loading keeps the server and browser document head identical. */
 const FONT_CSS =
   "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -128,23 +128,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // so the first data/image requests skip the TLS handshake.
       { rel: "preconnect", href: import.meta.env.VITE_SUPABASE_URL as string, crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: import.meta.env.VITE_SUPABASE_URL as string },
-      // Fonts are fetched but not render-blocking: preload as a stylesheet, then
-      // the inline script below promotes it to an applied stylesheet on load.
       {
-        rel: "preload",
-        as: "style",
+        rel: "stylesheet",
         href: FONT_CSS,
-      } as any,
+      },
       { rel: "icon", type: "image/png", href: faviconUrl },
       { rel: "apple-touch-icon", href: faviconUrl },
       { rel: "preload", as: "image", href: logoUrl, fetchPriority: "high" } as any,
     ],
     scripts: [
-      {
-        children: `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(
-          FONT_CSS,
-        )};l.media='print';l.onload=function(){l.media='all'};document.head.appendChild(l)})();`,
-      },
       jsonLdScript(getSiteGraph(logoUrl)),
     ],
   }),

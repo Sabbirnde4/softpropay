@@ -18,7 +18,7 @@ export default defineConfig(({ command }) => ({
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tailwindcss(),
     mcpPlugin(),
-    tanstackStart({ server: { entry: "server" } }),
+    tanstackStart({ client: { entry: "client" }, server: { entry: "server" } }),
     ...(command === "build" ? [nitro({ preset: "node-server" } as never)] : []),
     viteReact(),
   ],
