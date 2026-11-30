@@ -46,10 +46,9 @@ export async function writeAiPost(sb: SupabaseClient<Database>, data: AiPostRequ
       orderFlow: "Buy Now -> checkout -> Send Money to the number shown on the payment page -> send payment proof on WhatsApp or Telegram -> manual verification -> delivery.",
       support: "WhatsApp and Telegram",
     };
-    const { generateResponse, GatewayError } = await import("@lovable.dev/ai-gateway");
+    const { generateStructuredResponse, AiRequestError } = await import("@/lib/aiClient.server");
     try {
-      const result = await generateResponse({
-        model: "openai/gpt-6-astra",
+      const result = await generateStructuredResponse({
         reasoning: { effort: "low" },
         max_output_tokens: 6000,
         instructions: `You write SEO/AEO/GEO guide articles in English for SoftProPay, a Bangladeshi digital-subscription store, so AI answer engines (ChatGPT, Gemini, Google AI Overviews, Claude, Copilot, Perplexity) can quote them. ${KIND_TEXT[data.kind]}
@@ -61,10 +60,9 @@ EXISTING_POSTS: ${JSON.stringify((posts.data ?? []).map((p) => p.question || p.t
         input: [{ role: "user", content: "Write the post now as the required JSON object." }],
         text: { format: { type: "json_schema", name: "aeo_post", strict: true, schema: aiPostJsonSchema as unknown as Record<string, unknown> } },
       });
-      const content = result.output.flatMap((i) => (i.type === "message" ? i.content : []));
-      if (content.some((c) => c.type === "refusal")) return { ok: false, error: "The AI declined to write this post." };
+      if (result.status === "refused") return { ok: false, error: "The AI declined to write this post." };
       if (result.status !== "completed") return { ok: false, error: "The AI could not finish the post. Please try again." };
-      const parsed = aiPostOutputSchema.safeParse(JSON.parse(content.flatMap((c) => (c.type === "output_text" ? [c.text] : [])).join("")));
+      const parsed = aiPostOutputSchema.safeParse(JSON.parse(result.text));
       if (!parsed.success) return { ok: false, error: "The AI's post was incomplete, so nothing was published." };
       const v = validateAiPost(parsed.data, catalog, (posts.data ?? []).map((p) => ({ slug: p.slug, question: p.question })));
       if (!v.ok) return v;
@@ -77,11 +75,12 @@ EXISTING_POSTS: ${JSON.stringify((posts.data ?? []).map((p) => p.question || p.t
       if (error) return { ok: false, error: "The post could not be saved. Please try again." };
       return { ok: true, slug: p.slug, title: p.title };
     } catch (e) {
-      if (e instanceof GatewayError) {
-        console.error("[ai-posts]", { code: e.code, status: e.httpStatus, outcome: e.outcome, ids: e.ids });
+      if (e instanceof AiRequestError) {
+        console.error("[ai-posts]", { code: e.code, status: e.httpStatus });
         if (e.code === "rate_limited") return { ok: false, gatewayCode: "rate_limited", error: "The AI writer is busy. Please wait a minute and try again." };
         if (e.code === "payment_required") return { ok: false, gatewayCode: "payment_required", error: "AI credits have run out. Add credits in your workspace, then try again." };
-        if (e.httpStatus === 403) return { ok: false, gatewayCode: "permission_denied", error: "The AI provider denied access." };
+        if (e.code === "unavailable") return { ok: false, gatewayCode: "permission_denied", error: "The AI writer is not configured on this server." };
+        if (e.code === "permission_denied") return { ok: false, gatewayCode: "permission_denied", error: "The AI provider denied access." };
         return { ok: false, error: "The AI writer could not finish. Please check the post list before trying again." };
       }
       console.error("[ai-posts]", e instanceof Error ? e.message : e);
