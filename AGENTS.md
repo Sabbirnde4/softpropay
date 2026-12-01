@@ -20,3 +20,6 @@
 - Package "Shared"/"Personal" labels come only from `product_packages.account_type` set by the owner; null means not stated and shows no label, so the store never guesses access type.
 - AI-written guide posts (`generateAiPost`) take facts only from the active catalog, exclude policy-risky products, and are validated (catalog prices, real product links, unique question/slug) before auto-publishing with `posts.source='ai'`.
 - AI autopilot posts run from `/api/public/cron/ai-post` (cron-auth verified), one post per run under a lease in `ai_post_autopilot`, pausing on credit/permission errors until an admin resumes; generation lives in `aiPosts.server.ts` shared with the admin button.
+
+- Product FAQs are built by `getProductFaqs` from real catalog packages and active payment names; share the same pairs with the product graph so visible answers and machine-readable facts agree.
+- Product and package write triggers maintain the catalog change timestamp; expose it as update provenance rather than inventing a human verification date.
